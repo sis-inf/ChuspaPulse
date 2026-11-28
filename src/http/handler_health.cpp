@@ -6,9 +6,11 @@
 #include <exception>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
+#include <utility>
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -119,33 +121,37 @@ bool validarQueryString(std::string_view query, std::string& detalle_error) {
     return true;
 }
 
-}
+std::pair<int, std::string> ejecutarHealthConEstado(
+    std::chrono::steady_clock::time_point start_time,
+    std::string_view query_string) {
+    std::string detalle_error;
+    if (!validarQueryString(query_string, detalle_error)) {
+        std::cerr << "[handler_health] Query string invalido en /health (400): " << detalle_error << "\n";
+        return {400, construirRespuestaErrorJson(400, "bad_request", detalle_error)};
+    }
 
-std::string handleHealth(std::chrono::steady_clock::time_point start_time) {
-try {
-        if (start_time == std::chrono::steady_clock::time_point{}) {
-            std::cerr << "[handler_health] Parametro start_time no inicializado en handleHealth (400).\n";
-            return construirRespuestaErrorJson(400, "bad_request", "Parametro start_time invalido.");
-        }
+    if (start_time == std::chrono::steady_clock::time_point{}) {
+        std::cerr << "[handler_health] Parametro start_time no inicializado en /health (400).\n";
+        return {400, construirRespuestaErrorJson(400, "bad_request", "Parametro start_time invalido.")};
+    }
 
-        auto ahora = std::chrono::steady_clock::now();
-        if (start_time > ahora) {
-            std::cerr << "[handler_health] Parametro start_time futuro recibido en handleHealth (400).\n";
-            return construirRespuestaErrorJson(400, "bad_request", "Parametro start_time no puede ser futuro.");
-        }
+    auto ahora = std::chrono::steady_clock::now();
+    if (start_time > ahora) {
+        std::cerr << "[handler_health] Parametro start_time futuro recibido en /health (400).\n";
+        return {400, construirRespuestaErrorJson(400, "bad_request", "Parametro start_time no puede ser futuro.")};
+    }
 
+    try {
         auto uptime = std::chrono::duration_cast<std::chrono::seconds>(
                           ahora - start_time).count();
 
-        // Obtener hostname de forma segura
-        char hostname[256] = {0};
+        char hostname [256] = {0};
         if (gethostname(hostname, sizeof(hostname) - 1) != 0 || hostname[0] == '\0') {
             std::strncpy(hostname, "unknown", sizeof(hostname) - 1);
             hostname[sizeof(hostname) - 1] = '\0';
         }
         hostname[sizeof(hostname) - 1] = '\0';
 
-        // Construir JSON bien formado con escape de cadenas
         std::ostringstream json;
         json << "{"
              << "\"status\":\"ok\","
@@ -154,23 +160,29 @@ try {
              << "\"hostname\":\"" << escaparJson(hostname) << "\""
              << "}";
 
-        return json.str();
+        return {200, json.str()};
     } catch (const std::exception& ex) {
-        std::cerr << "[handler_health] Error interno en handleHealth (500): " << ex.what() << "\n";
-        return construirRespuestaErrorJson(500, "internal_error", ex.what());
+        std::cerr << "[handler_health] Error interno en /health (500): " << ex.what() << "\n";
+        return {500, construirRespuestaErrorJson(500, "internal_error", ex.what())};
     } catch (...) {
-        std::cerr << "[handler_health] Error interno desconocido en handleHealth (500).\n";
-        return construirRespuestaErrorJson(500, "internal_error", "Error interno al generar health-check.");
+        std::cerr << "[handler_health] Error interno desconocido en /health (500).\n";
+        return {500, construirRespuestaErrorJson(500, "internal_error", "Error interno al generar health-check.")};
     }
 }
 
-ResultadoReadiness handleReadiness(
-    const std::vector<ComprobacionReadiness>& comprobaciones) {
+ResultadoReadiness ejecutarReadinessConEstado(
+    const std::vector<ComprobacionReadiness>& comprobaciones,
+    std::string_view query_string) {
+    std::string detalle_error;
+    if (!validarQueryString(query_string, detalle_error)) {
+        std::cerr << "[handler_health] Query string invalido en /ready (400): " << detalle_error << "\n";
+        return {400, construirRespuestaErrorJson(400, "bad_request", detalle_error)};
+    }
+
     try {
-        // Validar parametros de entrada antes de ejecutar comprobaciones
         for (const auto& [nombre, comprobar] : comprobaciones) {
             if (nombre.empty() || !comprobar) {
-                std::cerr << "[handler_health] Parametro de comprobacion invalido en handleReadiness (400).\n";
+                std::cerr << "[handler_health] Parametro de comprobacion invalido en /ready (400).\n";
                 return {
                     400,
                     construirRespuestaErrorJson(
@@ -219,23 +231,30 @@ ResultadoReadiness handleReadiness(
 
         return {listo ? 200 : 503, json.str()};
     } catch (const std::exception& ex) {
-        std::cerr << "[handler_health] Error interno en handleReadiness (500): " << ex.what() << "\n";
+        std::cerr << "[handler_health] Error interno en /ready (500): " << ex.what() << "\n";
         return {500, construirRespuestaErrorJson(500, "internal_error", ex.what())};
     } catch (...) {
-        std::cerr << "[handler_health] Error interno desconocido en handleReadiness (500).\n";
+        std::cerr << "[handler_health] Error interno desconocido en /ready (500).\n";
         return {500, construirRespuestaErrorJson(500, "internal_error", "Error interno al evaluar readiness.")};
     }
 }
 
-ResultadoReadiness handleReadinessConQuery(
-    const std::vector<ComprobacionReadiness>& comprobaciones,
-    std::string_view query_string) {
-    std::string detalle_error;
-    if (!validarQueryString(query_string, detalle_error)) {
-        std::cerr << "[handler_health] Query string invalido en readiness (400): " << detalle_error << "\n";
-        return {400, construirRespuestaErrorJson(400, "bad_request", detalle_error)};
+}
+
+std::string handleHealth(std::chrono::steady_clock::time_point start_time) {
+    auto [status, cuerpo] = ejecutarHealthConEstado(start_time, "");
+    if (status == 400) {
+        throw std::invalid_argument(cuerpo);
     }
-    return handleReadiness(comprobaciones);
+    if (status >= 500) {
+        throw std::runtime_error(cuerpo);
+    }
+    return cuerpo;
+}
+
+ResultadoReadiness handleReadiness(
+    const std::vector<ComprobacionReadiness>& comprobaciones) {
+    return ejecutarReadinessConEstado(comprobaciones, "");
 }
 
 } // namespace chuspapulse::http
