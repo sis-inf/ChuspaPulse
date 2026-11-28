@@ -435,7 +435,7 @@ TEST_F(ConfigCompletoTest, UmbralesFueraDeRangoLanzanExcepcion)
                 out.close();
             }
             EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                         chuspapulse::config::ErrorConfig
+                         chuspapulse::config::ErrorConfig)
                 << campo << " = " << valor;
         }
     }
@@ -445,7 +445,7 @@ TEST_F(ConfigCompletoTest, IntervaloCeroEnTomlLanzaExcepcion)
 {
     crearArchivoConIntervalo(0);
     EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                 chuspapulse::config::ErrorConfig
+                 chuspapulse::config::ErrorConfig);
 }
 
 TEST_F(ConfigCompletoTest, ArchivoTomlInvalidoLanzaExcepcion)
