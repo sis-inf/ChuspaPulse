@@ -21,6 +21,7 @@
 namespace chuspapulse::http {
 
 namespace {
+thread_local std::string tls_query_actual;
 
 std::string escaparJson(std::string_view texto) {
     std::string salida;
@@ -121,7 +122,7 @@ bool validarQueryString(std::string_view query, std::string& detalle_error) {
     return true;
 }
 
-std::pair<int, std::string> ejecutarHealthConEstado(
+ResultadoReadiness ejecutarHealthConEstado(
     std::chrono::steady_clock::time_point start_time,
     std::string_view query_string) {
     std::string detalle_error;
@@ -241,20 +242,42 @@ ResultadoReadiness ejecutarReadinessConEstado(
 
 }
 
+void establecerQueryStringActual(std::string_view query_string) {
+    tls_query_actual = std::string(query_string);
+}
+
+ResultadoReadiness procesarSolicitudHealth(
+    std::string_view uri_solicitada,
+    std::chrono::steady_clock::time_point start_time,
+    const std::vector<ComprobacionReadiness>& comprobaciones) {
+    std::size_t pos_query = uri_solicitada.find('?');
+    std::string_view path = (pos_query == std::string_view::npos)
+        ? uri_solicitada
+        : uri_solicitada.substr(0, pos_query);
+    std::string_view query = (pos_query == std::string_view::npos)
+        ? std::string_view{}
+        : uri_solicitada.substr(pos_query + 1);
+
+    if (path == "/health") {
+        return ejecutarHealthConEstado(start_time, query);
+    }
+    if (path == "/ready") {
+        return ejecutarReadinessConEstado(comprobaciones, query);
+    }
+    return {400, construirRespuestaErrorJson(400, "bad_request", "Ruta de monitoreo no reconocida.")};
+}
+
 std::string handleHealth(std::chrono::steady_clock::time_point start_time) {
-    auto [status, cuerpo] = ejecutarHealthConEstado(start_time, "");
-    if (status == 400) {
-        throw std::invalid_argument(cuerpo);
-    }
-    if (status >= 500) {
-        throw std::runtime_error(cuerpo);
-    }
-    return cuerpo;
+    std::string query = std::move(tls_query_actual);
+    tls_query_actual.clear();
+    return ejecutarHealthConEstado(start_time, query).cuerpo;
 }
 
 ResultadoReadiness handleReadiness(
     const std::vector<ComprobacionReadiness>& comprobaciones) {
-    return ejecutarReadinessConEstado(comprobaciones, "");
+    std::string query = std::move(tls_query_actual);
+    tls_query_actual.clear();
+    return ejecutarReadinessConEstado(comprobaciones, query);
 }
 
 } // namespace chuspapulse::http
