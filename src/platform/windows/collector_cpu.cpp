@@ -15,6 +15,10 @@
 #include <ctime>
 #include <thread>
 
+#include <cstdint>
+#include <string>
+#include <vector>
+
 namespace chuspapulse::platform::windows_platform {
 
 namespace {
@@ -27,7 +31,7 @@ namespace {
  * de Microsoft advierte que copiar los campos dwLowDateTime/dwHighDateTime
  * a un ULARGE_INTEGER es la forma correcta y portable de hacerlo.
  */
-uint64_t filetimeAUint64(const FILETIME& ft) {
+std::uint64_t filetimeAUint64(const FILETIME& ft) {
     ULARGE_INTEGER uli;
     uli.LowPart  = ft.dwLowDateTime;
     uli.HighPart = ft.dwHighDateTime;
@@ -38,9 +42,9 @@ uint64_t filetimeAUint64(const FILETIME& ft) {
  * @brief Snapshot de los tiempos de sistema obtenidos con GetSystemTimes.
  */
 struct TiemposSistema {
-    uint64_t idle;    ///< Tiempo en estado idle
-    uint64_t kernel;  ///< Tiempo en modo kernel (incluye idle en Windows)
-    uint64_t user;    ///< Tiempo en modo usuario
+    std::uint64_t idle;    ///< Tiempo en estado idle
+    std::uint64_t kernel;  ///< Tiempo en modo kernel (incluye idle en Windows)
+    std::uint64_t user;    ///< Tiempo en modo usuario
 };
 
 /**
@@ -79,12 +83,12 @@ TiemposSistema leerTiemposSistema() {
  * @return Porcentaje de CPU en uso, en el rango [0.0, 100.0].
  */
 double calcularUso(const TiemposSistema& a, const TiemposSistema& b) {
-    const uint64_t delta_idle   = b.idle   - a.idle;
-    const uint64_t delta_kernel = b.kernel - a.kernel;
-    const uint64_t delta_user   = b.user   - a.user;
+    const std::uint64_t delta_idle   = b.idle   - a.idle;
+    const std::uint64_t delta_kernel = b.kernel - a.kernel;
+    const std::uint64_t delta_user   = b.user   - a.user;
 
     // delta_kernel ya incluye delta_idle, por lo que el total es:
-    const uint64_t delta_total = delta_kernel + delta_user;
+    const std::uint64_t delta_total = delta_kernel + delta_user;
 
     if (delta_total == 0) {
         return 0.0;
