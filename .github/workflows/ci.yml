@@ -74,7 +74,7 @@ jobs:
 
       - name: Configurar CMake con tests (Windows)
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="/W4"
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="/W4" -DSQLITECPP_RUN_CPPLINT=OFF -DSQLITECPP_RUN_CPPCHECK=OFF
 
       - name: Configurar CMake con tests (macOS)
         if: runner.os == 'macOS'
