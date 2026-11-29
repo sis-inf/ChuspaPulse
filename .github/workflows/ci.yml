@@ -65,10 +65,7 @@ jobs:
           sudo apt-get install -y cmake g++ libgtest-dev libsqlite3-dev
 
       - name: Configurar CMake con tests
-        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra"
-
-      - name: Compilar
-        run: cmake --build build
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 
       - name: Install clang-tidy (Linux)
         if: runner.os == 'Linux'
@@ -80,8 +77,11 @@ jobs:
       - name: Run clang-tidy (Linux)
         if: runner.os == 'Linux'
         run: |
-          find src/ -type f \( -name "*.cpp" -o -name "*.cxx" -o -name "*.cc" \) | \
-          xargs -r clang-tidy --config-file=.clang-tidy --warnings-as-errors='' -- -std=c++17
+          find src/ -type f \( -name "*.cpp" -o -name "*.cxx" -o -name "*.cc" \) -print0 | \
+          xargs -0 -r -I '{}' clang-tidy -p build --config-file=.clang-tidy --warnings-as-errors='' '{}'
+
+      - name: Compilar
+        run: cmake --build build
 
       - name: Ejecutar tests con ctest
         run: cd build && ctest --output-on-failure
