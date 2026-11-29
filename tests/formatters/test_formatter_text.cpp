@@ -22,17 +22,20 @@ chuspapulse::core::Metrica crearMetrica(
     return metrica;
 }
 
+// Snapshot con valores conocidos:
+//   cpu 45.5 %, RAM 2 GB de 8 GB, disco 100 GB de 500 GB,
+//   red rx 2 KB y tx 1 KB (bytes acumulados).
 chuspapulse::core::Snapshot crearSnapshotCompleto(std::int64_t timestamp) {
     chuspapulse::core::Snapshot snapshot;
     snapshot.timestamp = timestamp;
     snapshot.metricas = {
         crearMetrica("cpu.usage", 45.5, "porcentaje", timestamp),
-        crearMetrica("ram.used", 2147483648.0, "bytes", timestamp),
-        crearMetrica("ram.total", 8589934592.0, "bytes", timestamp),
+        crearMetrica("memory.used", 2147483648.0, "bytes", timestamp),
+        crearMetrica("memory.total", 8589934592.0, "bytes", timestamp),
         crearMetrica("disk.used", 107374182400.0, "bytes", timestamp),
         crearMetrica("disk.total", 536870912000.0, "bytes", timestamp),
-        crearMetrica("network.rx", 2048.0, "bytes", timestamp),
-        crearMetrica("network.tx", 1024.0, "bytes", timestamp),
+        crearMetrica("network.rx_bytes", 2048.0, "bytes", timestamp),
+        crearMetrica("network.tx_bytes", 1024.0, "bytes", timestamp),
     };
     return snapshot;
 }
@@ -47,8 +50,8 @@ std::string usoYTotal(double usado, double total) {
 }
 
 std::string trafico(double rx, double tx) {
-    return chuspapulse::utils::formatearBytesHumanos(rx) + "/s/" +
-           chuspapulse::utils::formatearBytesHumanos(tx) + "/s";
+    return chuspapulse::utils::formatearBytesHumanos(rx) + "/" +
+           chuspapulse::utils::formatearBytesHumanos(tx);
 }
 
 } // namespace
@@ -188,7 +191,7 @@ TEST(TestFormatterText, Test_FaltaRamTotalUsaCero) {
     chuspapulse::core::Snapshot snapshot;
     snapshot.timestamp = 0;
     snapshot.metricas = {
-        crearMetrica("ram.used", 2147483648.0, "bytes", 0),
+        crearMetrica("memory.used", 2147483648.0, "bytes", 0),
     };
 
     EXPECT_TRUE(contiene(formatter.formatear(snapshot),
