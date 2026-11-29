@@ -35,4 +35,23 @@ namespace chuspapulse::http {
  */
 std::string handleConfig(const chuspapulse::config::Config& config);
 
+template <typename Peticion, typename Respuesta>
+void responderConfig(const Peticion& req, Respuesta& res,
+                     const chuspapulse::config::Config& config) {
+    if (!req.params.empty()) {
+        res.status = 400;
+        res.set_content(R"({"error":"parametros no soportados"})",
+                        "application/json");
+        return;
+    }
+
+    try {
+        res.set_content(handleConfig(config), "application/json");
+        res.status = 200;
+    } catch (...) {
+        res.status = 500;
+        res.set_content(R"({"error":"error interno"})", "application/json");
+    }
+}
+
 } // namespace chuspapulse::http

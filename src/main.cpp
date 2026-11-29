@@ -503,8 +503,8 @@ server.Get("/version", [](
         );
     }
 });
-server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
-    res.set_content(chuspapulse::http::handleConfig(cfg), "application/json");
+    server.Get("/config", [&cfg](const httplib::Request& req, httplib::Response& res) {
+    chuspapulse::http::responderConfig(req, res, cfg);
 });
 
     // GET /alerts
