@@ -320,7 +320,7 @@ fs::path buscarEjecutable()
           carpeta / "bin" / "chuspapulse",
           carpeta / "build" / "bin" / "chuspapulse",
           carpeta.parent_path() / "bin" / "chuspapulse"}) {
-        if (fs::exists(candidato)) {
+        if (fs::is_regular_file(candidato)) {
             return fs::absolute(candidato);
         }
     }
