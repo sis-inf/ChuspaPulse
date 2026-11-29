@@ -1,6 +1,7 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     branches: [dev, main]
 jobs:
   validar-pr:
@@ -61,10 +62,26 @@ jobs:
       - name: Instalar dependencias (Linux)
         if: runner.os == 'Linux'
         run: |
+          # The hosted Ubuntu image may include an unrelated Microsoft apt
+          # source that can return 403. This project does not use that source.
+          for source in /etc/apt/sources.list.d/*; do
+            if [ -f "$source" ] && grep -q 'packages.microsoft.com' "$source"; then
+              sudo rm -f "$source"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y cmake g++ libgtest-dev libsqlite3-dev
 
-      - name: Configurar CMake con tests
+      - name: Configurar CMake con tests (Windows)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="/W4"
+
+      - name: Configurar CMake con tests (macOS)
+        if: runner.os == 'macOS'
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra" -DSQLITECPP_RUN_CPPLINT=OFF
+
+      - name: Configurar CMake con tests (Linux)
+        if: runner.os == 'Linux'
         run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra"
 
       - name: Compilar

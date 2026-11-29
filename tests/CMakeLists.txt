@@ -36,11 +36,13 @@ gtest_discover_tests(test_arg_parser)
 
 add_executable(test_config
     test_config.cpp
+    ${PROJECT_SOURCE_DIR}/src/config/config.cpp
 )
 target_include_directories(test_config PRIVATE
     ${PROJECT_SOURCE_DIR}/src
 )
 target_link_libraries(test_config PRIVATE
+    tomlplusplus::tomlplusplus
     GTest::gtest
     GTest::gtest_main
 )
@@ -305,6 +307,7 @@ target_link_libraries(test_ram_usage_unit PRIVATE
 gtest_discover_tests(test_ram_usage_unit TEST_PREFIX "unit_")
 add_executable(test_net_usage
     automatizados/unit/test_net_usage.cpp
+    ${PROJECT_SOURCE_DIR}/src/utils/logging/logger.cpp
 )
 target_include_directories(test_net_usage PRIVATE
     ${PROJECT_SOURCE_DIR}/src
