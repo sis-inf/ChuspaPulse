@@ -29,6 +29,10 @@ namespace chuspapulse::collectors::network {
 /// @brief Recolector de métricas de uso de red.
 class NetworkCollector : public chuspapulse::collectors::ICollector {
 public:
+    /// @brief Crea el recolector usando la ruta de estadísticas indicada.
+    /// @param ruta Ruta del archivo con el formato de /proc/net/dev.
+    explicit NetworkCollector(std::string ruta = "/proc/net/dev");
+
     /// @brief Nombre identificador del recolector.
     /// @return La cadena "network".
     std::string nombre() const override;
@@ -41,6 +45,9 @@ public:
     ///         por lo que el llamador debe capturarla para que el fallo no
     ///         termine el proceso.
     std::vector<chuspapulse::core::Metrica> recolectar() override;
+
+private:
+    std::string ruta_;
 };
 
 }  // namespace chuspapulse::collectors::network
