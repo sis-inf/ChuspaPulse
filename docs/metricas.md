@@ -113,12 +113,13 @@ también se reportan como desconocidos.
 
 ```json
 {
+  "timestamp": 1780835400,
   "metricas": [
     {
       "nombre": "cpu.usage",
       "valor": 21.4,
       "unidad": "porcentaje",
-      "timestamp": "2026-06-07T12:30:00Z"
+      "timestamp": 1780835400
     }
   ]
 }
