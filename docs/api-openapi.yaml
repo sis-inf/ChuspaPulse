@@ -27,52 +27,86 @@ paths:
                     example: 86400
         500:
           description: Error interno del servidor
-  /metrics:
+    /metrics:
     get:
       summary: Metricas actuales
-      description: Devuelve las metricas actuales del sistema monitoreado
-      parameters:
-        - name: format
-          in: query
-          required: false
-          schema:
-            type: string
-            enum: [json, prometheus, text]
-          description: Formato de respuesta
+      description: >-
+        Devuelve el snapshot mas reciente guardado por el sampler, en formato
+        de exposicion de texto de Prometheus. No acepta parametros: cualquier
+        query string se rechaza con 400.
       responses:
         200:
-          description: Metricas del sistema
+          description: Metricas en formato Prometheus
+          content:
+            "text/plain; version=0.0.4":
+              schema:
+                type: string
+                example: |
+                  # HELP chuspapulse_cpu_usage Metrica de chuspapulse
+                  # TYPE chuspapulse_cpu_usage gauge
+                  chuspapulse_cpu_usage 21.4
+        400:
+          description: La peticion incluye parametros no soportados
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  cpu:
-                    type: number
-                    example: 21.4
-                  memory:
-                    type: number
-                    example: 58.2
-                  disk:
-                    type: number
-                    example: 71.8
-                  timestamp:
+                  error:
                     type: string
-                    format: date-time
-                    example: 2026-06-07T12:30:00Z
+                    example: parametros no soportados
         500:
           description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: error interno
+        503:
+          description: Todavia no hay datos disponibles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: no data available
   /metrics/history:
     get:
       summary: Historial de metricas
-      description: Obtiene el historial de metricas registradas
+      description: Obtiene el historial de metricas registradas entre dos instantes
       parameters:
-        - name: limit
+        - name: desde
           in: query
           required: false
           schema:
             type: integer
-            example: 5
+            minimum: 0
+          description: >-
+            Timestamp inicial (segundos Unix). Por defecto, una hora antes del
+            momento de la consulta.
+        - name: hasta
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: >-
+            Timestamp final (segundos Unix). 0 significa sin limite superior;
+            si es mayor que 0 debe ser mayor o igual a desde.
+        - name: limite
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1000
           description: Cantidad maxima de registros a devolver
       responses:
         200:
@@ -95,7 +129,7 @@ paths:
                           type: string
                           format: date-time
         400:
-          description: Parametros invalidos
+          description: Parametros invalidos o repetidos
         500:
           description: Error interno del servidor
   /config:
