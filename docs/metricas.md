@@ -11,9 +11,9 @@ esperada de muestreo.
 | Métrica        | Descripción                                                                 | Unidad de medida        | Frecuencia de muestreo |
 |----------------|-----------------------------------------------------------------------------|--------------------------|------------------------|
 | CPU            | Porcentaje de uso del procesador en un intervalo de tiempo determinado.     | Porcentaje (%)           | Cada 1 segundo         |
-| RAM            | Cantidad de memoria RAM utilizada y disponible en el sistema.               | Megabytes (MB) / %       | Cada 1 segundo         |
-| Disco          | Uso del almacenamiento en disco, incluyendo espacio total, usado y libre.   | Gigabytes (GB) / %       | Cada 5 segundos        |
-| Red            | Cantidad de datos enviados y recibidos a través de las interfaces de red.   | Bytes/segundo (B/s)      | Cada 1 segundo         |
+| RAM            | Cantidad de memoria RAM utilizada en el sistema.                            | Bytes                    | Cada 1 segundo         |
+| Disco          | Uso del almacenamiento en disco, incluyendo espacio total, usado y libre.   | Bytes                    | Cada 5 segundos        |
+| Red            | Bytes enviados y recibidos por las interfaces de red, acumulados desde el arranque. | Bytes acumulados (contador) | Cada 1 segundo |     |
 | Procesos       | Número total de procesos activos en el sistema.                              | Cantidad (#)             | Cada 2 segundos        |
 | Carga del sistema | Promedio de carga del sistema en intervalos de 1, 5 y 15 minutos.        | Valor numérico (load avg)| Cada 5 segundos        |
 
@@ -29,39 +29,39 @@ esperada de muestreo.
 - **Nombre de métrica**: `cpu.usage`
 
 #### RAM
-- **Unidad exacta**: Megabytes (MB) / Porcentaje (%)
+- **Unidad exacta**: Bytes (los MB y el porcentaje se calculan al mostrar)
 - **Rango normal**: 20% - 75% de la memoria total
 - **Valor anormalmente alto (> 90%)**: Escasez de memoria, riesgo de lentitud o uso de memoria virtual
 - **Valor anormalmente bajo (< 10%)**: Recursos libres suficientes, baja ocupación
-- **Nombres de métricas**: `ram.used` / `ram.total`
+- **Nombres de métricas**: `memory.used`
 
 #### Disco
-- **Unidad exacta**: Gigabytes (GB) / Porcentaje (%)
+- **Unidad exacta**: Bytes (los GB y el porcentaje se calculan al mostrar)
 - **Rango normal**: 30% - 75% de capacidad utilizada
 - **Valor anormalmente alto (> 90%)**: Espacio agotándose, riesgo de fallos al escribir datos
 - **Valor anormalmente bajo (< 10%)**: Amplio espacio libre disponible
-- **Nombres de métricas**: `disk.used` / `disk.total`
+- **Nombres de métricas**: `disk.used` / `disk.total` / `disk.free`
 
 #### Red
-- **Unidad exacta**: Bytes por segundo (B/s)
-- **Rango normal**: Variable según enlace; habitual < 10 MB/s en tráfico estándar
-- **Valor anormalmente alto**: Gran volumen de datos, posible saturación de red
-- **Valor anormalmente bajo**: Tráfico mínimo o problemas de conectividad
-- **Nombres de métricas**: `network.rx` / `network.tx`
+- **Unidad exacta**: Bytes acumulados desde el arranque (contador). La tasa en B/s se obtiene restando dos lecturas consecutivas y dividiendo por el intervalo.
+- **Rango normal**: el valor absoluto solo crece mientras el sistema está encendido; lo útil es observar su variación entre lecturas
+- **Variación anormalmente alta**: Gran volumen de datos, posible saturación de red
+- **Variación anormalmente baja**: Tráfico mínimo o problemas de conectividad
+- **Nombres de métricas**: `net.rx` / `net.tx`
 
 #### Procesos
 - **Unidad exacta**: Cantidad (#)
 - **Rango normal**: 50 - 300 procesos activos en servidor típico
 - **Valor anormalmente alto (> 500)**: Posible descontrol o fugas de procesos
 - **Valor anormalmente bajo (< 20)**: Funcionamiento muy básico o con fallos
-- **Campo JSON**: `process_count`
+- **Nombres de métricas**: `procesos.running` / `procesos.blocked` / `procesos.total`
 
 #### Carga del sistema
 - **Unidad exacta**: Valor numérico (Load Average)
 - **Rango normal**: Valor ≤ cantidad de núcleos del procesador
 - **Valor anormalmente alto**: Valor superior a núcleos → sistema saturado
 - **Valor anormalmente bajo**: Carga mínima, recursos libres
-- **Campo JSON**: `load_avg_1min`, `load_avg_5min`, `load_avg_15min`
+- **Nombres de métricas**: `loadavg.1` / `loadavg.5` / `loadavg.15`
 
 ## Selección de métricas con `--metrics`
 
