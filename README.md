@@ -8,6 +8,10 @@ Agente en C++ para monitorear métricas del sistema (CPU, RAM, disco, red, proce
 
 ## Inicio Rápido
 
+Esta es la única ruta de instalación y compilación.
+
+Requisitos: Linux, un compilador C++17 (GCC o Clang), CMake 3.16 o superior y Git. La primera compilación descarga las dependencias, así que necesita conexión a internet.
+
 ```bash
 sudo apt install git cmake g++
 git clone https://github.com/sis-inf/ChuspaPulse.git && cd ChuspaPulse
@@ -15,7 +19,22 @@ cmake -S . -B build && cmake --build build
 ./build/bin/chuspapulse --once --format json
 ```
 
-`--once` hace una sola lectura, imprime el resultado y termina. La salida es un JSON con el `timestamp` del snapshot y una lista `metricas`; cada métrica tiene `nombre`, `valor`, `unidad` y `timestamp`. El comando imprime todo en una sola línea; aquí se indenta para leerlo mejor y los valores son de ejemplo:
+También puedes usar el `Makefile`, que invoca los mismos comandos de CMake y compila además las pruebas:
+
+```bash
+make          # Compila el proyecto
+make test     # Ejecuta las pruebas
+make clean    # Elimina el directorio build
+```
+
+Guía completa de instalación: [docs/instalacion.md](docs/instalacion.md)
+
+> [!IMPORTANT]
+> Este proyecto se encuentra en desarrollo activo. Los pasos de instalación y ejecución pueden cambiar en futuras versiones.
+
+### Salida de ejemplo
+
+`--once` hace una sola lectura, imprime el resultado y termina. La salida es un JSON con el `timestamp` del snapshot y una lista `metricas`; cada métrica tiene `nombre`, `valor`, `unidad` y `timestamp`. El comando imprime todo en una sola línea; aquí se indenta para leerlo mejor. **Los valores son ilustrativos.**
 
 ```json
 {
@@ -40,7 +59,7 @@ cmake -S . -B build && cmake --build build
 }
 ```
 
-Si el equipo tiene batería o sensor de temperatura, también aparecen `bateria.porcentaje`, `bateria.cargando` y `temperatura.cpu`.
+Las métricas de batería (`bateria.porcentaje`, `bateria.cargando`) y de temperatura (`temperatura.cpu`) dependen del hardware disponible: solo aparecen si el equipo tiene batería o sensor de temperatura.
 
 Otros formatos: `--format csv`, `--format prometheus` y `--format text`. Para ver todas las opciones: `./build/bin/chuspapulse --help`.
 
@@ -76,33 +95,8 @@ Gracias a su implementación en C++, ChuspaPulse permite una ejecución más rá
 | Sistema operativo | Estado | Detalle |
 | :--- | :---: | :--- |
 | **Linux (Kernel 5.4+)** | Soportado | Los colectores leen de `/proc`, `/sys` y `statvfs`. |
-| **Windows 10/11** | Parcial, en desarrollo | Solo CPU y uptime tienen colector específico; el resto no tiene implementación. Ver [colectores](docs/colectores.md) y [requerimientos](docs/requerimientos.md). |
+| **Windows 10/11** | En desarrollo | Existen colectores de CPU y uptime en `src/platform/windows/`, pero todavía no están integrados en la ejecución principal: `main.cpp` usa los colectores de Linux. Ver [colectores](docs/colectores.md) y [requerimientos](docs/requerimientos.md). |
 | **macOS 12+** | No soportado | Colectores nativos pendientes (ver [límites conocidos](docs/limites-conocidos.md)). |
-
-## Instalación y compilación
-
-Requisitos: Linux, un compilador C++17 (GCC o Clang), CMake 3.16 o superior y Git. La primera compilación descarga las dependencias, así que necesita conexión a internet.
-
-```bash
-sudo apt install git cmake g++
-git clone https://github.com/sis-inf/ChuspaPulse.git && cd ChuspaPulse
-cmake -S . -B build
-cmake --build build
-./build/bin/chuspapulse --once --format json
-```
-
-También puedes usar el `Makefile`, que invoca los mismos comandos de CMake y compila además las pruebas:
-
-```bash
-make          # Compila el proyecto
-make test     # Ejecuta las pruebas
-make clean    # Elimina el directorio build
-```
-
-Guía completa de instalación: [docs/instalacion.md](docs/instalacion.md)
-
-> [!IMPORTANT]
-> Este proyecto se encuentra en desarrollo activo. Los pasos de instalación y ejecución pueden cambiar en futuras versiones.
 
 ## Compilación con AddressSanitizer
 
@@ -139,7 +133,7 @@ O ejecutar un test específico:
 
 ### 🌐 Plataformas
 - **Linux** soportado.
-- **Windows** parcial (solo CPU y uptime).
+- **Windows** en desarrollo (los colectores de CPU y uptime aún no están integrados en la ejecución principal).
 - El soporte nativo para **macOS** permanece pendiente.
 
 ### 📊 Métricas monitoreadas
