@@ -1,10 +1,11 @@
-#pragma once
+
+#ifndef CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_NETWORK_HPP
+#define CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_NETWORK_HPP
 #include <string>
 #include <vector>
 #include "../../collectors/icollector.hpp"
 #include "../../collectors/error_recoleccion.hpp"
 #include "../../core/types.hpp"
-
 namespace chuspapulse::platform::linux_platform {
 
 /**
@@ -44,3 +45,5 @@ public:
 };
 
 } // namespace chuspapulse::platform::linux_platform
+
+#endif // CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_NETWORK_HPP
