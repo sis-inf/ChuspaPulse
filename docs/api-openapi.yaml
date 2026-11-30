@@ -166,15 +166,21 @@ paths:
               schema:
                 type: object
                 properties:
-                  port:
+                  interval_ms:
+                    type: integer
+                    example: 10000
+                  http_port:
                     type: integer
                     example: 8080
-                  refreshInterval:
-                    type: integer
-                    example: 5
-                  alertsEnabled:
-                    type: boolean
-                    example: true
+                  log_level:
+                    type: string
+                    example: info
+                  output_format:
+                    type: string
+                    example: json
+                  version:
+                    type: string
+                    example: 0.1.0
         500:
           description: Error interno del servidor
   /alerts:

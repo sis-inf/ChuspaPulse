@@ -237,9 +237,11 @@ curl http://localhost:8080/config
 
 ```json
 {
-  "port": 8080,
-  "refreshInterval": 5,
-  "alertsEnabled": true
+  "interval_ms": 10000,
+  "http_port": 8080,
+  "log_level": "info",
+  "output_format": "json",
+  "version": "0.1.0"
 }
 ```
 
