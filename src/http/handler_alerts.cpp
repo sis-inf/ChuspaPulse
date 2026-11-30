@@ -2,6 +2,7 @@
 
 #include <chrono>
 #include <ctime>
+#include <iostream>
 #include <stdexcept>
 
 #include <nlohmann/json.hpp>
@@ -47,37 +48,60 @@ std::string serializarAlertas(const std::vector<AlertaActiva>& alertas) {
 
 std::string handleAlerts(const chuspapulse::alertas::GestorAlertas& gestor,
                          const chuspapulse::MetricSnapshot& snap) {
-    try {
-        const std::string timestamp = formatearTimestamp(snap.timestamp);
+    const std::string timestamp = formatearTimestamp(snap.timestamp);
 
-        std::vector<AlertaActiva> activas;
-        int id = 0;
+    std::vector<AlertaActiva> activas;
+    int id = 0;
 
-        for (const auto& alerta : gestor.getAlertas()) {
-            ++id;
+    for (const auto& alerta : gestor.getAlertas()) {
+        ++id;
 
-            bool activa = false;
-            try {
-                activa = alerta.evaluar(snap);
-            } catch (const std::invalid_argument&) {
-                continue;  // métrica desconocida: se ignora esa alerta
-            } catch (const std::exception&) {
-                continue;  // fallo inesperado al evaluar: se ignora esa alerta
-            }
-            if (!activa) continue;
-
-            activas.push_back({id, alerta.mensaje(), timestamp});
+        bool activa = false;
+        try {
+            activa = alerta.evaluar(snap);
+        } catch (const std::invalid_argument&) {
+            continue;  // métrica desconocida: se ignora esa alerta
         }
+        if (!activa) continue;
 
-        return serializarAlertas(activas);
-    } catch (const std::exception&) {
-        // Fallo interno: se devuelve JSON válido en lugar de propagar la excepción.
-        const nlohmann::json error = {
-            {"alerts", nlohmann::json::array()},
-            {"error", "no se pudieron obtener las alertas"},
-        };
-        return error.dump();
+        activas.push_back({id, alerta.mensaje(), timestamp});
     }
+
+    return serializarAlertas(activas);
+}
+
+RespuestaAlertas responderAlertas(
+    bool tiene_consulta,
+    const std::function<std::string()>& generar_cuerpo) {
+    RespuestaAlertas respuesta;
+
+    if (tiene_consulta) {
+        respuesta.status = 400;
+        respuesta.cuerpo = nlohmann::json{
+            {"error", "parametro no soportado: GET /alerts no admite parametros de consulta"}
+        }.dump();
+        return respuesta;
+    }
+
+    try {
+        respuesta.status = 200;
+        respuesta.cuerpo = generar_cuerpo();
+    } catch (const std::exception& ex) {
+        std::cerr << "[handler_alerts] Error interno en /alerts (500): "
+                  << ex.what() << "\n";
+        respuesta.status = 500;
+        respuesta.cuerpo = nlohmann::json{
+            {"error", "error interno al generar las alertas"}
+        }.dump();
+    } catch (...) {
+        std::cerr << "[handler_alerts] Error interno desconocido en /alerts (500).\n";
+        respuesta.status = 500;
+        respuesta.cuerpo = nlohmann::json{
+            {"error", "error interno al generar las alertas"}
+        }.dump();
+    }
+
+    return respuesta;
 }
 
 } // namespace chuspapulse::http

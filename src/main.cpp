@@ -512,19 +512,21 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
 
     // GET /alerts
     server.Get("/alerts", [&storage, &gestorAlertas](
-        const httplib::Request&,
+        const httplib::Request& req,
         httplib::Response& res)
     {
-        chuspapulse::MetricSnapshot snap;  // en ceros si todavía no hay datos
-        if (auto ultimo = storage.last()) {
-            snap = construirMetricSnapshot(*ultimo);
-        }
+        const auto respuesta = chuspapulse::http::responderAlertas(
+            !req.params.empty(),
+            [&storage, &gestorAlertas]() {
+                chuspapulse::MetricSnapshot snap;  // en ceros si todavía no hay datos
+                if (auto ultimo = storage.last()) {
+                    snap = construirMetricSnapshot(*ultimo);
+                }
+                return chuspapulse::http::handleAlerts(gestorAlertas, snap);
+            });
 
-        res.status = 200;
-        res.set_content(
-            chuspapulse::http::handleAlerts(gestorAlertas, snap),
-            "application/json"
-        );
+        res.status = respuesta.status;
+        res.set_content(respuesta.cuerpo, "application/json");
     });
 
 
