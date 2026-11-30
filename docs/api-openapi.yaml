@@ -166,8 +166,11 @@ paths:
           description: Error interno del servidor
   /diagnostico:
     get:
-      summary: Diagnostico del sistema
-      description: Devuelve informacion de diagnostico del agente
+      summary: Diagnostico del sistema (pendiente de implementacion)
+      description: >-
+        PENDIENTE: este endpoint aun no esta implementado (no existe handler
+        en src/). Describe el comportamiento previsto.
+      x-estado: pendiente
       responses:
         200:
           description: Informacion de diagnostico
@@ -186,8 +189,11 @@ paths:
           description: Error interno del servidor
   /processes/top:
     get:
-      summary: Procesos principales
-      description: Devuelve los procesos que mas recursos consumen
+      summary: Procesos principales (pendiente de implementacion)
+      description: >-
+        PENDIENTE: este endpoint aun no esta implementado (no existe handler
+        en src/). Describe el comportamiento previsto.
+      x-estado: pendiente
       parameters:
         - name: limit
           in: query
