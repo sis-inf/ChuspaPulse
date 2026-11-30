@@ -21,10 +21,16 @@ paths:
                 properties:
                   status:
                     type: string
-                    example: UP
-                  uptime:
+                    example: ok
+                  uptime_seconds:
                     type: integer
                     example: 86400
+                  version:
+                    type: string
+                    example: 0.1.0
+                  hostname:
+                    type: string
+                    example: servidor-01
         500:
           description: Error interno del servidor
   /metrics:
@@ -116,18 +122,34 @@ paths:
               schema:
                 type: object
                 properties:
-                  history:
+                  total:
+                    type: integer
+                    example: 1
+                  snapshots:
                     type: array
                     items:
                       type: object
                       properties:
-                        cpu:
-                          type: number
-                        memory:
-                          type: number
                         timestamp:
-                          type: string
-                          format: date-time
+                          type: integer
+                          example: 1780835400
+                        metricas:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              nombre:
+                                type: string
+                                example: cpu.usage
+                              valor:
+                                type: number
+                                example: 21.4
+                              unidad:
+                                type: string
+                                example: percent
+                              timestamp:
+                                type: integer
+                                example: 1780835400
         400:
           description: Parametros invalidos o repetidos
         500:
@@ -174,11 +196,11 @@ paths:
                       properties:
                         id:
                           type: integer
-                        severity:
-                          type: string
-                          enum: [LOW, MEDIUM, HIGH, CRITICAL]
                         message:
                           type: string
+                        timestamp:
+                          type: string
+                          example: "2026-06-07T12:30:00Z"
         500:
           description: Error interno del servidor
   /version:

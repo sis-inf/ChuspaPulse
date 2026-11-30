@@ -92,16 +92,24 @@ curl "http://localhost:8080/metrics/history?limite=5"
 
 ```json
 {
-  "history": [
+  "total": 1,
+  "snapshots": [
     {
-      "cpu": 18.5,
-      "memory": 52.0,
-      "timestamp": "2026-06-07T12:00:00Z"
-    },
-    {
-      "cpu": 21.4,
-      "memory": 58.2,
-      "timestamp": "2026-06-07T12:30:00Z"
+      "timestamp": 1780835400,
+      "metricas": [
+        {
+          "nombre": "cpu.usage",
+          "valor": 21.4,
+          "unidad": "percent",
+          "timestamp": 1780835400
+        },
+        {
+          "nombre": "memory.used",
+          "valor": 8589934592,
+          "unidad": "bytes",
+          "timestamp": 1780835400
+        }
+      ]
     }
   ]
 }
@@ -259,8 +267,8 @@ curl http://localhost:8080/alerts
   "alerts": [
     {
       "id": 1,
-      "severity": "HIGH",
-      "message": "Uso de CPU superior al 90%"
+      "message": "Uso de CPU superior al 90%",
+      "timestamp": "2026-06-07T12:30:00Z"
     }
   ]
 }
