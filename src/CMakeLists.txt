@@ -13,6 +13,11 @@ target_sources(chuspapulse PRIVATE
     collectors/procesos/proc_collector.cpp
     collectors/procesos/top_procesos.cpp
     collectors/temperatura/temp_collector.cpp
+    collectors/collector_registry.cpp
+    collectors/procesos/collector_procesos.cpp
+    collectors/loadavg/collector_loadavg.cpp
+    collectors/uptime/collector_uptime.cpp
+    collectors/temperatura/collector_temperatura.cpp
     config/config.cpp
     formatters/formatter_json.cpp
     formatters/formatter_csv.cpp
