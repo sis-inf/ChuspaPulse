@@ -1,22 +1,24 @@
 # Auto-monitoreo del Agente
 
+> ⚠️ **Función prevista; no implementada.** Las métricas de auto-monitoreo descritas aquí no existen en la versión actual de ChuspaPulse: el agente no las calcula ni las expone. Este documento describe el diseño previsto. Estado: [roadmap](roadmap.md#funciones-previstas-no-implementadas).
+
 ## Descripción
 
-Además de recopilar métricas del sistema monitoreado, **ChuspaPulse** realiza un seguimiento de su propio estado de funcionamiento mediante un conjunto de métricas de auto-monitoreo.
+Además de recopilar métricas del sistema monitoreado, **ChuspaPulse** realizaría un seguimiento de su propio estado de funcionamiento mediante un conjunto de métricas de auto-monitoreo.
 
-Estas métricas permiten verificar que el agente se ejecuta correctamente, identificar consumos excesivos de recursos y detectar degradaciones de rendimiento antes de que afecten la recolección de información.
+Estas métricas permitirían verificar que el agente se ejecuta correctamente, identificar consumos excesivos de recursos y detectar degradaciones de rendimiento antes de que afecten la recolección de información.
 
-Es importante destacar que estas métricas describen el comportamiento del propio agente **ChuspaPulse**, no del equipo o sistema que está siendo monitoreado.
+Es importante destacar que estas métricas describirían el comportamiento del propio agente **ChuspaPulse**, no del equipo o sistema que está siendo monitoreado.
 
 ---
 
-# Métricas disponibles
+# Métricas previstas
 
 ## `chuspapulse.self_memory_bytes`
 
 ### Descripción
 
-Indica la cantidad de memoria utilizada por el proceso de ChuspaPulse.
+Indicaría la cantidad de memoria utilizada por el proceso de ChuspaPulse.
 
 ### Unidad
 
@@ -24,12 +26,12 @@ Bytes.
 
 ### Propósito
 
-Permite detectar incrementos anormales en el consumo de memoria, como posibles fugas (memory leaks) o un crecimiento inesperado durante la ejecución prolongada del agente.
+Permitiría detectar incrementos anormales en el consumo de memoria, como posibles fugas (memory leaks) o un crecimiento inesperado durante la ejecución prolongada del agente.
 
 ### Interpretación
 
-* Valores estables indican un consumo de memoria normal.
-* Un crecimiento continuo puede requerir una revisión del comportamiento del agente.
+* Valores estables indicarían un consumo de memoria normal.
+* Un crecimiento continuo podría requerir una revisión del comportamiento del agente.
 
 ---
 
@@ -37,7 +39,7 @@ Permite detectar incrementos anormales en el consumo de memoria, como posibles f
 
 ### Descripción
 
-Representa el porcentaje de uso de CPU correspondiente únicamente al proceso de ChuspaPulse.
+Representaría el porcentaje de uso de CPU correspondiente únicamente al proceso de ChuspaPulse.
 
 ### Unidad
 
@@ -45,12 +47,12 @@ Porcentaje (%).
 
 ### Propósito
 
-Permite verificar que el agente no consuma una cantidad excesiva de recursos del procesador mientras realiza las tareas de monitoreo.
+Permitiría verificar que el agente no consuma una cantidad excesiva de recursos del procesador mientras realiza las tareas de monitoreo.
 
 ### Interpretación
 
-* Un uso bajo suele ser el comportamiento esperado.
-* Un incremento sostenido puede indicar ciclos de trabajo demasiado frecuentes o procesamiento excesivo.
+* Un uso bajo sería el comportamiento esperado.
+* Un incremento sostenido podría indicar ciclos de trabajo demasiado frecuentes o procesamiento excesivo.
 
 ---
 
@@ -58,7 +60,7 @@ Permite verificar que el agente no consuma una cantidad excesiva de recursos del
 
 ### Descripción
 
-Mide el tiempo necesario para ejecutar un collector individual.
+Mediría el tiempo necesario para ejecutar un collector individual.
 
 ### Unidad
 
@@ -66,12 +68,12 @@ Milisegundos (ms).
 
 ### Propósito
 
-Permite identificar collectors cuyo tiempo de ejecución es superior al esperado.
+Permitiría identificar collectors cuyo tiempo de ejecución es superior al esperado.
 
 ### Interpretación
 
-* Duraciones bajas indican una ejecución eficiente.
-* Duraciones elevadas pueden señalar operaciones costosas o bloqueos durante la recolección de datos.
+* Duraciones bajas indicarían una ejecución eficiente.
+* Duraciones elevadas podrían señalar operaciones costosas o bloqueos durante la recolección de datos.
 
 ---
 
@@ -79,7 +81,7 @@ Permite identificar collectors cuyo tiempo de ejecución es superior al esperado
 
 ### Descripción
 
-Indica el tiempo total requerido para completar un ciclo completo de recolección de métricas.
+Indicaría el tiempo total requerido para completar un ciclo completo de recolección de métricas.
 
 ### Unidad
 
@@ -87,32 +89,32 @@ Milisegundos (ms).
 
 ### Propósito
 
-Permite conocer el rendimiento global del proceso de monitoreo y verificar si el tiempo de ejecución del ciclo permanece dentro de los límites esperados.
+Permitiría conocer el rendimiento global del proceso de monitoreo y verificar si el tiempo de ejecución del ciclo permanece dentro de los límites esperados.
 
 ### Interpretación
 
-* Un tiempo estable facilita mantener una frecuencia constante de monitoreo.
-* Un incremento progresivo puede afectar la periodicidad de la recolección.
+* Un tiempo estable facilitaría mantener una frecuencia constante de monitoreo.
+* Un incremento progresivo podría afectar la periodicidad de la recolección.
 
 ---
 
 # Importancia del auto-monitoreo
 
-Las métricas de auto-monitoreo ayudan a evaluar la salud del propio agente ChuspaPulse.
+Las métricas de auto-monitoreo ayudarían a evaluar la salud del propio agente ChuspaPulse.
 
-Gracias a ellas es posible detectar situaciones como:
+Gracias a ellas sería posible detectar situaciones como:
 
 * Consumo excesivo de memoria.
 * Uso elevado de CPU.
 * Collectors con tiempos de ejecución elevados.
 * Ciclos completos de monitoreo demasiado lentos.
 
-Esta información permite identificar problemas del agente antes de que afecten la calidad de las métricas recolectadas.
+Esta información permitiría identificar problemas del agente antes de que afecten la calidad de las métricas recolectadas.
 
 ---
 
 # Diferencia respecto a las métricas del sistema
 
-Las métricas de auto-monitoreo no describen el estado del sistema monitoreado.
+Las métricas de auto-monitoreo no describirían el estado del sistema monitoreado.
 
-Su objetivo es medir exclusivamente el comportamiento interno del proceso **ChuspaPulse**, permitiendo supervisar el rendimiento y la estabilidad del agente encargado de recopilar las métricas.
+Su objetivo sería medir exclusivamente el comportamiento interno del proceso **ChuspaPulse**, permitiendo supervisar el rendimiento y la estabilidad del agente encargado de recopilar las métricas.

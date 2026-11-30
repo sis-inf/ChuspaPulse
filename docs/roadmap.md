@@ -62,6 +62,23 @@ Pendientes:
 Pendientes:
 - Implementar soporte para macOS. Referencia: #5.
 
+## Funciones previstas (no implementadas)
+
+Funciones descritas en la documentación que aún no existen en el código. Cada documento enlazado lo indica con un aviso al inicio.
+
+| Funcionalidad | Estado | Documento | Issue |
+|---------------|--------|-----------|-------|
+| Modo watch (`--watch`) | Planificada | [watch-mode.md](watch-mode.md) | Sin issue aún |
+| Dashboard web (`GET /`) | Planificada | [dashboard-web.md](dashboard-web.md) | Sin issue aún |
+| CORS (`cors_origin`) | Planificada | [cors.md](cors.md) | Sin issue aún |
+| API key (`api_key`) | Planificada | [seguridad-api-key.md](seguridad-api-key.md) | Sin issue aún |
+| TLS (`tls_cert_path`, `tls_key_path`) | Planificada | [seguridad-tls.md](seguridad-tls.md) | Sin issue aún |
+| Logging JSON (`log_formato`) | Planificada | [guia-logging-estructurado.md](guia-logging-estructurado.md) | Sin issue aún |
+| Auto-monitoreo del agente | Planificada | [auto-monitoreo-agente.md](auto-monitoreo-agente.md) | Sin issue aún |
+| Webhooks de alertas y reglas con `[[alertas.reglas]]` | Planificada | [casos-de-uso-avanzados.md](casos-de-uso-avanzados.md) | Sin issue aún |
+| Retención de datos y downsampling (`retencion_dias`) | Planificada | [casos-de-uso-avanzados.md](casos-de-uso-avanzados.md) | Sin issue aún |
+| Exportación en formato Influx | Planificada | [casos-de-uso-avanzados.md](casos-de-uso-avanzados.md) | Sin issue aún |
+
 ## Leyenda
 
 ### Estados
