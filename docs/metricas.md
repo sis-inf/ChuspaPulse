@@ -11,9 +11,9 @@ esperada de muestreo.
 | Métrica        | Descripción                                                                 | Unidad de medida        | Frecuencia de muestreo |
 |----------------|-----------------------------------------------------------------------------|--------------------------|------------------------|
 | CPU            | Porcentaje de uso del procesador en un intervalo de tiempo determinado.     | Porcentaje (%)           | Cada 1 segundo         |
-| RAM            | Cantidad de memoria RAM utilizada en el sistema.                            | Bytes                    | Cada 1 segundo         |
+| RAM            | Cantidad de memoria RAM utilizada en el sistema.                            | Bytes                    | Cada 1 segundo         | segundo         |
 | Disco          | Uso del almacenamiento en disco, incluyendo espacio total, usado y libre.   | Bytes                    | Cada 5 segundos        |
-| Red            | Bytes enviados y recibidos por las interfaces de red, acumulados desde el arranque. | Bytes acumulados (contador) | Cada 1 segundo |     |
+| Red            | Bytes enviados y recibidos por las interfaces de red, acumulados desde el arranque. | Bytes acumulados (contador)
 | Procesos       | Número total de procesos activos en el sistema.                              | Cantidad (#)             | Cada 2 segundos        |
 | Carga del sistema | Promedio de carga del sistema en intervalos de 1, 5 y 15 minutos.        | Valor numérico (load avg)| Cada 5 segundos        |
 
@@ -61,7 +61,6 @@ esperada de muestreo.
 - **Rango normal**: Valor ≤ cantidad de núcleos del procesador
 - **Valor anormalmente alto**: Valor superior a núcleos → sistema saturado
 - **Valor anormalmente bajo**: Carga mínima, recursos libres
-- **Nombres de métricas**: `loadavg.1` / `loadavg.5` / `loadavg.15`
 
 ## Selección de métricas con `--metrics`
 
