@@ -27,8 +27,7 @@ paths:
                     example: 86400
         500:
           description: Error interno del servidor
-    /metrics:
-    
+  /metrics:
     get:
       summary: Metricas actuales
       description: >-
@@ -258,5 +257,132 @@ paths:
                           type: number
                         memoria:
                           type: number
+        500:
+          description: Error interno del servidor
+  /ready:
+    get:
+      summary: Chequeo de readiness
+      description: >-
+        Indica si el servicio esta preparado para recibir solicitudes.
+        Evalua storage y sampler.
+      responses:
+        200:
+          description: Todos los componentes requeridos estan disponibles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+                  componentes:
+                    type: object
+                    properties:
+                      storage:
+                        type: boolean
+                        example: true
+                      sampler:
+                        type: boolean
+                        example: true
+        503:
+          description: Al menos un componente no esta disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  componentes:
+                    type: object
+                    properties:
+                      storage:
+                        type: boolean
+                        example: false
+                      sampler:
+                        type: boolean
+                        example: true
+  /alerts/history:
+    get:
+      summary: Historial de alertas
+      description: >-
+        Obtiene el historial de alertas persistido, ordenado por timestamp
+        descendente.
+      parameters:
+        - name: limite
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          description: Cantidad maxima de alertas a devolver
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Cantidad de alertas a omitir
+      responses:
+        200:
+          description: Historial de alertas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    timestamp:
+                      type: integer
+                      example: 1780833600
+                    metrica:
+                      type: string
+                      example: cpu
+                    umbral:
+                      type: number
+                      example: 80.0
+                    valor:
+                      type: number
+                      example: 91.5
+                    mensaje:
+                      type: string
+                      example: CPU por encima del umbral
+        400:
+          description: Algun parametro no es un entero o esta fuera de rango
+        500:
+          description: Error interno del servidor
+  /metrics/prometheus:
+    get:
+      summary: Metricas en formato Prometheus
+      description: >-
+        Expone el snapshot mas reciente en formato compatible con Prometheus.
+        Si todavia no hay datos responde 200 con el cuerpo vacio. No acepta
+        parametros: cualquier query string se rechaza con 400.
+      responses:
+        200:
+          description: Metricas en formato Prometheus
+          content:
+            "text/plain; version=0.0.4":
+              schema:
+                type: string
+        400:
+          description: La peticion incluye parametros no soportados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: parametros no soportados
         500:
           description: Error interno del servidor
