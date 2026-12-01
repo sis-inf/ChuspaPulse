@@ -228,6 +228,8 @@ TEST_F(AlertsEndpointTest, ErrorInternoDevuelve500ConJson) {
 
     ASSERT_TRUE(res);
     EXPECT_EQ(res->status, 500);
+    EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+              std::string::npos);
 
     const auto json = nlohmann::json::parse(res->body);
     EXPECT_TRUE(json.contains("error"));
