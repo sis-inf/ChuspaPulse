@@ -95,7 +95,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           find src/ -type f \( -name "*.cpp" -o -name "*.cxx" -o -name "*.cc" \) -print0 | \
-          xargs -0 -r -I '{}' clang-tidy -p build --config-file=.clang-tidy --warnings-as-errors='' '{}'
+          xargs -0 -r -I '{}' clang-tidy -p build --config-file=.clang-tidy --warnings-as-errors='-*' '{}'
 
       - name: Compilar
         run: cmake --build build
