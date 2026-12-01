@@ -1,0 +1,20 @@
+apiVersion: v2
+name: chuspapulse
+description: Agente ligero de monitoreo de infraestructura Linux para CPU, memoria, disco, red, procesos y carga del sistema.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - chuspapulse
+  - monitoring
+  - metrics
+  - observability
+  - prometheus
+  - kubernetes
+home: https://github.com/sis-inf/ChuspaPulse
+sources:
+  - https://github.com/sis-inf/ChuspaPulse
+maintainers:
+  - name: Erwin Saul
+    email: 58051781+erwinsaul@users.noreply.github.com
+    url: https://github.com/erwinsaul
