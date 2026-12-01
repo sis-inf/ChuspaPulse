@@ -1,14 +1,13 @@
 #include "cpu_usage.hpp"
 #include "../../collectors/error_recoleccion.hpp"
 
-#include <chrono>
 #include <ctime>
 #include <exception>
 #include <fstream>
 #include <iostream>
+#include <mutex>
 #include <sstream>
 #include <string>
-#include <thread>
 
 /// @brief Lee y parsea los contadores de CPU desde /proc/stat.
 /// @param ruta Ruta al archivo de estadísticas.
@@ -87,43 +86,48 @@ uint64_t CalcularTicksOciosos(const ContadoresCPU& c) {
   return c.ocioso + c.espera_io;
 }
 
-/// @brief Calcula el uso de CPU en porcentaje.
-/// Se basa en dos lecturas de /proc/stat separadas por 100 milisegundos.
-/// @return Valor entre 0.0 y 100.0 que representa el uso de CPU, o 0.0 ante un fallo controlado.
+double CalcularUsoCPU(const ContadoresCPU& anterior, const ContadoresCPU& actual) {
+  const uint64_t total1 = CalcularTicksTotales(anterior);
+  const uint64_t total2 = CalcularTicksTotales(actual);
+  const uint64_t ocioso1 = CalcularTicksOciosos(anterior);
+  const uint64_t ocioso2 = CalcularTicksOciosos(actual);
+
+  // Validar posibles inconsistencias
+  if (total2 <= total1 || ocioso2 < ocioso1) {
+    std::cerr << "[cpu_usage] Advertencia: contadores de CPU inconsistentes entre lecturas (total1="
+              << total1 << ", total2=" << total2 << "). Retornando 0.0.\n";
+    return 0.0;
+  }
+
+  const uint64_t delta_total  = total2 - total1;
+  const uint64_t delta_ocioso = ocioso2 - ocioso1;
+
+  double uso = static_cast<double>(delta_total - delta_ocioso) / static_cast<double>(delta_total) * 100.0;
+
+  if (uso < 0.0)   uso = 0.0;
+  if (uso > 100.0) uso = 100.0;
+
+  return uso;
+}
+
 double ObtenerUsoCPU() {
+  static std::mutex candado;
+  static bool hayMuestraAnterior = false;
+  static ContadoresCPU muestraAnterior{};
+
   try {
-    // Primera lectura
-    ContadoresCPU lectura1 = LeerEstadisticasCPU();
-    uint64_t total1 = CalcularTicksTotales(lectura1);
-    uint64_t ocioso1 = CalcularTicksOciosos(lectura1);
+    const ContadoresCPU actual = LeerEstadisticasCPU();
 
-    // Esperar 100 milisegundos
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    std::lock_guard<std::mutex> guardia(candado);
 
-    // Segunda lectura
-    ContadoresCPU lectura2 = LeerEstadisticasCPU();
-    uint64_t total2 = CalcularTicksTotales(lectura2);
-    uint64_t ocioso2 = CalcularTicksOciosos(lectura2);
-
-    // Validar posibles inconsistencias
-    if (total2 <= total1 || ocioso2 < ocioso1) {
-      std::cerr << "[cpu_usage] Advertencia: contadores de CPU inconsistentes entre lecturas (total1="
-                << total1 << ", total2=" << total2 << "). Retornando 0.0.\n";
+    if (!hayMuestraAnterior) {
+      muestraAnterior = actual;
+      hayMuestraAnterior = true;
       return 0.0;
     }
 
-    uint64_t delta_total  = total2 - total1;
-    uint64_t delta_ocioso = ocioso2 - ocioso1;
-
-    if (delta_total == 0) {
-      return 0.0;
-    }
-
-    double uso = static_cast<double>(delta_total - delta_ocioso) / static_cast<double>(delta_total) * 100.0;
-
-    if (uso < 0.0)   uso = 0.0;
-    if (uso > 100.0) uso = 100.0;
-
+    const double uso = CalcularUsoCPU(muestraAnterior, actual);
+    muestraAnterior = actual;
     return uso;
   } catch (const std::exception& ex) {
     std::cerr << "[cpu_usage] Fallo controlado al obtener uso de CPU: " << ex.what()
