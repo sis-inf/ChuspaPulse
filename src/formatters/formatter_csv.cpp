@@ -67,9 +67,9 @@ std::string FormatterCSV::filaDeSnapshot(const chuspapulse::core::Snapshot& snap
 std::string FormatterCSV::formatear(const chuspapulse::core::Snapshot& snapshot) const {
     std::string resultado;
 
-    if (!cabecераEmitida_) {
+    if (!cabeceraEmitida_) {
         resultado += cabecera();
-        cabecераEmitida_ = true;
+        cabeceraEmitida_ = true;
     }
 
     resultado += filaDeSnapshot(snapshot);

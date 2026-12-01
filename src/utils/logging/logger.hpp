@@ -4,6 +4,11 @@
 #include <mutex>
 #include <string>
 
+// Windows headers define ERROR as a macro, which collides with LogLevel::ERROR.
+#ifdef ERROR
+#undef ERROR
+#endif
+
 namespace chuspapulse::utils::logging {
 
 /**
