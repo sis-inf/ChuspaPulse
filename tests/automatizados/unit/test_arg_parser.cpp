@@ -4,7 +4,9 @@
 #include <string>
 #include <vector>
 #include <cstdlib>
+#ifndef _WIN32
 #include <sys/wait.h>
+#endif
 
 #include "cli/arg_parser.h"
 
@@ -311,14 +313,15 @@ namespace {
 // o, si las pruebas estan en build/tests, en build/bin.
 fs::path buscarEjecutable()
 {
-    const fs::path carpeta =
-        fs::read_symlink("/proc/self/exe").parent_path();
+    const fs::path carpeta = fs::current_path();
 
     for (const fs::path& candidato :
          {carpeta / "chuspapulse",
+          carpeta / "bin" / "chuspapulse",
+          carpeta / "build" / "bin" / "chuspapulse",
           carpeta.parent_path() / "bin" / "chuspapulse"}) {
-        if (fs::exists(candidato)) {
-            return candidato;
+        if (fs::is_regular_file(candidato)) {
+            return fs::absolute(candidato);
         }
     }
     return {};
@@ -328,10 +331,20 @@ fs::path buscarEjecutable()
 // salida (-1 si no termino normalmente).
 int ejecutarCodigoSalida(const fs::path& exe, const std::string& argumentos)
 {
+#ifdef _WIN32
+    const char* salida_nula = "NUL";
+#else
+    const char* salida_nula = "/dev/null";
+#endif
     const std::string comando =
-        "\"" + exe.string() + "\" " + argumentos + " > /dev/null 2>&1";
+        "\"" + exe.string() + "\" " + argumentos + " > " + salida_nula +
+        " 2>&1";
     const int estado = std::system(comando.c_str());
+#ifdef _WIN32
+    return estado;
+#else
     return WIFEXITED(estado) ? WEXITSTATUS(estado) : -1;
+#endif
 }
 
 }  // namespace
