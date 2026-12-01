@@ -3,6 +3,10 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <cstdlib>
+#ifndef _WIN32
+#include <sys/wait.h>
+#endif
 
 #include "cli/arg_parser.h"
 
@@ -39,6 +43,21 @@ protected:
         }
 
         return chuspapulse::cli::parse_arguments(
+            static_cast<int>(argv.size()), argv.data(), opciones);
+    }
+
+    chuspapulse::cli::ResultadoParseo analizar(
+        std::vector<std::string> args,
+        chuspapulse::cli::CliOptions& opciones)
+    {
+        args.insert(args.begin(), "chuspapulse");
+
+        std::vector<char*> argv;
+        for (auto& a : args) {
+            argv.push_back(a.data());
+        }
+
+        return chuspapulse::cli::analizar_argumentos(
             static_cast<int>(argv.size()), argv.data(), opciones);
     }
 
@@ -258,4 +277,92 @@ TEST_F(ArgParserTest, IntervalSinValorFalla)
     std::string salida = testing::internal::GetCapturedStderr();
 
     EXPECT_NE(salida.find("falta valor para --interval"), std::string::npos);
+}
+
+// --- Codigo de salida de --help (issue #1826) ---
+
+TEST_F(ArgParserTest, HelpMuestraAyudaYNoEsError)
+{
+    chuspapulse::cli::CliOptions opciones;
+
+    testing::internal::CaptureStdout();
+    const auto resultado = analizar({"--help"}, opciones);
+    std::string salida = testing::internal::GetCapturedStdout();
+
+    EXPECT_EQ(resultado, chuspapulse::cli::ResultadoParseo::AyudaMostrada);
+    EXPECT_FALSE(salida.empty());
+}
+
+TEST_F(ArgParserTest, ArgumentoInvalidoDevuelveError)
+{
+    chuspapulse::cli::CliOptions opciones;
+
+    testing::internal::CaptureStderr();
+    const auto resultado = analizar({"--opcion-invalida"}, opciones);
+    std::string salida = testing::internal::GetCapturedStderr();
+
+    EXPECT_EQ(resultado, chuspapulse::cli::ResultadoParseo::Error);
+    EXPECT_NE(salida.find("argumento desconocido"), std::string::npos);
+}
+
+// --- Codigo de salida real del ejecutable (issue #1826) ---
+
+namespace {
+
+// Busca el ejecutable chuspapulse junto al binario de prueba (build/bin)
+// o, si las pruebas estan en build/tests, en build/bin.
+fs::path buscarEjecutable()
+{
+    const fs::path carpeta = fs::current_path();
+
+    for (const fs::path& candidato :
+         {carpeta / "chuspapulse",
+          carpeta / "bin" / "chuspapulse",
+          carpeta / "build" / "bin" / "chuspapulse",
+          carpeta.parent_path() / "bin" / "chuspapulse"}) {
+        if (fs::is_regular_file(candidato)) {
+            return fs::absolute(candidato);
+        }
+    }
+    return {};
+}
+
+// Ejecuta el programa con los argumentos dados y devuelve su codigo de
+// salida (-1 si no termino normalmente).
+int ejecutarCodigoSalida(const fs::path& exe, const std::string& argumentos)
+{
+#ifdef _WIN32
+    const char* salida_nula = "NUL";
+#else
+    const char* salida_nula = "/dev/null";
+#endif
+    const std::string comando =
+        "\"" + exe.string() + "\" " + argumentos + " > " + salida_nula +
+        " 2>&1";
+    const int estado = std::system(comando.c_str());
+#ifdef _WIN32
+    return estado;
+#else
+    return WIFEXITED(estado) ? WEXITSTATUS(estado) : -1;
+#endif
+}
+
+}  // namespace
+
+TEST_F(ArgParserTest, HelpTerminaConCodigoDeSalida0)
+{
+    const fs::path exe = buscarEjecutable();
+    ASSERT_FALSE(exe.empty())
+        << "No se encontro el ejecutable chuspapulse junto al test";
+
+    EXPECT_EQ(ejecutarCodigoSalida(exe, "--help"), 0);
+}
+
+TEST_F(ArgParserTest, ArgumentoInvalidoTerminaConCodigoDeSalida1)
+{
+    const fs::path exe = buscarEjecutable();
+    ASSERT_FALSE(exe.empty())
+        << "No se encontro el ejecutable chuspapulse junto al test";
+
+    EXPECT_EQ(ejecutarCodigoSalida(exe, "--opcion-invalida"), 1);
 }

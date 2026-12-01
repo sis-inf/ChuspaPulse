@@ -190,7 +190,7 @@ TEST_F(IntegrationCargaConfigTest, TomlMalFormadoLanzaErrorConfig) {
 TEST_F(IntegrationCargaConfigTest, NivelLogNoPermitidoLanzaInvalidArgument) {
   const std::string ruta = escribirArchivo("nivel_log = \"verbose\"\n");
 
-  EXPECT_THROW(cargar(ruta), std::invalid_argument);
+  EXPECT_THROW(cargar(ruta), ErrorConfig);
 }
 
 // Pruebas de límites y valores inválidos de los umbrales.
@@ -199,34 +199,34 @@ TEST_F(IntegrationCargaConfigTest, UmbralesNegativosLanzanInvalidArgument) {
   const std::string rutaCpu = escribirArchivo(
       "[umbrales]\ncpu_max = -1.0\n");
 
-  EXPECT_THROW(cargar(rutaCpu), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaCpu), ErrorConfig);
 
   const std::string rutaRam = escribirArchivo(
       "[umbrales]\nram_max = -1.0\n");
 
-  EXPECT_THROW(cargar(rutaRam), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaRam), ErrorConfig);
 
   const std::string rutaDisco = escribirArchivo(
       "[umbrales]\ndisco_max = -1.0\n");
 
-  EXPECT_THROW(cargar(rutaDisco), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaDisco), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, UmbralesMayoresA100LanzanInvalidArgument) {
   const std::string rutaCpu = escribirArchivo(
       "[umbrales]\ncpu_max = 100.1\n");
 
-  EXPECT_THROW(cargar(rutaCpu), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaCpu), ErrorConfig);
 
   const std::string rutaRam = escribirArchivo(
       "[umbrales]\nram_max = 100.1\n");
 
-  EXPECT_THROW(cargar(rutaRam), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaRam), ErrorConfig);
 
   const std::string rutaDisco = escribirArchivo(
       "[umbrales]\ndisco_max = 100.1\n");
 
-  EXPECT_THROW(cargar(rutaDisco), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaDisco), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, UmbralesEnLimiteInferiorSeAceptan) {
@@ -263,14 +263,14 @@ TEST_F(IntegrationCargaConfigTest, IntervaloCeroLanzaInvalidArgument) {
   const std::string ruta = escribirArchivo(
       "[sampler]\nintervalo_segundos = 0\n");
 
-  EXPECT_THROW(cargar(ruta), std::invalid_argument);
+  EXPECT_THROW(cargar(ruta), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, IntervaloNegativoLanzaInvalidArgument) {
   const std::string ruta = escribirArchivo(
       "[sampler]\nintervalo_segundos = -1\n");
 
-  EXPECT_THROW(cargar(ruta), std::invalid_argument);
+  EXPECT_THROW(cargar(ruta), ErrorConfig);
 }
 
 // Pruebas de límites del puerto del servidor.
@@ -279,14 +279,14 @@ TEST_F(IntegrationCargaConfigTest, PuertoCeroLanzaInvalidArgument) {
   const std::string ruta = escribirArchivo(
       "[servidor]\npuerto = 0\n");
 
-  EXPECT_THROW(cargar(ruta), std::invalid_argument);
+  EXPECT_THROW(cargar(ruta), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, PuertoMayorA65535LanzaInvalidArgument) {
   const std::string ruta = escribirArchivo(
       "[servidor]\npuerto = 65536\n");
 
-  EXPECT_THROW(cargar(ruta), std::invalid_argument);
+  EXPECT_THROW(cargar(ruta), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, PuertoEnLimiteInferiorSeAcepta) {
@@ -312,21 +312,21 @@ TEST_F(IntegrationCargaConfigTest, PuertoEnLimiteSuperiorSeAcepta) {
 TEST_F(IntegrationCargaConfigTest, PuertoInvalidoEnVariableEntornoLanzaError) {
   definirVariable("CHUSPAPULSE_SERVIDOR_PUERTO", "65536");
 
-  EXPECT_THROW(cargar(rutaInexistente()), std::invalid_argument);
+  EXPECT_THROW(cargar(rutaInexistente()), ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, IntervaloCeroEnVariableEntornoLanzaError) {
   definirVariable("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "0");
 
   EXPECT_THROW(cargar(escribirArchivo(kTomlValido)),
-               std::invalid_argument);
+               ErrorConfig);
 }
 
 TEST_F(IntegrationCargaConfigTest, IntervaloNegativoEnVariableEntornoLanzaError) {
   definirVariable("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "-5");
 
   EXPECT_THROW(cargar(escribirArchivo(kTomlValido)),
-               std::invalid_argument);
+               ErrorConfig);
 }
 
 // Pruebas de recarga de configuración.

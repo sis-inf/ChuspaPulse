@@ -129,7 +129,7 @@ TEST_F(IntegrationHealthTest, ReadyConTodosLosComponentesNoDisponiblesDevuelve50
   EXPECT_EQ(res->get_header_value("Content-Type"), "application/json");
   EXPECT_EQ(
       res->body,
-      R"({"status":"not_ready","components":{"storage":false,"sampler":false}})");
+      R"({"status":"not_ready","componentes":{"storage":false,"sampler":false}})");
 }
 
 TEST_F(IntegrationHealthTest, HealthResponde200AunqueComprobacionLanceExcepcion) {

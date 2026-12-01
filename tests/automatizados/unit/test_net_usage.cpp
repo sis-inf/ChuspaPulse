@@ -3,11 +3,12 @@
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
+#include <atomic>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <stdexcept>
 #include <string>
-#include <unistd.h>
 
 #include "collectors/network/net_usage.cpp"
 
@@ -20,14 +21,14 @@ protected:
     std::filesystem::path ruta;
 
     void SetUp() override {
-        std::string plantilla =
-            (std::filesystem::temp_directory_path() /
-             "chuspapulse_net_XXXXXX").string();
-
-        const char* creado = mkdtemp(plantilla.data());
-        ASSERT_NE(creado, nullptr);
-
-        directorio = creado;
+        static std::atomic<std::uint64_t> secuencia{0};
+        const auto ahora = std::chrono::steady_clock::now()
+                               .time_since_epoch()
+                               .count();
+        directorio = std::filesystem::temp_directory_path() /
+                     ("chuspapulse_net_" + std::to_string(ahora) + "_" +
+                      std::to_string(secuencia.fetch_add(1)));
+        ASSERT_TRUE(std::filesystem::create_directory(directorio));
         ruta = directorio / "net_dev";
     }
 
@@ -52,7 +53,15 @@ protected:
         archivo.close();
         ASSERT_FALSE(archivo.fail());
     }
+
+    void escribirDatosColector() {
+        escribir(
+            "eth0: 100 1 0 0 0 0 0 0 200 2 0 0 0 0 0 0\n"
+        );
+    }
 };
+
+class NetworkCollectorTest : public NetUsageTest {};
 
 TEST_F(NetUsageTest, LeeBytesDeUnaInterfaz) {
     escribir(
@@ -218,30 +227,33 @@ TEST_F(NetUsageTest, LecturaValidaDespuesDeUnError) {
     EXPECT_EQ(uso.tx_bytes_total, 200U);
 }
 
-TEST(NetworkCollectorTest, NombreEsNetwork) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, NombreEsNetwork) {
+    NetworkCollector collector(ruta.string());
 
     EXPECT_EQ(collector.nombre(), "network");
 }
 
-TEST(NetworkCollectorTest, FuncionaComoICollector) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, FuncionaComoICollector) {
+    escribirDatosColector();
+    NetworkCollector collector(ruta.string());
     ICollector& interfaz = collector;
 
     EXPECT_EQ(interfaz.nombre(), "network");
     EXPECT_NO_THROW(interfaz.recolectar());
 }
 
-TEST(NetworkCollectorTest, DevuelveDosMetricas) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, DevuelveDosMetricas) {
+    escribirDatosColector();
+    NetworkCollector collector(ruta.string());
 
     const auto metricas = collector.recolectar();
 
     EXPECT_EQ(metricas.size(), 2U);
 }
 
-TEST(NetworkCollectorTest, NombresYUnidadesCorrectos) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, NombresYUnidadesCorrectos) {
+    escribirDatosColector();
+    NetworkCollector collector(ruta.string());
 
     const auto metricas = collector.recolectar();
 
@@ -253,8 +265,9 @@ TEST(NetworkCollectorTest, NombresYUnidadesCorrectos) {
     EXPECT_EQ(metricas[1].unidad, "bytes");
 }
 
-TEST(NetworkCollectorTest, ValoresEnRangosValidos) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, ValoresEnRangosValidos) {
+    escribirDatosColector();
+    NetworkCollector collector(ruta.string());
 
     const auto metricas = collector.recolectar();
 
@@ -266,8 +279,9 @@ TEST(NetworkCollectorTest, ValoresEnRangosValidos) {
     }
 }
 
-TEST(NetworkCollectorTest, MarcasDeTiempoValidas) {
-    NetworkCollector collector;
+TEST_F(NetworkCollectorTest, MarcasDeTiempoValidas) {
+    escribirDatosColector();
+    NetworkCollector collector(ruta.string());
 
     const auto antes = static_cast<std::int64_t>(std::time(nullptr));
     const auto metricas = collector.recolectar();

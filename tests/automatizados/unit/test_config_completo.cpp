@@ -11,6 +11,26 @@
 
 namespace fs = std::filesystem;
 
+namespace {
+
+void establecerVariableEntorno(const char* nombre, const char* valor) {
+#ifdef _WIN32
+    _putenv_s(nombre, valor);
+#else
+    setenv(nombre, valor, 1);
+#endif
+}
+
+void eliminarVariableEntorno(const char* nombre) {
+#ifdef _WIN32
+    _putenv_s(nombre, "");
+#else
+    unsetenv(nombre);
+#endif
+}
+
+}  // namespace
+
 class ConfigCompletoTest : public ::testing::Test {
 protected:
     std::string archivo_;
@@ -143,7 +163,7 @@ TEST_F(ConfigCompletoTest, PuertoNuevoInvalidoSeRechaza)
     out << "[servidor]\npuerto = 9014\n[http]\npuerto = \"9015\"\n";
     out.close();
 
-    EXPECT_THROW(chuspapulse::config::cargar(archivo_), std::invalid_argument);
+    EXPECT_THROW(chuspapulse::config::cargar(archivo_), chuspapulse::config::ErrorConfig);
 }
 
 TEST_F(ConfigCompletoTest, IntervaloInvalidoLanzaExcepcion)
@@ -158,7 +178,7 @@ TEST_F(ConfigCompletoTest, IntervaloInvalidoLanzaExcepcion)
 
     EXPECT_THROW(
         chuspapulse::config::cargar(archivo_),
-        std::invalid_argument
+        chuspapulse::config::ErrorConfig
     );
 }
 
@@ -234,22 +254,58 @@ TEST_F(ConfigCompletoTest, PuertoTomlInvalidoLanzaExcepcion)
             out << "[servidor]\npuerto = " << valor << "\n";
         }
         EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                     std::invalid_argument)
+                     chuspapulse::config::ErrorConfig)
             << "puerto = " << valor;
     }
 }
 
 TEST_F(ConfigCompletoTest, PuertoEnvInvalidoLanzaExcepcion)
 {
-    setenv("CHUSPAPULSE_SERVIDOR_PUERTO", "70000", 1);
+    establecerVariableEntorno("CHUSPAPULSE_SERVIDOR_PUERTO", "70000");
     EXPECT_THROW(chuspapulse::config::cargar("no_existe_1524.toml"),
-                 std::invalid_argument);
+                 chuspapulse::config::ErrorConfig);
 
-    setenv("CHUSPAPULSE_SERVIDOR_PUERTO", "9091", 1);
+    establecerVariableEntorno("CHUSPAPULSE_SERVIDOR_PUERTO", "9091");
     EXPECT_EQ(chuspapulse::config::cargar("no_existe_1524.toml").servidor.puerto,
               9091);
 
-    unsetenv("CHUSPAPULSE_SERVIDOR_PUERTO");
+    eliminarVariableEntorno("CHUSPAPULSE_SERVIDOR_PUERTO");
+}
+
+TEST_F(ConfigCompletoTest, IntervaloEnvInvalidoLanzaErrorConfig)
+{
+    for (const char* valor : {"30s", "abc", "0", "-5"}) {
+        establecerVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", valor);
+        EXPECT_THROW(chuspapulse::config::cargar("no_existe_1823.toml"),
+                     chuspapulse::config::ErrorConfig)
+            << "env = " << valor;
+    }
+
+    eliminarVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS");
+}
+
+TEST_F(ConfigCompletoTest, IntervaloEnvValidoSeAcepta)
+{
+    establecerVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "15");
+    EXPECT_EQ(chuspapulse::config::cargar("no_existe_1823.toml")
+                  .sampler.intervalo_segundos,
+              15);
+
+    eliminarVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS");
+}
+
+TEST_F(ConfigCompletoTest, IntervaloEnvInvalidoConArchivoValidoLanzaErrorConfig)
+{
+    {
+        std::ofstream out(archivo_);
+        out << "[sampler]\nintervalo_segundos = 5\n";
+    }
+
+    establecerVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "abc");
+    EXPECT_THROW(chuspapulse::config::cargar(archivo_),
+                 chuspapulse::config::ErrorConfig);
+
+    eliminarVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS");
 }
 
 TEST_F(ConfigCompletoTest, OutputFormatTextSeAcepta)
@@ -293,8 +349,8 @@ TEST_F(ConfigCompletoTest, OutputFormatInvalidoLanzaExcepcion)
 
     try {
         chuspapulse::config::cargar(archivo_);
-        FAIL() << "Se esperaba std::invalid_argument";
-    } catch (const std::invalid_argument& e) {
+        FAIL() << "Se esperaba ErrorConfig";
+    } catch (const chuspapulse::config::ErrorConfig& e) {
         EXPECT_NE(std::string(e.what()).find("output_format: xml"),
                   std::string::npos);
     }
@@ -302,14 +358,14 @@ TEST_F(ConfigCompletoTest, OutputFormatInvalidoLanzaExcepcion)
 
 TEST_F(ConfigCompletoTest, OutputFormatInvalidoPorEnvSinArchivoLanzaExcepcion)
 {
-    setenv("CHUSPAPULSE_OUTPUT_FORMAT", "xml", 1);
+    establecerVariableEntorno("CHUSPAPULSE_OUTPUT_FORMAT", "xml");
 
     EXPECT_THROW(
         chuspapulse::config::cargar("no_existe.toml"),
-        std::invalid_argument
+        chuspapulse::config::ErrorConfig
     );
 
-    unsetenv("CHUSPAPULSE_OUTPUT_FORMAT");
+    eliminarVariableEntorno("CHUSPAPULSE_OUTPUT_FORMAT");
 }
 
 TEST_F(ConfigCompletoTest, SinIntervalCliSeUsaIntervaloPorDefecto)
@@ -345,9 +401,9 @@ TEST_F(ConfigCompletoTest, IntervalCliPrevaleceSobreArchivo)
 
 TEST_F(ConfigCompletoTest, IntervalCliPrevaleceSobreVariableDeEntorno)
 {
-    setenv("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "7", 1);
+    establecerVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS", "7");
     auto cfg = chuspapulse::config::cargar("no_existe.toml");
-    unsetenv("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS");
+    eliminarVariableEntorno("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS");
 
     chuspapulse::cli::CliOptions sin_cli;
     EXPECT_TRUE(parsear({}, sin_cli));
@@ -399,7 +455,7 @@ TEST_F(ConfigCompletoTest, UmbralesFueraDeRangoLanzanExcepcion)
                 out.close();
             }
             EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                         std::invalid_argument)
+                         chuspapulse::config::ErrorConfig)
                 << campo << " = " << valor;
         }
     }
@@ -409,7 +465,7 @@ TEST_F(ConfigCompletoTest, IntervaloCeroEnTomlLanzaExcepcion)
 {
     crearArchivoConIntervalo(0);
     EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                 std::invalid_argument);
+                 chuspapulse::config::ErrorConfig);
 }
 
 TEST_F(ConfigCompletoTest, ArchivoTomlInvalidoLanzaExcepcion)
@@ -419,5 +475,5 @@ TEST_F(ConfigCompletoTest, ArchivoTomlInvalidoLanzaExcepcion)
     out.close();
 
     EXPECT_THROW(chuspapulse::config::cargar(archivo_),
-                 std::exception);
+                 chuspapulse::config::ErrorConfig);
 }

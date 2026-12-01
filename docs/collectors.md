@@ -28,15 +28,19 @@ No tiene campos de datos, ya que es una interfaz abstracta pura.
 
 ## Collectors disponibles
 
+> **Nota:** los nombres de esta tabla son los que emite cada collector. Los nombres con los que se guardan y se exponen en `/metrics/prometheus` se describen en `docs/metricas_agente.md`.
+
 | Nombre | Archivo | Fuente de datos Linux | Métricas que retorna |
 |--------|---------|----------------------|---------------------|
-| CPU | `src/collectors/cpu/cpu_usage.cpp` | `/proc/stat` | `cpu.usage` (porcentaje) |
-| Memoria | `src/collectors/memory/ram_usage.cpp` | `/proc/meminfo` | `ram.total`, `ram.used`, `ram.available` (bytes) |
+| CPU | `src/collectors/cpu/cpu_usage.cpp` | `/proc/stat` | `cpu.usage` (porcentaje), `cpu.cores` (cantidad) |
+| Memoria | `src/collectors/memory/ram_usage.cpp` | `/proc/meminfo` | `memory.used` (bytes) |
 | Disco | `src/collectors/disk/disk_usage.cpp` | `statvfs()` | `disk.total`, `disk.used`, `disk.free` (bytes) |
-| Red | `src/collectors/network/net_usage.cpp` | `/proc/net/dev` | `net.rx_bytes`, `net.tx_bytes` (bytes) |
-| Carga promedio | `src/collectors/loadavg/loadavg_collector.cpp` | `/proc/loadavg` | `load.load1`, `load.load5`, `load.load15` |
-| Procesos | `src/collectors/procesos/proc_collector.cpp` | `/proc/stat`, `/proc/loadavg` | `procs.running`, `procs.blocked`, `procs.total` |
-| Temperatura | `src/collectors/temperatura/temp_collector.cpp` | `/sys/class/thermal/thermal_zone0/temp` | `temp.cpu_celsius`, `temp.zona` |
+| Red | `src/collectors/network/net_usage.cpp` | `/proc/net/dev` | `net.rx`, `net.tx` (bytes acumulados desde el arranque, no B/s) |
+| Carga promedio | `src/collectors/loadavg/loadavg_collector.cpp` | `/proc/loadavg` | `loadavg.1`, `loadavg.5`, `loadavg.15` (carga) |
+| Procesos | `src/collectors/procesos/proc_collector.cpp` | `/proc/stat`, `/proc/loadavg` | `procesos.running`, `procesos.blocked`, `procesos.total` (cantidad) |
+| Temperatura | `src/collectors/temperatura/temp_collector.cpp` | `/sys/class/thermal/thermal_zone0/temp` | `temperatura.cpu` (celsius; no se reporta si no hay sensor) |
+| Uptime | `src/collectors/uptime/uptime_collector.cpp` | `/proc/uptime` | `uptime.seconds` (segundos) |
+| Batería | `src/collectors/bateria/bateria_collector.cpp` | `/sys/class/power_supply/BAT0` | `bateria.porcentaje` (porcentaje), `bateria.cargando` (booleano: 1 si carga, 0 si no) |
 
 ## Cómo agregar un nuevo collector
 

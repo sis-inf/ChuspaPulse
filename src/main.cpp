@@ -24,14 +24,7 @@
 
 // Collectors
 #include "collectors/memory/ram_usage.hpp"
-#include "collectors/bateria/bateria_collector.hpp"
-#include "collectors/disk/disk_usage.h"
-#include "collectors/network/net_usage.h"
-#include "platform/linux/collector_cpu.hpp"
-#include "collectors/procesos/proc_collector.h"
-#include "collectors/loadavg/loadavg_collector.h"
-#include "collectors/uptime/uptime_collector.h"
-#include "collectors/temperatura/temp_collector.h"
+#include "collectors/collector_registry.hpp"
 
 // Sampler
 #include "sampler/sampler.hpp"
@@ -62,79 +55,6 @@
 extern std::atomic<bool> isRunning;
 void setupSignalHandler();
 bool consume_reload_request();
-class CollectorProcesos : public chuspapulse::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "procesos";
-    }
-
-    std::vector<chuspapulse::core::Metrica> recolectar() override {
-        chuspapulse::collectors::ProcInfo info = chuspapulse::collectors::getProcInfo();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"procesos.running", static_cast<double>(info.running), "cantidad", ts},
-            {"procesos.blocked", static_cast<double>(info.blocked), "cantidad", ts},
-            {"procesos.total", static_cast<double>(info.total), "cantidad", ts}
-        };
-    }
-};
-
-class CollectorLoadAvg : public chuspapulse::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "loadavg";
-    }
-
-    std::vector<chuspapulse::core::Metrica> recolectar() override {
-        LoadAvgInfo info = getLoadAverage();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"loadavg.1", static_cast<double>(info.load1), "carga", ts},
-            {"loadavg.5", static_cast<double>(info.load5), "carga", ts},
-            {"loadavg.15", static_cast<double>(info.load15), "carga", ts}
-        };
-    }
-};
-
-class CollectorUptime : public chuspapulse::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "uptime";
-    }
-
-    std::vector<chuspapulse::core::Metrica> recolectar() override {
-        UptimeInfo info = getUptime();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"uptime.seconds", static_cast<double>(info.total_seconds), "segundos", ts}
-        };
-    }
-};
-
-class CollectorTemperatura : public chuspapulse::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "temperatura";
-    }
-
-    std::vector<chuspapulse::core::Metrica> recolectar() override {
-        ::collectors::TempInfo info = ::collectors::getTempInfo();
-
-        if (!info.disponible) {
-            return {};
-        }
-
-        auto ts = std::time(nullptr);
-
-        return {
-            {"temperatura.cpu", static_cast<double>(info.cpu_celsius), "celsius", ts}
-        };
-    }
-};
-
 // ============================================
 // NUEVO: Funcion helper para modo once
 // ============================================
@@ -267,7 +187,13 @@ int main(int argc, char* argv[]) {
     // 1. Parsear argumentos CLI
     // -------------------------------------------------------------------------
     chuspapulse::cli::CliOptions cli_opts;
-    if (!chuspapulse::cli::parse_arguments(argc, argv, cli_opts)) {
+    const auto resultado_cli =
+    chuspapulse::cli::analizar_argumentos(argc, argv, cli_opts);
+
+    if (resultado_cli == chuspapulse::cli::ResultadoParseo::AyudaMostrada) {
+        return 0;
+    }
+    if (resultado_cli == chuspapulse::cli::ResultadoParseo::Error) {
         return 1;
     }
 
@@ -282,6 +208,9 @@ int main(int argc, char* argv[]) {
         cfg = chuspapulse::config::cargar(config_path);
     } catch (const chuspapulse::config::ErrorConfig& e) {
         std::cerr << "[chuspapulse] Error al cargar configuracion: " << e.what() << "\n";
+        return 1;
+    } catch (const std::exception& e) {
+        std::cerr << "[chuspapulse] Error inesperado al cargar configuracion: " << e.what() << "\n";
         return 1;
     }
 
@@ -302,67 +231,29 @@ int main(int argc, char* argv[]) {
     // -------------------------------------------------------------------------
     // 4. Collectors (comun para modo once Y modo daemon)
     // -------------------------------------------------------------------------
-    std::vector<std::shared_ptr<chuspapulse::collectors::ICollector>> collectors;
-
-    // Si no se pasa --metrics mantiene comportamiento actual:
-    // todos los collectors activos por defecto
-    bool usar_todos = cli_opts.monitor.cpu &&
-                  cli_opts.monitor.ram &&
-                  cli_opts.monitor.disk;
-
-    if (cli_opts.monitor.cpu || usar_todos)
-    {
-       collectors.push_back(
-          std::make_shared<chuspapulse::collectors::CollectorCPU>()
-       );
-    }
-
-    if (cli_opts.monitor.ram || usar_todos)
-    {
-       collectors.push_back(
-          std::make_shared<chuspapulse::collectors::memory::CollectorMemory>()
-       );
-    }
-
-    // CollectorBateria se mantiene activo porque todavía no existe flag dedicado
-     collectors.push_back(
-        std::make_shared<chuspapulse::collectors::bateria::CollectorBateria>()
-     );
-
-    if (cli_opts.monitor.disk || usar_todos)
-    {
-        collectors.push_back(
-            std::make_shared<chuspapulse::collectors::disk::DiskCollector>()
-        );
-    }
-
-    // La CLI todavía no tiene un flag dedicado para red, por eso se mantiene activa.
-    collectors.push_back(
-        std::make_shared<chuspapulse::collectors::network::NetworkCollector>()
-    );
-    collectors.push_back(
-        std::make_shared<CollectorProcesos>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorLoadAvg>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorUptime>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorTemperatura>()
-    );
-
+    auto collectors = chuspapulse::collectors::crearRegistroColectores(cli_opts.monitor);
 
     // =========================================================================
     // MODO ONCE
     // =========================================================================
     if (cli_opts.once)
     {
-        return run_once_mode(collectors, cli_opts.format);
+        // arg_parser deja format = "json" por defecto, así que se mira argv
+        // para saber si el usuario pasó --format de forma explícita.
+        bool format_explicito = false;
+        for (int i = 1; i < argc; ++i)
+        {
+            if (std::string(argv[i]) == "--format")
+            {
+                format_explicito = true;
+                break;
+            }
+        }
+
+        const std::string formato = chuspapulse::config::resolverFormatoOnce(
+            cfg, format_explicito, cli_opts.format);
+
+        return run_once_mode(collectors, formato);
     }
 
     // =========================================================================

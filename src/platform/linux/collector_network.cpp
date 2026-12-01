@@ -4,6 +4,8 @@
 #include <sstream>
 #include <string>
 #include <ctime>
+#include <cstdint>
+#include <vector>
 
 namespace chuspapulse::platform::linux_platform {
 
@@ -50,8 +52,8 @@ std::vector<chuspapulse::core::Metrica> CollectorNetworkLinux::recolectar() {
         }
     }
 
-    long long total_rx_bytes = 0;
-    long long total_tx_bytes = 0;
+    std::int64_t total_rx_bytes = 0;
+    std::int64_t total_tx_bytes = 0;
     bool hay_interfaces = false;
 
     while (std::getline(file, linea)) {
@@ -80,8 +82,8 @@ std::vector<chuspapulse::core::Metrica> CollectorNetworkLinux::recolectar() {
         // Orden: rx_bytes rx_packets rx_errs rx_drop rx_fifo rx_frame
         //        rx_compressed rx_multicast tx_bytes tx_packets ...
         std::istringstream iss(linea.substr(pos_colon + 1));
-        long long rx_bytes = 0;
-        long long campo    = 0;
+        std::int64_t rx_bytes = 0;
+        std::int64_t campo    = 0;
 
         // Columna 0: rx_bytes
         if (!(iss >> rx_bytes)) {
@@ -103,7 +105,7 @@ std::vector<chuspapulse::core::Metrica> CollectorNetworkLinux::recolectar() {
         }
 
         // Columna 8: tx_bytes
-        long long tx_bytes = 0;
+        std::int64_t tx_bytes = 0;
         if (!(iss >> tx_bytes)) {
             throw chuspapulse::collectors::ErrorRecoleccion(
                 "Formato inesperado en /proc/net/dev: no se pudo leer tx_bytes"

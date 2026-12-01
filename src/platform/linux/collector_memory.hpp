@@ -1,12 +1,12 @@
-#pragma once
+
+#ifndef CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_MEMORY_HPP
+#define CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_MEMORY_HPP
 #include <string>
 #include <vector>
 #include "../../collectors/icollector.hpp"
 #include "../../collectors/error_recoleccion.hpp"
 #include "../../core/types.hpp"
-
 namespace chuspapulse::platform::linux_platform {
-
 /**
  * @brief Collector que mide el uso de memoria RAM desde /proc/meminfo.
  *
@@ -42,3 +42,5 @@ public:
 };
 
 } // namespace chuspapulse::platform::linux_platform
+
+#endif // CHUSPAPULSE_PLATFORM_LINUX_COLLECTOR_MEMORY_HPP

@@ -10,6 +10,7 @@
 #include <charconv>
 #include <limits>
 #include <system_error>
+#include <utility>
 
 /// @brief Estructura que representa el uso de red del sistema.
 /// Acumula los bytes recibidos y enviados, excluyendo loopback.
@@ -144,12 +145,15 @@ NetUsage getNetUsage(const std::string& ruta = "/proc/net/dev") {
 
 namespace chuspapulse::collectors::network {
 
+NetworkCollector::NetworkCollector(std::string ruta)
+    : ruta_(std::move(ruta)) {}
+
 std::string NetworkCollector::nombre() const {
     return "network";
 }
 
 std::vector<chuspapulse::core::Metrica> NetworkCollector::recolectar() {
-    const NetUsage uso = getNetUsage("/proc/net/dev");
+    const NetUsage uso = getNetUsage(ruta_);
     const std::int64_t ahora = static_cast<std::int64_t>(std::time(nullptr));
 
     return {
