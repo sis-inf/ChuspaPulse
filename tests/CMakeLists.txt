@@ -76,8 +76,8 @@ target_link_libraries(test_storage PRIVATE
     GTest::gtest_main
     SQLiteCpp
     sqlite3
-    pthread
-    dl
+    Threads::Threads
+    ${CMAKE_DL_LIBS}
 )
 gtest_discover_tests(test_storage)
 add_executable(test_disk_usage
