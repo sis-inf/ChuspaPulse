@@ -59,6 +59,7 @@ if(WIN32)
         platform/windows/collector_cpu.cpp
         platform/windows/uptime_collector.cpp
     )
+    target_link_libraries(chuspapulse PRIVATE Psapi)
 endif()
 
 target_compile_features(chuspapulse PRIVATE cxx_std_17)

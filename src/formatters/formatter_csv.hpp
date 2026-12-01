@@ -62,7 +62,7 @@ public:
         const std::vector<chuspapulse::core::Snapshot>& snapshots) const override;
 
 private:
-    mutable bool cabecераEmitida_ = false;
+    mutable bool cabeceraEmitida_ = false;
 
     static std::string cabecera();
     static std::string filaDeSnapshot(const chuspapulse::core::Snapshot& snapshot);
