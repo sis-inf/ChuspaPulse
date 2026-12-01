@@ -9,11 +9,11 @@
 #include "utils/logging/logger.hpp"
 
 #include <windows.h>
-#include <tlhelp32.h>
 #include <psapi.h>
 
 #include <algorithm>
 #include <chrono>
+#include <cstdio>
 #include <cstdint>
 #include <string>
 #include <thread>
@@ -41,50 +41,64 @@ std::uint64_t contarFileTime(const FILETIME& tiempo) {
 
 std::unordered_map<std::int32_t, MuestraProceso> capturarProcesos() {
     std::unordered_map<std::int32_t, MuestraProceso> muestras;
-    HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
-    if (snapshot == INVALID_HANDLE_VALUE) {
+    std::vector<DWORD> ids(1024);
+    DWORD bytesNecesarios = 0;
+    if (!EnumProcesses(ids.data(),
+                       static_cast<DWORD>(ids.size() * sizeof(DWORD)),
+                       &bytesNecesarios)) {
         Logger::instancia().warn(
             "top_procesos: No se pudo enumerar los procesos de Windows");
         return muestras;
     }
-
-    PROCESSENTRY32A entrada{};
-    entrada.dwSize = sizeof(entrada);
-    if (Process32FirstA(snapshot, &entrada)) {
-        do {
-            HANDLE proceso = OpenProcess(
-                PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE,
-                entrada.th32ProcessID);
-            if (proceso == nullptr) {
-                continue;
-            }
-
-            FILETIME creacion{}, salida{}, kernel{}, usuario{};
-            PROCESS_MEMORY_COUNTERS_EX memoria{};
-            memoria.cb = sizeof(memoria);
-            const BOOL tiemposOk = GetProcessTimes(
-                proceso, &creacion, &salida, &kernel, &usuario);
-            const BOOL memoriaOk = GetProcessMemoryInfo(
-                proceso, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memoria),
-                sizeof(memoria));
-            CloseHandle(proceso);
-
-            if (!tiemposOk) {
-                continue;
-            }
-
-            MuestraProceso muestra;
-            muestra.nombre = entrada.szExeFile;
-            muestra.tiempoCpu100ns = contarFileTime(kernel) + contarFileTime(usuario);
-            if (memoriaOk) {
-                muestra.memoriaBytes = memoria.WorkingSetSize;
-            }
-            muestras.emplace(static_cast<std::int32_t>(entrada.th32ProcessID),
-                             std::move(muestra));
-        } while (Process32NextA(snapshot, &entrada));
+    while (bytesNecesarios >= ids.size() * sizeof(DWORD)) {
+        ids.resize(ids.size() * 2);
+        if (!EnumProcesses(ids.data(),
+                           static_cast<DWORD>(ids.size() * sizeof(DWORD)),
+                           &bytesNecesarios)) {
+            Logger::instancia().warn(
+                "top_procesos: No se pudo enumerar los procesos de Windows");
+            return muestras;
+        }
     }
+    ids.resize(bytesNecesarios / sizeof(DWORD));
 
-    CloseHandle(snapshot);
+    for (DWORD id : ids) {
+        if (id == 0) {
+            continue;
+        }
+        HANDLE proceso = OpenProcess(
+            PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, id);
+        if (proceso == nullptr) {
+            continue;
+        }
+
+        FILETIME creacion{}, salida{}, kernel{}, usuario{};
+        PROCESS_MEMORY_COUNTERS_EX memoria{};
+        memoria.cb = sizeof(memoria);
+        const BOOL tiemposOk = GetProcessTimes(
+            proceso, &creacion, &salida, &kernel, &usuario);
+        const BOOL memoriaOk = GetProcessMemoryInfo(
+            proceso, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memoria),
+            sizeof(memoria));
+        char nombre[MAX_PATH]{};
+        if (GetModuleBaseNameA(proceso, nullptr, nombre, MAX_PATH) == 0) {
+            std::snprintf(nombre, sizeof(nombre), "%lu",
+                          static_cast<unsigned long>(id));
+        }
+        CloseHandle(proceso);
+
+        if (!tiemposOk) {
+            continue;
+        }
+
+        MuestraProceso muestra;
+        muestra.nombre = nombre;
+        muestra.tiempoCpu100ns = contarFileTime(kernel) + contarFileTime(usuario);
+        if (memoriaOk) {
+            muestra.memoriaBytes = memoria.WorkingSetSize;
+        }
+        muestras.emplace(static_cast<std::int32_t>(id), std::move(muestra));
+    }
     return muestras;
 }
 
