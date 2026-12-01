@@ -1,6 +1,10 @@
 #include "collector_registry.hpp"
 
+#ifdef _WIN32
+#include "platform/windows/collector_cpu.hpp"
+#else
 #include "platform/linux/collector_cpu.hpp"
+#endif
 #include "collectors/memory/ram_usage.hpp"
 #include "collectors/bateria/bateria_collector.hpp"
 #include "collectors/disk/disk_usage.h"
@@ -20,7 +24,12 @@ std::vector<std::shared_ptr<ICollector>> crearRegistroColectores(
     const bool usar_todos = monitor.cpu && monitor.ram && monitor.disk;
 
     if (monitor.cpu || usar_todos) {
+#ifdef _WIN32
+        colectores.push_back(
+            std::make_shared<platform::windows_platform::CollectorCPUWindows>());
+#else
         colectores.push_back(std::make_shared<CollectorCPU>());
+#endif
     }
     if (monitor.ram || usar_todos) {
         colectores.push_back(std::make_shared<memory::CollectorMemory>());
