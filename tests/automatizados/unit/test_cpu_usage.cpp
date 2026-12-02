@@ -183,3 +183,18 @@ TEST(CalcularUsoCpuTest, SinTiempoOciosoDaCienPorCiento) {
 
     EXPECT_DOUBLE_EQ(CalcularUsoCPU(a, b), 100.0);
 }
+
+TEST(CalcularUsoCpuTest, DeltaOciosoMayorQueElTotalDaCero) {
+    // El total sube 100, pero el ocioso sube 500: es inconsistente.
+    ContadoresCPU a;
+    a.usuario = 1000;
+    a.ocioso = 1000;
+    ContadoresCPU b;
+    b.usuario = 0;
+    b.sistema = 0;
+    b.ocioso = 1500;
+    b.espera_io = 0;
+    b.nice = 600;
+
+    EXPECT_DOUBLE_EQ(CalcularUsoCPU(a, b), 0.0);
+}

@@ -102,6 +102,13 @@ double CalcularUsoCPU(const ContadoresCPU& anterior, const ContadoresCPU& actual
   const uint64_t delta_total  = total2 - total1;
   const uint64_t delta_ocioso = ocioso2 - ocioso1;
 
+  // Evita que la resta sin signo desborde si el delta ocioso supera al total.
+  if (delta_ocioso > delta_total) {
+    std::cerr << "[cpu_usage] Advertencia: delta ocioso (" << delta_ocioso
+              << ") mayor que delta total (" << delta_total << "). Retornando 0.0.\n";
+    return 0.0;
+  }
+
   double uso = static_cast<double>(delta_total - delta_ocioso) / static_cast<double>(delta_total) * 100.0;
 
   if (uso < 0.0)   uso = 0.0;

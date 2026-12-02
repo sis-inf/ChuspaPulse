@@ -82,6 +82,7 @@ int contarCores(const std::string& ruta) {
 CollectorCPU::CollectorCPU(std::string rutaStat)
     : rutaStat_(std::move(rutaStat)) {}
 
+// Nombre del collector
 std::string CollectorCPU::nombre() const {
     return "cpu";
 }
@@ -99,8 +100,11 @@ std::vector<chuspapulse::core::Metrica> CollectorCPU::recolectar() {
         ocioso >= ociosoAnterior_) {
         const std::uint64_t totalDelta = total - totalAnterior_;
         const std::uint64_t idleDelta = ocioso - ociosoAnterior_;
-        usage = 100.0 * (1.0 - static_cast<double>(idleDelta) /
-                               static_cast<double>(totalDelta));
+        // El delta ocioso nunca debe superar el total: evita desbordar la resta.
+        if (idleDelta <= totalDelta) {
+            usage = 100.0 * (1.0 - static_cast<double>(idleDelta) /
+                                   static_cast<double>(totalDelta));
+        }
     }
 
     hayMuestraAnterior_ = true;
