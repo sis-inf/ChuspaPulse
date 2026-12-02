@@ -632,3 +632,30 @@ TEST_F(StorageTest, Test_Promedio_IgnoraSnapshotsFueraDeVentana) {
     auto promedio = storage.getPromedio(60);
     EXPECT_DOUBLE_EQ(valorDe(promedio, "cpu.usage"), 20.0);
 }
+
+// 37. Exportar dos veces al mismo archivo lo reemplaza en Windows y Linux.
+TEST_F(StorageTest, Test_ExportarCSV_DosVecesAlMismoArchivoSobrescribe) {
+    const std::string csvPath = dbPath_ + ".csv";
+    chuspapulse::storage::Storage storage(dbPath_);
+
+    storage.save(crearSnapshot(100));
+    EXPECT_NO_THROW(storage.exportToCSV(csvPath));
+
+    storage.save(crearSnapshot(200));
+    EXPECT_NO_THROW(storage.exportToCSV(csvPath));
+
+    EXPECT_FALSE(fs::exists(csvPath + ".tmp"));
+
+    std::ifstream archivo(csvPath);
+    ASSERT_TRUE(archivo.is_open());
+    std::string linea;
+    ASSERT_TRUE(static_cast<bool>(std::getline(archivo, linea)));
+    ASSERT_TRUE(static_cast<bool>(std::getline(archivo, linea)));
+    EXPECT_EQ(linea.substr(0, linea.find(',')), "100");
+    ASSERT_TRUE(static_cast<bool>(std::getline(archivo, linea)));
+    EXPECT_EQ(linea.substr(0, linea.find(',')), "200");
+    EXPECT_FALSE(static_cast<bool>(std::getline(archivo, linea)));
+
+    archivo.close();
+    fs::remove(csvPath);
+}
