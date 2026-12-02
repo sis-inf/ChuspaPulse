@@ -40,12 +40,30 @@ con su versión fijada, licencia y obligaciones al distribuir binarios.
 ### GoogleTest v1.14.0
 - Licencia: BSD-3-Clause. Texto oficial: https://github.com/google/googletest/blob/v1.14.0/LICENSE
 - Solo se descarga con `CHUSPAPULSE_BUILD_TESTS`; no forma parte del binario distribuido.
-- Si se llegara a distribuir, hay que conservar el aviso y no usar el nombre de los autores para promocionar el producto.
+- Si se llegara a distribuir, hay que incluir el aviso de copyright, la lista de condiciones y la exención de responsabilidad de BSD-3-Clause en la documentación u otros materiales que acompañen la distribución, y no usar el nombre de los autores para promocionar el producto.
 
 ## Binarios enlazados estáticamente
 
 Al enlazar estáticamente, el código de estas librerías queda dentro del
-ejecutable. Por eso, quien distribuya el binario debe incluir este archivo (o
-los avisos de copyright y textos de licencia de las librerías MIT) junto al
-ejecutable. Todas las licencias listadas son permisivas y compatibles con la
-licencia MIT de ChuspaPulse.
+ejecutable. **Distribuir solo este archivo no basta**: contiene resúmenes y
+enlaces, pero no los avisos de copyright ni los textos completos de licencia
+que exigen las licencias de las librerías.
+
+Al distribuir un binario de ChuspaPulse que incluya estas librerías:
+
+- **Librerías MIT** (cpp-httplib, nlohmann/json, toml++ y SQLiteCpp): se deben
+  incluir sus avisos de copyright y el texto del permiso MIT.
+- **GoogleTest (BSD-3-Clause)**: solo aplica si se distribuye (hoy solo se
+  descarga con `CHUSPAPULSE_BUILD_TESTS`). En ese caso se deben incluir también
+  el aviso de copyright, la lista de condiciones y la exención de
+  responsabilidad de BSD-3-Clause en la documentación u otros materiales.
+- **SQLite**: dominio público, sin obligaciones.
+
+Estos textos deben acompañar al binario como archivos separados (por ejemplo,
+los archivos de licencia enlazados en la sección «Detalle», copiados desde el
+tag indicado de cada librería) o incluirse íntegros en este archivo. Mientras
+no estén incluidos aquí, este archivo es un inventario y no sustituye a esos
+textos.
+
+Todas las licencias listadas son permisivas y compatibles con la licencia MIT
+de ChuspaPulse.
