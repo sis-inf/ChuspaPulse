@@ -317,3 +317,16 @@ target_link_libraries(test_net_usage PRIVATE
     GTest::gtest_main
 )
 gtest_discover_tests(test_net_usage)
+add_executable(test_cpu_usage
+    automatizados/unit/test_cpu_usage.cpp
+    ${PROJECT_SOURCE_DIR}/src/collectors/cpu/cpu_usage.cpp
+    ${PROJECT_SOURCE_DIR}/src/platform/linux/collector_cpu.cpp
+)
+target_include_directories(test_cpu_usage PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_cpu_usage PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+)
+gtest_discover_tests(test_cpu_usage)
