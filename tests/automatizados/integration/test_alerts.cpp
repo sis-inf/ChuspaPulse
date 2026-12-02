@@ -18,10 +18,15 @@ protected:
         // Regla de prueba: alerta si cpu > 80
         gestor_.addAlerta(chuspapulse::alertas::AlertaUmbral("cpu", 80.0f, '>'));
 
-        server_.Get("/alerts", [this](const httplib::Request&, httplib::Response& res) {
-            res.status = 200;
-            res.set_content(chuspapulse::http::handleAlerts(gestor_, snapshot_),
-                            "application/json");
+        server_.Get("/alerts", [this](const httplib::Request& req, httplib::Response& res) {
+            const auto respuesta = chuspapulse::http::responderAlertas(
+                !req.params.empty(),
+                [this]() -> std::string {
+                    if (fallar_) throw std::runtime_error("fallo simulado");
+                    return chuspapulse::http::handleAlerts(gestor_, snapshot_);
+                });
+            res.status = respuesta.status;
+            res.set_content(respuesta.cuerpo, "application/json");
         });
 
         port_ = server_.bind_to_any_port("127.0.0.1");
@@ -39,6 +44,7 @@ protected:
     httplib::Server server_;
     std::thread thread_;
     int port_ = 0;
+    bool fallar_ = false;
 };
 
 TEST_F(AlertsEndpointTest, SinAlertasActivasDevuelveListaVacia) {
@@ -179,4 +185,75 @@ TEST(AlertaUmbralTest, OperadorInvalidoLanzaExcepcion) {
         chuspapulse::alertas::AlertaUmbral("cpu", 80.0f, '='),
         std::invalid_argument
     );
+}
+
+TEST_F(AlertsEndpointTest, SinConsultaDevuelve200ConJson) {
+    snapshot_ = chuspapulse::MetricSnapshot(95.0, 10.0, 10.0, 1.0, 1.0);
+
+    httplib::Client cli("127.0.0.1", port_);
+    auto res = cli.Get("/alerts");
+
+    ASSERT_TRUE(res);
+    EXPECT_EQ(res->status, 200);
+    EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+              std::string::npos);
+
+    const auto json = nlohmann::json::parse(res->body);
+    EXPECT_TRUE(json["alerts"].is_array());
+}
+
+TEST_F(AlertsEndpointTest, ConCualquierConsultaDevuelve400ConJson) {
+    httplib::Client cli("127.0.0.1", port_);
+
+    for (const std::string ruta :
+         {"/alerts?limite=5", "/alerts?x=1", "/alerts?a=1&b=2"}) {
+        auto res = cli.Get(ruta);
+
+        ASSERT_TRUE(res) << ruta;
+        EXPECT_EQ(res->status, 400) << ruta;
+        EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+                  std::string::npos)
+            << ruta;
+
+        const auto json = nlohmann::json::parse(res->body);
+        EXPECT_TRUE(json.contains("error")) << ruta;
+    }
+}
+
+TEST_F(AlertsEndpointTest, ErrorInternoDevuelve500ConJson) {
+    fallar_ = true;
+
+    httplib::Client cli("127.0.0.1", port_);
+    auto res = cli.Get("/alerts");
+
+    ASSERT_TRUE(res);
+    EXPECT_EQ(res->status, 500);
+    EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+              std::string::npos);
+
+    const auto json = nlohmann::json::parse(res->body);
+    EXPECT_TRUE(json.contains("error"));
+    // El detalle de la excepción no debe llegar al cliente.
+    EXPECT_EQ(res->body.find("fallo simulado"), std::string::npos);
+}
+
+TEST(ResponderAlertasTest, ExcepcionNoEstandarTambienDevuelve500) {
+    const auto respuesta = chuspapulse::http::responderAlertas(
+        false, []() -> std::string { throw 42; });
+
+    EXPECT_EQ(respuesta.status, 500);
+    EXPECT_TRUE(nlohmann::json::parse(respuesta.cuerpo).contains("error"));
+}
+
+TEST(ResponderAlertasTest, ConsultaTienePrioridadYNoGeneraElCuerpo) {
+    bool se_llamo = false;
+
+    const auto respuesta = chuspapulse::http::responderAlertas(
+        true, [&se_llamo]() -> std::string {
+            se_llamo = true;
+            return "{}";
+        });
+
+    EXPECT_EQ(respuesta.status, 400);
+    EXPECT_FALSE(se_llamo);
 }
