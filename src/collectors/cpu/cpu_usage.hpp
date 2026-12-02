@@ -1,10 +1,8 @@
-#ifndef PULSO_CPU_CPU_USAGE_HPP
-#define PULSO_CPU_CPU_USAGE_HPP
+#ifndef CHUSPAPULSE_CPU_CPU_USAGE_HPP
+#define CHUSPAPULSE_CPU_CPU_USAGE_HPP
 
 #include <cstdint>
 #include <string>
-#include <vector>
-#include "../../collectors/icollector.hpp"
 
 /// @brief Estructura que representa los contadores de tiempo de CPU
 /// obtenidos desde la primera línea de /proc/stat.
@@ -23,7 +21,11 @@ struct ContadoresCPU {
 /// @brief Lee y parsea la primera línea del archivo /proc/stat.
 /// @param ruta Ruta al archivo (por defecto "/proc/stat").
 /// @return Estructura ContadoresCPU con los valores leídos.
-/// @note En caso de error, retorna todos los valores en cero.
+/// @throws chuspapulse::collectors::ErrorRecoleccion si la ruta está vacía, el
+///         archivo no se puede abrir, no tiene líneas legibles, la etiqueta no
+///         es "cpu" o los campos numéricos están incompletos o corruptos.
+/// @note Ante un fallo no aborta el proceso: registra un mensaje descriptivo en
+///       std::cerr y lanza la excepción para que el llamador la maneje.
 ContadoresCPU LeerEstadisticasCPU(const std::string& ruta = "/proc/stat");
 
 /// @brief Calcula la suma total de ticks de CPU.
@@ -36,38 +38,16 @@ uint64_t CalcularTicksTotales(const ContadoresCPU& c);
 /// @return Ticks ociosos (idle + iowait).
 uint64_t CalcularTicksOciosos(const ContadoresCPU& c);
 
-/// @brief Calcula el uso de CPU en porcentaje (0.0 - 100.0).
-/// Realiza dos lecturas de /proc/stat con un intervalo de 1 segundo.
-/// @return Porcentaje de uso de CPU.
-/// @note Si ocurre un error o los datos no son válidos, retorna 0.0.
+/// @brief Calcula el uso de CPU (0.0 - 100.0) a partir del delta entre dos
+/// muestras de contadores. No duerme ni lee archivos.
+/// @return 0.0 si el total no avanzó o si los contadores retrocedieron.
+double CalcularUsoCPU(const ContadoresCPU& anterior, const ContadoresCPU& actual);
+
+/// @brief Calcula el uso de CPU en porcentaje (0.0 - 100.0) sin bloquear.
+/// Compara la lectura actual de /proc/stat con la de la llamada anterior.
+/// La primera llamada no tiene referencia previa y devuelve 0.0.
+/// @note No propaga excepciones: si falla la lectura registra un mensaje en
+///       std::cerr y retorna 0.0 como estado de error controlado.
 double ObtenerUsoCPU();
-namespace pulso::collectors {
- 
-/**
- * @brief Recolector de métricas de CPU.
- *
- * Implementa la interfaz ICollector para ser compatible con el sistema
- * de colección del proyecto. Obtiene el porcentaje de uso de CPU
- * leyendo /proc/stat mediante la lógica ya existente en ObtenerUsoCPU().
- */
-class CollectorCPU : public ICollector {
- public:
-  /**
-   * @brief Devuelve el nombre identificador de este collector.
-   * @return La cadena "cpu".
-   */
-  std::string nombre() const override;
- 
-  /**
-   * @brief Ejecuta una medición de CPU y devuelve las métricas obtenidas.
-   *
-   * Invoca ObtenerUsoCPU() para leer /proc/stat y calcula el porcentaje
-   * de uso. Devuelve una métrica con nombre "cpu.usage" y unidad "porcentaje".
-   *
-   * @return Vector con la métrica de uso de CPU.
-   */
-  std::vector<pulso::core::Metrica> recolectar() override;
-};
- 
-}  // namespace pulso::collectors
-#endif // PULSO_CPU_CPU_USAGE_HPP
+
+#endif // CHUSPAPULSE_CPU_CPU_USAGE_HPP

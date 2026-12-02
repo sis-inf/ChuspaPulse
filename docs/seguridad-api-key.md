@@ -1,40 +1,46 @@
 # Seguridad mediante API key
 
+> ⚠️ **Función prevista; no implementada.** La clave `api_key` no se lee en la versión actual de ChuspaPulse y los endpoints HTTP no exigen autenticación. Este documento describe la configuración prevista y los ejemplos no funcionan todavía. Estado: [roadmap](roadmap.md#funciones-previstas-no-implementadas).
+
 ## Introducción
 
-Pulso permite habilitar una autenticación opcional mediante una API key para proteger los endpoints HTTP. Cuando esta opción está configurada, los clientes deben autenticarse enviando la clave correspondiente en cada solicitud.
+Está previsto que ChuspaPulse permita habilitar una autenticación opcional mediante una API key para proteger los endpoints HTTP. Cuando esta opción estuviera configurada, los clientes deberían autenticarse enviando la clave correspondiente en cada solicitud.
 
-## Configuración
+## Configuración (prevista)
 
-Configure la API key en el archivo `pulso.toml`:
+La API key se configuraría en el archivo `ChuspaPulse.toml`.
 
-```toml
+Ejemplo del diseño previsto (aún no funciona):
+
+```text
 [servidor]
 api_key = "mi_api_key_segura"
 ```
 
-Reemplace `"mi_api_key_segura"` por la clave que desee utilizar.
+`"mi_api_key_segura"` sería reemplazada por la clave que se desee utilizar.
 
-## Autenticación
+## Autenticación (prevista)
 
-Los clientes deben enviar el siguiente encabezado HTTP en cada solicitud protegida:
+Los clientes deberían enviar el siguiente encabezado HTTP en cada solicitud protegida:
 
-```http
+```text
 Authorization: Bearer <api_key>
 ```
 
-Donde `<api_key>` corresponde al valor configurado en `pulso.toml`.
+Donde `<api_key>` correspondería al valor configurado en `ChuspaPulse.toml`.
 
-## Endpoints exceptuados
+## Endpoints exceptuados (previsto)
 
-El siguiente endpoint permanece accesible sin autenticación:
+El siguiente endpoint permanecería accesible sin autenticación:
 
 * `/health`
 
-Esto permite realizar verificaciones del estado del servicio incluso cuando la autenticación mediante API key está habilitada.
+Esto permitiría realizar verificaciones del estado del servicio incluso cuando la autenticación mediante API key estuviera habilitada.
 
-## Ejemplo de petición autenticada
+## Ejemplo de petición autenticada (previsto)
 
-```bash
+Ejemplo del diseño previsto (aún no funciona):
+
+```text
 curl -H "Authorization: Bearer mi_api_key_segura" http://localhost:8080/metrics
 ```

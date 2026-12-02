@@ -1,9 +1,11 @@
 #pragma once
+#include <exception>
+#include <iostream>
 #include <string>
 #include <vector>
 #include "core/types.hpp"
 
-namespace pulso::collectors {
+namespace chuspapulse::collectors {
 
 /**
  * @brief Interfaz abstracta común para todos los recolectores de métricas.
@@ -24,10 +26,32 @@ class ICollector {
 
   /**
    * @brief Ejecuta una medición y devuelve las métricas obtenidas.
-   * @return Vector de pulso::core::Metrica con las métricas recolectadas.
-   * @throws pulso::core::ErrorRecoleccion si la medición falla.
+   * @return Vector de chuspapulse::core::Metrica con las métricas recolectadas.
+   * @throws chuspapulse::core::ErrorRecoleccion si la medición falla.
    */
-  virtual std::vector<pulso::core::Metrica> recolectar() = 0;
+  virtual std::vector<chuspapulse::core::Metrica> recolectar() = 0;
+
+std::vector<chuspapulse::core::Metrica> recolectarSeguro() noexcept {
+    try {
+      return recolectar();
+    } catch (const std::exception& ex) {
+      try {
+        std::cerr << "[icollector] Fallo controlado en el colector '" << nombre()
+                  << "': " << ex.what() << "\n";
+      } catch (...) {
+        std::cerr << "[icollector] Fallo controlado en colector: " << ex.what() << "\n";
+      }
+      return {};
+    } catch (...) {
+      try {
+        std::cerr << "[icollector] Error desconocido controlado en el colector '"
+                  << nombre() << "'.\n";
+      } catch (...) {
+        std::cerr << "[icollector] Error desconocido controlado en colector.\n";
+      }
+      return {};
+    }
+  }
 };
 
-}  // namespace pulso::collectors
+}  // namespace chuspapulse::collectors

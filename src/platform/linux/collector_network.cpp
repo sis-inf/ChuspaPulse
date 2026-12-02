@@ -4,8 +4,10 @@
 #include <sstream>
 #include <string>
 #include <ctime>
+#include <cstdint>
+#include <vector>
 
-namespace pulso::platform::linux_platform {
+namespace chuspapulse::platform::linux_platform {
 
 std::string CollectorNetworkLinux::nombre() const {
     return "network";
@@ -18,7 +20,7 @@ std::string CollectorNetworkLinux::nombre() const {
  * Retorna métricas acumuladas de recepción y transmisión expresadas
  * en bytes.
  */
-std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
+std::vector<chuspapulse::core::Metrica> CollectorNetworkLinux::recolectar() {
     // /proc/net/dev tiene dos líneas de cabecera antes de los datos:
     //
     //   Inter-|   Receive                                                |  Transmit
@@ -35,7 +37,7 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
 
     std::ifstream file("/proc/net/dev");
     if (!file.is_open()) {
-        throw pulso::collectors::ErrorRecoleccion(
+        throw chuspapulse::collectors::ErrorRecoleccion(
             "No se pudo abrir /proc/net/dev"
         );
     }
@@ -44,14 +46,14 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
     std::string linea;
     for (int i = 0; i < 2; ++i) {
         if (!std::getline(file, linea)) {
-            throw pulso::collectors::ErrorRecoleccion(
+            throw chuspapulse::collectors::ErrorRecoleccion(
                 "Formato inesperado en /proc/net/dev: cabecera incompleta"
             );
         }
     }
 
-    long long total_rx_bytes = 0;
-    long long total_tx_bytes = 0;
+    std::int64_t total_rx_bytes = 0;
+    std::int64_t total_tx_bytes = 0;
     bool hay_interfaces = false;
 
     while (std::getline(file, linea)) {
@@ -80,12 +82,12 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
         // Orden: rx_bytes rx_packets rx_errs rx_drop rx_fifo rx_frame
         //        rx_compressed rx_multicast tx_bytes tx_packets ...
         std::istringstream iss(linea.substr(pos_colon + 1));
-        long long rx_bytes = 0;
-        long long campo    = 0;
+        std::int64_t rx_bytes = 0;
+        std::int64_t campo    = 0;
 
         // Columna 0: rx_bytes
         if (!(iss >> rx_bytes)) {
-            throw pulso::collectors::ErrorRecoleccion(
+            throw chuspapulse::collectors::ErrorRecoleccion(
                 "Formato inesperado en /proc/net/dev: no se pudo leer rx_bytes"
                 " para la interfaz " + iface
             );
@@ -95,7 +97,7 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
         //               rx_frame, rx_compressed, rx_multicast
         for (int i = 0; i < 7; ++i) {
             if (!(iss >> campo)) {
-                throw pulso::collectors::ErrorRecoleccion(
+                throw chuspapulse::collectors::ErrorRecoleccion(
                     "Formato inesperado en /proc/net/dev: campos RX incompletos"
                     " para la interfaz " + iface
                 );
@@ -103,9 +105,9 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
         }
 
         // Columna 8: tx_bytes
-        long long tx_bytes = 0;
+        std::int64_t tx_bytes = 0;
         if (!(iss >> tx_bytes)) {
-            throw pulso::collectors::ErrorRecoleccion(
+            throw chuspapulse::collectors::ErrorRecoleccion(
                 "Formato inesperado en /proc/net/dev: no se pudo leer tx_bytes"
                 " para la interfaz " + iface
             );
@@ -117,7 +119,7 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
     }
 
     if (!hay_interfaces) {
-        throw pulso::collectors::ErrorRecoleccion(
+        throw chuspapulse::collectors::ErrorRecoleccion(
             "No se encontraron interfaces de red activas en /proc/net/dev"
         );
     }
@@ -131,4 +133,4 @@ std::vector<pulso::core::Metrica> CollectorNetworkLinux::recolectar() {
     };
 }
 
-} // namespace pulso::platform::linux_platform
+} // namespace chuspapulse::platform::linux_platform

@@ -1,9 +1,175 @@
+#ifdef _WIN32
+#ifndef _WIN32_WINNT
+#define _WIN32_WINNT 0x0601
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include "top_procesos.hpp"
+#include "utils/logging/logger.hpp"
+
+#include <windows.h>
+#include <psapi.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <cstdint>
+#include <string>
+#include <thread>
+#include <unordered_map>
+#include <utility>
+#include <vector>
+
+namespace chuspapulse::collectors::procesos {
+namespace {
+
+using chuspapulse::utils::logging::Logger;
+
+struct MuestraProceso {
+    std::string nombre;
+    std::uint64_t tiempoCpu100ns{};
+    std::uint64_t memoriaBytes{};
+};
+
+std::uint64_t contarFileTime(const FILETIME& tiempo) {
+    ULARGE_INTEGER valor{};
+    valor.LowPart = tiempo.dwLowDateTime;
+    valor.HighPart = tiempo.dwHighDateTime;
+    return valor.QuadPart;
+}
+
+std::unordered_map<std::int32_t, MuestraProceso> capturarProcesos() {
+    std::unordered_map<std::int32_t, MuestraProceso> muestras;
+    std::vector<DWORD> ids(1024);
+    DWORD bytesNecesarios = 0;
+    if (!EnumProcesses(ids.data(),
+                       static_cast<DWORD>(ids.size() * sizeof(DWORD)),
+                       &bytesNecesarios)) {
+        Logger::instancia().warn(
+            "top_procesos: No se pudo enumerar los procesos de Windows");
+        return muestras;
+    }
+    while (bytesNecesarios >= ids.size() * sizeof(DWORD)) {
+        ids.resize(ids.size() * 2);
+        if (!EnumProcesses(ids.data(),
+                           static_cast<DWORD>(ids.size() * sizeof(DWORD)),
+                           &bytesNecesarios)) {
+            Logger::instancia().warn(
+                "top_procesos: No se pudo enumerar los procesos de Windows");
+            return muestras;
+        }
+    }
+    ids.resize(bytesNecesarios / sizeof(DWORD));
+
+    for (DWORD id : ids) {
+        if (id == 0) {
+            continue;
+        }
+        HANDLE proceso = OpenProcess(
+            PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, id);
+        if (proceso == nullptr) {
+            continue;
+        }
+
+        FILETIME creacion{}, salida{}, kernel{}, usuario{};
+        PROCESS_MEMORY_COUNTERS_EX memoria{};
+        memoria.cb = sizeof(memoria);
+        const BOOL tiemposOk = GetProcessTimes(
+            proceso, &creacion, &salida, &kernel, &usuario);
+        const BOOL memoriaOk = GetProcessMemoryInfo(
+            proceso, reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memoria),
+            sizeof(memoria));
+        char nombre[MAX_PATH]{};
+        if (GetModuleBaseNameA(proceso, nullptr, nombre, MAX_PATH) == 0) {
+            std::snprintf(nombre, sizeof(nombre), "%lu",
+                          static_cast<unsigned long>(id));
+        }
+        CloseHandle(proceso);
+
+        if (!tiemposOk) {
+            continue;
+        }
+
+        MuestraProceso muestra;
+        muestra.nombre = nombre;
+        muestra.tiempoCpu100ns = contarFileTime(kernel) + contarFileTime(usuario);
+        if (memoriaOk) {
+            muestra.memoriaBytes = memoria.WorkingSetSize;
+        }
+        muestras.emplace(static_cast<std::int32_t>(id), std::move(muestra));
+    }
+    return muestras;
+}
+
+}  // namespace
+
+std::vector<ProcesoInfo> getTopProcesos(int n, int intervalo_ms) {
+    if (n <= 0) {
+        return {};
+    }
+
+    const auto primera = capturarProcesos();
+    if (intervalo_ms > 0) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(intervalo_ms));
+    }
+    const auto segunda = capturarProcesos();
+
+    MEMORYSTATUSEX estadoMemoria{};
+    estadoMemoria.dwLength = sizeof(estadoMemoria);
+    const std::uint64_t memoriaTotal = GlobalMemoryStatusEx(&estadoMemoria)
+        ? estadoMemoria.ullTotalPhys
+        : 1;
+    const double duracion100ns = static_cast<double>(intervalo_ms) * 10000.0;
+
+    std::vector<ProcesoInfo> resultado;
+    resultado.reserve(segunda.size());
+    for (const auto& [pid, actual] : segunda) {
+        const auto previo = primera.find(pid);
+        if (previo == primera.end() ||
+            actual.tiempoCpu100ns < previo->second.tiempoCpu100ns) {
+            continue;
+        }
+
+        ProcesoInfo info;
+        info.pid = pid;
+        info.nombre = actual.nombre;
+        info.memoria_rss_bytes = actual.memoriaBytes;
+        if (duracion100ns > 0.0) {
+            const auto delta = actual.tiempoCpu100ns - previo->second.tiempoCpu100ns;
+            info.cpu_porcentaje = static_cast<double>(delta) / duracion100ns * 100.0;
+        }
+        resultado.push_back(std::move(info));
+    }
+
+    const auto usoCombinado = [memoriaTotal](const ProcesoInfo& proceso) {
+        const double memoriaPct = static_cast<double>(proceso.memoria_rss_bytes) /
+                                  static_cast<double>(memoriaTotal) * 100.0;
+        return proceso.cpu_porcentaje + memoriaPct;
+    };
+    std::sort(resultado.begin(), resultado.end(),
+              [&usoCombinado](const ProcesoInfo& a, const ProcesoInfo& b) {
+                  return usoCombinado(a) > usoCombinado(b);
+              });
+    if (static_cast<int>(resultado.size()) > n) {
+        resultado.resize(static_cast<std::size_t>(n));
+    }
+    return resultado;
+}
+
+}  // namespace chuspapulse::collectors::procesos
+
+#else
+
 #include "top_procesos.hpp"
 
 #include "../memory/ram_usage.hpp"
+#include "utils/logging/logger.hpp"
 
 #include <algorithm>
 #include <cctype>
+#include <cerrno>
+#include <cstring>
 #include <chrono>
 #include <cstdint>
 #include <dirent.h>
@@ -14,9 +180,11 @@
 #include <unistd.h>
 #include <unordered_map>
 
-namespace pulso::collectors::procesos {
+namespace chuspapulse::collectors::procesos {
 
 namespace {
+
+using chuspapulse::utils::logging::Logger;
 
 /// @brief Ticks de CPU por segundo configurados en el kernel (HZ).
 /// sysconf(_SC_CLK_TCK) es la forma portable de obtenerlo en lugar de
@@ -55,11 +223,15 @@ bool leerStatProceso(int32_t pid, StatProceso& out) {
     // El proceso pudo haber terminado entre el listado del directorio y
     // esta lectura: no es un error, simplemente se omite.
     if (!archivo.is_open()) {
+        Logger::instancia().debug(
+            "top_procesos: No se pudo abrir " + ruta);
         return false;
     }
 
     std::string linea;
     if (!std::getline(archivo, linea)) {
+        Logger::instancia().warn(
+            "top_procesos: Error de lectura en " + ruta);
         return false;
     }
 
@@ -69,6 +241,8 @@ bool leerStatProceso(int32_t pid, StatProceso& out) {
     if (inicio_nombre == std::string::npos ||
         fin_nombre == std::string::npos ||
         fin_nombre <= inicio_nombre) {
+        Logger::instancia().warn(
+            "top_procesos: Formato de nombre invalido en " + ruta);
         return false;
     }
 
@@ -82,17 +256,33 @@ bool leerStatProceso(int32_t pid, StatProceso& out) {
 
     std::string campo;
     // Campo 3: state
-    if (!(resto >> campo)) return false;
+    if (!(resto >> campo)) {
+        Logger::instancia().warn(
+            "top_procesos: Campos incompletos en " + ruta);
+        return false;
+    }
 
     // Campos 4 a 13 (10 campos) se descartan: ppid, pgrp, session, tty_nr,
     // tpgid, flags, minflt, cminflt, majflt, cmajflt.
     for (int i = 0; i < 10; ++i) {
-        if (!(resto >> campo)) return false;
+        if (!(resto >> campo)) {
+            Logger::instancia().warn(
+                "top_procesos: Campos incompletos en " + ruta);
+            return false;
+        }
     }
 
     // Campo 14: utime, campo 15: stime
-    if (!(resto >> out.utime)) return false;
-    if (!(resto >> out.stime)) return false;
+    if (!(resto >> out.utime)) {
+        Logger::instancia().warn(
+            "top_procesos: Valor utime invalido en " + ruta);
+        return false;
+    }
+    if (!(resto >> out.stime)) {
+        Logger::instancia().warn(
+            "top_procesos: Valor stime invalido en " + ruta);
+        return false;
+    }
 
     return true;
 }
@@ -108,6 +298,8 @@ bool leerMemoriaProceso(int32_t pid, uint64_t& out_rss_bytes) {
     std::ifstream archivo(ruta);
 
     if (!archivo.is_open()) {
+        Logger::instancia().debug(
+            "top_procesos: No se pudo abrir " + ruta);
         return false;
     }
 
@@ -117,11 +309,19 @@ bool leerMemoriaProceso(int32_t pid, uint64_t& out_rss_bytes) {
             std::istringstream iss(linea.substr(6));
             uint64_t valor_kb = 0;
             if (!(iss >> valor_kb)) {
+                Logger::instancia().warn(
+                    "top_procesos: Valor VmRSS invalido en " + ruta);
                 return false;
             }
             out_rss_bytes = valor_kb * 1024ULL;
             return true;
         }
+    }
+
+    if (archivo.bad() || !archivo.eof()) {
+        Logger::instancia().warn(
+            "top_procesos: Error de lectura en " + ruta);
+        return false;
     }
 
     // Algunos procesos (p. ej. kernel threads o procesos a punto de morir)
@@ -141,11 +341,26 @@ std::vector<int32_t> listarPids() {
 
     DIR* dir = opendir("/proc");
     if (dir == nullptr) {
+        const int error = errno;
+        Logger::instancia().warn(
+            std::string("top_procesos: No se pudo abrir /proc: ") +
+            std::strerror(error));
         return pids;
     }
 
     struct dirent* entrada;
-    while ((entrada = readdir(dir)) != nullptr) {
+    while (true) {
+        errno = 0;
+        entrada = readdir(dir);
+        if (entrada == nullptr) {
+            const int error = errno;
+            if (error != 0) {
+                Logger::instancia().warn(
+                    std::string("top_procesos: Error al leer /proc: ") +
+                    std::strerror(error));
+            }
+            break;
+        }
         const std::string nombre = entrada->d_name;
 
         if (nombre.empty() ||
@@ -211,11 +426,16 @@ std::vector<ProcesoInfo> getTopProcesos(int n, int intervalo_ms) {
     // seguira siendo valido.
     uint64_t memoria_total_bytes = 1;
     try {
-        memoria_total_bytes = pulso::collectors::memory::getRamUsage().total;
+        memoria_total_bytes = chuspapulse::collectors::memory::getRamUsage().total;
         if (memoria_total_bytes == 0) {
+            Logger::instancia().warn(
+                "top_procesos: Memoria total del sistema no disponible");
             memoria_total_bytes = 1;
         }
-    } catch (const std::exception&) {
+    } catch (const std::exception& error) {
+        Logger::instancia().warn(
+            std::string("top_procesos: Error al obtener memoria total: ") +
+            error.what());
         memoria_total_bytes = 1;
     }
 
@@ -295,4 +515,6 @@ std::vector<ProcesoInfo> getTopProcesos(int n, int intervalo_ms) {
     return resultado;
 }
 
-} // namespace pulso::collectors::procesos
+} // namespace chuspapulse::collectors::procesos
+
+#endif  // _WIN32

@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
-  title: Pulso API
-  description: API HTTP del agente de monitoreo Pulso
+  title: ChuspaPulse API
+  description: API HTTP del agente de monitoreo ChuspaPulse
   version: 1.0.0
 servers:
   - url: http://localhost:8080
@@ -10,7 +10,7 @@ paths:
   /health:
     get:
       summary: Estado del servicio
-      description: Verifica el estado general del servicio Pulso
+      description: Verifica el estado general del servicio ChuspaPulse
       responses:
         200:
           description: Servicio activo
@@ -21,58 +21,98 @@ paths:
                 properties:
                   status:
                     type: string
-                    example: UP
-                  uptime:
+                    example: ok
+                  uptime_seconds:
                     type: integer
                     example: 86400
+                  version:
+                    type: string
+                    example: 0.1.0
+                  hostname:
+                    type: string
+                    example: servidor-01
         500:
           description: Error interno del servidor
   /metrics:
     get:
       summary: Metricas actuales
-      description: Devuelve las metricas actuales del sistema monitoreado
-      parameters:
-        - name: format
-          in: query
-          required: false
-          schema:
-            type: string
-            enum: [json, prometheus, text]
-          description: Formato de respuesta
+      description: >-
+        Devuelve el snapshot mas reciente guardado por el sampler, en formato
+        de exposicion de texto de Prometheus. No acepta parametros: cualquier
+        query string se rechaza con 400.
       responses:
         200:
-          description: Metricas del sistema
+          description: Metricas en formato Prometheus
+          content:
+            "text/plain; version=0.0.4":
+              schema:
+                type: string
+                example: |
+                  # HELP chuspapulse_cpu_usage Metrica de chuspapulse
+                  # TYPE chuspapulse_cpu_usage gauge
+                  chuspapulse_cpu_usage 21.4
+        400:
+          description: La peticion incluye parametros no soportados
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  cpu:
-                    type: number
-                    example: 21.4
-                  memory:
-                    type: number
-                    example: 58.2
-                  disk:
-                    type: number
-                    example: 71.8
-                  timestamp:
+                  error:
                     type: string
-                    format: date-time
-                    example: 2026-06-07T12:30:00Z
+                    example: parametros no soportados
         500:
           description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: error interno
+        503:
+          description: Todavia no hay datos disponibles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: no data available
   /metrics/history:
     get:
       summary: Historial de metricas
-      description: Obtiene el historial de metricas registradas
+      description: Obtiene el historial de metricas registradas entre dos instantes
       parameters:
-        - name: limit
+        - name: desde
           in: query
           required: false
           schema:
             type: integer
-            example: 5
+            minimum: 0
+          description: >-
+            Timestamp inicial (segundos Unix). Por defecto, una hora antes del
+            momento de la consulta.
+        - name: hasta
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: >-
+            Timestamp final (segundos Unix). 0 significa sin limite superior;
+            si es mayor que 0 debe ser mayor o igual a desde.
+        - name: limite
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1000
           description: Cantidad maxima de registros a devolver
       responses:
         200:
@@ -82,26 +122,42 @@ paths:
               schema:
                 type: object
                 properties:
-                  history:
+                  total:
+                    type: integer
+                    example: 1
+                  snapshots:
                     type: array
                     items:
                       type: object
                       properties:
-                        cpu:
-                          type: number
-                        memory:
-                          type: number
                         timestamp:
-                          type: string
-                          format: date-time
+                          type: integer
+                          example: 1780835400
+                        metricas:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              nombre:
+                                type: string
+                                example: cpu.usage
+                              valor:
+                                type: number
+                                example: 21.4
+                              unidad:
+                                type: string
+                                example: percent
+                              timestamp:
+                                type: integer
+                                example: 1780835400
         400:
-          description: Parametros invalidos
+          description: Parametros invalidos o repetidos
         500:
           description: Error interno del servidor
   /config:
     get:
       summary: Configuracion activa
-      description: Devuelve la configuracion activa del servidor Pulso
+      description: Devuelve la configuracion activa del servidor ChuspaPulse
       responses:
         200:
           description: Configuracion del servidor
@@ -110,15 +166,21 @@ paths:
               schema:
                 type: object
                 properties:
-                  port:
+                  interval_ms:
+                    type: integer
+                    example: 10000
+                  http_port:
                     type: integer
                     example: 8080
-                  refreshInterval:
-                    type: integer
-                    example: 5
-                  alertsEnabled:
-                    type: boolean
-                    example: true
+                  log_level:
+                    type: string
+                    example: info
+                  output_format:
+                    type: string
+                    example: json
+                  version:
+                    type: string
+                    example: 0.1.0
         500:
           description: Error interno del servidor
   /alerts:
@@ -140,17 +202,17 @@ paths:
                       properties:
                         id:
                           type: integer
-                        severity:
-                          type: string
-                          enum: [LOW, MEDIUM, HIGH, CRITICAL]
                         message:
                           type: string
+                        timestamp:
+                          type: string
+                          example: "2026-06-07T12:30:00Z"
         500:
           description: Error interno del servidor
   /version:
     get:
       summary: Version del agente
-      description: Devuelve la version actual del agente Pulso
+      description: Devuelve la version actual del agente ChuspaPulse
       responses:
         200:
           description: Version del agente
@@ -166,8 +228,11 @@ paths:
           description: Error interno del servidor
   /diagnostico:
     get:
-      summary: Diagnostico del sistema
-      description: Devuelve informacion de diagnostico del agente
+      summary: Diagnostico del sistema (pendiente de implementacion)
+      description: >-
+        PENDIENTE: este endpoint aun no esta implementado (no existe handler
+        en src/). Describe el comportamiento previsto.
+      x-estado: pendiente
       responses:
         200:
           description: Informacion de diagnostico
@@ -186,8 +251,11 @@ paths:
           description: Error interno del servidor
   /processes/top:
     get:
-      summary: Procesos principales
-      description: Devuelve los procesos que mas recursos consumen
+      summary: Procesos principales (pendiente de implementacion)
+      description: >-
+        PENDIENTE: este endpoint aun no esta implementado (no existe handler
+        en src/). Describe el comportamiento previsto.
+      x-estado: pendiente
       parameters:
         - name: limit
           in: query
@@ -217,5 +285,132 @@ paths:
                           type: number
                         memoria:
                           type: number
+        500:
+          description: Error interno del servidor
+  /ready:
+    get:
+      summary: Chequeo de readiness
+      description: >-
+        Indica si el servicio esta preparado para recibir solicitudes.
+        Evalua storage y sampler.
+      responses:
+        200:
+          description: Todos los componentes requeridos estan disponibles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ready
+                  componentes:
+                    type: object
+                    properties:
+                      storage:
+                        type: boolean
+                        example: true
+                      sampler:
+                        type: boolean
+                        example: true
+        503:
+          description: Al menos un componente no esta disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: not_ready
+                  componentes:
+                    type: object
+                    properties:
+                      storage:
+                        type: boolean
+                        example: false
+                      sampler:
+                        type: boolean
+                        example: true
+  /alerts/history:
+    get:
+      summary: Historial de alertas
+      description: >-
+        Obtiene el historial de alertas persistido, ordenado por timestamp
+        descendente.
+      parameters:
+        - name: limite
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          description: Cantidad maxima de alertas a devolver
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+          description: Cantidad de alertas a omitir
+      responses:
+        200:
+          description: Historial de alertas
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                      example: 1
+                    timestamp:
+                      type: integer
+                      example: 1780833600
+                    metrica:
+                      type: string
+                      example: cpu
+                    umbral:
+                      type: number
+                      example: 80.0
+                    valor:
+                      type: number
+                      example: 91.5
+                    mensaje:
+                      type: string
+                      example: CPU por encima del umbral
+        400:
+          description: Algun parametro no es un entero o esta fuera de rango
+        500:
+          description: Error interno del servidor
+  /metrics/prometheus:
+    get:
+      summary: Metricas en formato Prometheus
+      description: >-
+        Expone el snapshot mas reciente en formato compatible con Prometheus.
+        Si todavia no hay datos responde 200 con el cuerpo vacio. No acepta
+        parametros: cualquier query string se rechaza con 400.
+      responses:
+        200:
+          description: Metricas en formato Prometheus
+          content:
+            "text/plain; version=0.0.4":
+              schema:
+                type: string
+        400:
+          description: La peticion incluye parametros no soportados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: parametros no soportados
         500:
           description: Error interno del servidor

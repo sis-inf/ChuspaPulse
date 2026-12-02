@@ -1,6 +1,7 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     branches: [dev, main]
 jobs:
   validar-pr:
@@ -27,12 +28,12 @@ jobs:
       - name: Verificar actualización de CHANGELOG
         run: |
           LABELS="${{ join(github.event.pull_request.labels.*.name, ' ') }}"
-  
+
           if echo "$LABELS" | grep -qw "skip-changelog"; then
             echo "✅ Verificación omitida por etiqueta skip-changelog"
             exit 0
           fi
-  
+
           git fetch origin ${{ github.base_ref }}
 
           CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
@@ -46,39 +47,61 @@ jobs:
           fi
 
           echo "✅ Verificación de CHANGELOG superada"
+
   build-and-test:
     needs: validar-pr
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04]
+        os: [ubuntu-22.04, ubuntu-24.04, windows-latest, macos-latest]
     steps:
       - name: Checkout código
         uses: actions/checkout@v4
-      - name: Instalar dependencias
+
+      - name: Instalar dependencias (Linux)
+        if: runner.os == 'Linux'
         run: |
+          # The hosted Ubuntu image may include an unrelated Microsoft apt
+          # source that can return 403. This project does not use that source.
+          for source in /etc/apt/sources.list.d/*; do
+            if [ -f "$source" ] && grep -q 'packages.microsoft.com' "$source"; then
+              sudo rm -f "$source"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y cmake g++ libgtest-dev libsqlite3-dev
-      - name: Configurar CMake con tests
-        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra"
-      - name: Compilar
-        run: cmake --build build
-      - name: Install clang-tidy
+
+      - name: Configurar CMake con tests (Windows)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="/W4 /EHsc" -DSQLITECPP_RUN_CPPLINT=OFF -DSQLITECPP_RUN_CPPCHECK=OFF
+
+      - name: Configurar CMake con tests (macOS)
+        if: runner.os == 'macOS'
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DSQLITECPP_RUN_CPPLINT=OFF
+
+      - name: Configurar CMake con tests (Linux)
+        if: runner.os == 'Linux'
+        run: cmake -S . -B build -DBUILD_TESTS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+      - name: Install clang-tidy (Linux)
+        if: runner.os == 'Linux'
         run: |
           sudo apt update
           sudo apt install -y clang-tidy-14
           sudo ln -sf /usr/bin/clang-tidy-14 /usr/bin/clang-tidy
-      - name: Run clang-tidy
+
+      - name: Run clang-tidy (Linux)
+        if: runner.os == 'Linux'
         run: |
-          find src/ -name "*.cpp" -o -name "*.cxx" -o -name "*.cc" | \
-          xargs clang-tidy --config-file=.clang-tidy --warnings-as-errors='' -- -std=c++17
+          find src/ -type f \( -name "*.cpp" -o -name "*.cxx" -o -name "*.cc" \) -print0 | \
+          xargs -0 -r -I '{}' clang-tidy -p build --config-file=.clang-tidy --warnings-as-errors='-*' '{}'
+
+      - name: Compilar
+        run: cmake --build build
+
       - name: Ejecutar tests con ctest
         run: cd build && ctest --output-on-failure
-      - name: Ejecutar detección de memory leaks con Valgrind
-        if: runner.os == 'Linux'
-        continue-on-error: true
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y valgrind
-          valgrind --leak-check=full --error-exitcode=1 ./build/tests/pulso_tests
+      - name: Ejecutar deteccion de memory leaks con Valgrind
+        if: ${{ runner.os == 'Linux' }}
+        run: sudo apt-get update && sudo apt-get install -y valgrind && for test_bin in ./build/tests/test_*; do if [ -x "$test_bin" ]; then valgrind --leak-check=full --error-exitcode=1 "$test_bin"; fi; done

@@ -1,34 +1,36 @@
 #include "collector_cpu.hpp"
-#include "../../core/error_recoleccion.hpp"
+#include "../../collectors/error_recoleccion.hpp"
 
-#include <fstream>
-#include <thread>
-#include <chrono>
-#include <sstream>
-#include <vector>
 #include <cctype>
+#include <cstdint>
+#include <ctime>
+#include <fstream>
+#include <sstream>
 #include <string>
+#include <utility>
+#include <vector>
 
-namespace pulso::collectors {
+namespace chuspapulse::collectors {
 
-// Estructura interna para leer /proc/stat
+namespace {
+
+// Estructura interna para leer la primera linea de /proc/stat
 struct CPUStat {
-    unsigned long user = 0;
-    unsigned long nice = 0;
-    unsigned long system = 0;
-    unsigned long idle = 0;
-    unsigned long iowait = 0;
-    unsigned long irq = 0;
-    unsigned long softirq = 0;
-    unsigned long steal = 0;
+    std::uint64_t user = 0;
+    std::uint64_t nice = 0;
+    std::uint64_t system = 0;
+    std::uint64_t idle = 0;
+    std::uint64_t iowait = 0;
+    std::uint64_t irq = 0;
+    std::uint64_t softirq = 0;
+    std::uint64_t steal = 0;
 };
 
-// Leer primera linea de /proc/stat
-CPUStat leerCPU() {
-    std::ifstream file("/proc/stat");
+CPUStat leerCPU(const std::string& ruta) {
+    std::ifstream file(ruta);
 
     if (!file.is_open()) {
-        throw ErrorRecoleccion("No se pudo abrir /proc/stat");
+        throw ErrorRecoleccion("No se pudo abrir " + ruta);
     }
 
     std::string line;
@@ -46,37 +48,28 @@ CPUStat leerCPU() {
     return stat;
 }
 
-// Calcular uso CPU entre dos mediciones
-double calcularUso(const CPUStat& a, const CPUStat& b) {
-    unsigned long idleA = a.idle + a.iowait;
-    unsigned long idleB = b.idle + b.iowait;
-
-    unsigned long totalA = a.user + a.nice + a.system + a.idle +
-                           a.iowait + a.irq + a.softirq + a.steal;
-    unsigned long totalB = b.user + b.nice + b.system + b.idle +
-                           b.iowait + b.irq + b.softirq + b.steal;
-
-    unsigned long totalDelta = totalB - totalA;
-    unsigned long idleDelta  = idleB  - idleA;
-
-    if (totalDelta == 0) return 0;
-
-    return 100.0 * (1.0 - (double)idleDelta / totalDelta);
+std::uint64_t totalDe(const CPUStat& s) {
+    return s.user + s.nice + s.system + s.idle +
+           s.iowait + s.irq + s.softirq + s.steal;
 }
 
-// Contar cores CPU
-int contarCores() {
-    std::ifstream file("/proc/stat");
+std::uint64_t ociosoDe(const CPUStat& s) {
+    return s.idle + s.iowait;
+}
+
+int contarCores(const std::string& ruta) {
+    std::ifstream file(ruta);
 
     if (!file.is_open()) {
-        throw ErrorRecoleccion("No se pudo abrir /proc/stat");
+        throw ErrorRecoleccion("No se pudo abrir " + ruta);
     }
 
     std::string line;
     int cores = 0;
 
     while (std::getline(file, line)) {
-        if (line.rfind("cpu", 0) == 0 && std::isdigit(static_cast<unsigned char>(line[3]))) {
+        if (line.size() > 3 && line.rfind("cpu", 0) == 0 &&
+            std::isdigit(static_cast<unsigned char>(line[3]))) {
             cores++;
         }
     }
@@ -84,29 +77,49 @@ int contarCores() {
     return cores;
 }
 
+} // namespace
+
+CollectorCPU::CollectorCPU(std::string rutaStat)
+    : rutaStat_(std::move(rutaStat)) {}
+
 // Nombre del collector
 std::string CollectorCPU::nombre() const {
     return "cpu";
 }
 
-// Función principal
-std::vector<pulso::core::Metrica> CollectorCPU::recolectar() {
-    CPUStat a = leerCPU();
+std::vector<chuspapulse::core::Metrica> CollectorCPU::recolectar() {
+    const CPUStat actual = leerCPU(rutaStat_);
+    const int cores = contarCores(rutaStat_);
 
-    std::this_thread::sleep_for(std::chrono::milliseconds(120));
+    const std::uint64_t total = totalDe(actual);
+    const std::uint64_t ocioso = ociosoDe(actual);
 
-    CPUStat b = leerCPU();
+    // Sin muestra previa, o con contadores que retroceden, el uso es 0.
+    double usage = 0.0;
+    if (hayMuestraAnterior_ && total > totalAnterior_ &&
+        ocioso >= ociosoAnterior_) {
+        const std::uint64_t totalDelta = total - totalAnterior_;
+        const std::uint64_t idleDelta = ocioso - ociosoAnterior_;
+        // El delta ocioso nunca debe superar el total: evita desbordar la resta.
+        if (idleDelta <= totalDelta) {
+            usage = 100.0 * (1.0 - static_cast<double>(idleDelta) /
+                                   static_cast<double>(totalDelta));
+        }
+    }
 
-    double usage = calcularUso(a, b);
-    int cores    = contarCores();
+    hayMuestraAnterior_ = true;
+    totalAnterior_ = total;
+    ociosoAnterior_ = ocioso;
+
+    const auto timestamp = static_cast<std::int64_t>(std::time(nullptr));
 
     if (usage < 0)   usage = 0;
     if (usage > 100) usage = 100;
 
     return {
-        pulso::core::Metrica{"cpu.usage", usage, "porcentaje"},
-        pulso::core::Metrica{"cpu.cores", cores, "cantidad"}
+        chuspapulse::core::Metrica{"cpu.usage", usage, "porcentaje", timestamp},
+        chuspapulse::core::Metrica{"cpu.cores", static_cast<double>(cores), "cantidad", timestamp}
     };
 }
 
-} // namespace pulso::collectors
+} // namespace chuspapulse::collectors

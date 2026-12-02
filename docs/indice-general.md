@@ -1,6 +1,6 @@
 # Índice General de la Documentación
 
-Este documento reúne toda la documentación del proyecto **Pulso**, organizada por categorías para facilitar su consulta.
+Este documento reúne toda la documentación del proyecto **ChuspaPulse**, organizada por categorías para facilitar su consulta.
 
 ---
 
@@ -25,8 +25,7 @@ Este documento reúne toda la documentación del proyecto **Pulso**, organizada 
 
 # Operación y Producción
 
-- [Despliegue](despliegue.md) — Despliegue general.
-- [Despliegue en producción](despliegue-produccion.md) — Configuración para producción.
+- [Despliegue](despliegue.md) — Despliegue local y en producción, incluyendo systemd y Docker.
 - [Monitor](monitor-config.md) — Configuración del monitor.
 - [Rendimiento](rendimiento.md) — Optimización del sistema.
 - [Roadmap](roadmap.md) — Evolución prevista.
@@ -45,15 +44,14 @@ Este documento reúne toda la documentación del proyecto **Pulso**, organizada 
 - [API](api.md) — Endpoints disponibles.
 - [Tipos de datos](tipos-datos.md) — Estructuras utilizadas.
 - [Formatters](formatters.md) — Formatos de salida.
-- [Collectors](collectors.md) — Recolección de métricas.
-- [Colectores](colectores.md) — Documentación adicional.
+- [Colectores](colectores.md) — Arquitectura y ciclo de vida de los colectores.
 
 ---
 
 # Documentación técnica
 
-- [Flujo de datos](flujo-datos.md) — Procesamiento de datos.
-- [Flujo de datos completo](flujo-datos-completo.md) — Flujo detallado.
+- [Flujo de datos](flujo-datos.md) — Procesamiento y recorrido de los datos.
+- [Integración con Grafana](integracion-grafana.md) — Configuración de Prometheus y Grafana.
 - [Métricas](metricas.md) — Métricas soportadas.
 - [Alertas](alertas.md) — Sistema de alertas.
 - [Casos de uso](casos-de-uso.md) — Casos de uso principales.
@@ -64,7 +62,6 @@ Este documento reúne toda la documentación del proyecto **Pulso**, organizada 
 # Referencia
 
 - [Glosario](glosario.md) — Definiciones generales.
-- [Glosario técnico](glosario-tecnico.md) — Términos técnicos.
 - [Referencias](referencias.md) — Bibliografía.
 - [Requerimientos](requerimientos.md) — Requisitos del sistema.
 
@@ -74,5 +71,3 @@ Este documento reúne toda la documentación del proyecto **Pulso**, organizada 
 
 - [Preguntas frecuentes](preguntas-frecuentes.md) — Dudas comunes.
 - [README](../README.md) — Página principal del proyecto.
-
----

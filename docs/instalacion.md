@@ -1,16 +1,16 @@
-# Guía de instalación de Pulso
+# Guía de instalación de ChuspaPulse
 
-Este documento describe los pasos necesarios para instalar y ejecutar Pulso en un entorno local.
+Este documento describe los pasos necesarios para instalar y ejecutar ChuspaPulse en un entorno local.
 
 ---
 
 ## Requisitos previos
 
-Antes de instalar Pulso, asegúrese de contar con lo siguiente:
+Antes de instalar ChuspaPulse, asegúrese de contar con lo siguiente:
 
 | Requisito | Versión mínima | Notas |
 |---|---|---|
-| Sistema operativo | — | Linux, Windows o macOS |
+| Sistema operativo | — | Linux o Windows; macOS aún no está soportado |
 | Compilador C++ | C++17 | GCC, Clang o MSVC |
 | CMake | 3.16 | |
 | Git | — | Para clonar el repositorio |
@@ -23,11 +23,9 @@ sudo apt install g++ cmake git
 ```
  
 **macOS**
-```bash
-brew install cmake git
-```
-> El compilador Clang viene incluido con las herramientas de línea de comandos de Xcode. Si no lo tiene, ejecute `xcode-select --install`.
- 
+
+> macOS aún no cuenta con collectors nativos completos, por lo que no se considera una plataforma soportada actualmente.
+
 **Windows**
  
 - Instale [CMake](https://cmake.org/download/) y marque la opción para agregarlo al PATH durante la instalación.
@@ -41,15 +39,15 @@ brew install cmake git
 Ejecute el siguiente comando para clonar el proyecto:
 
 ```bash
-git clone https://github.com/sis-inf/pulso.git
-cd pulso
+git clone https://github.com/sis-inf/ChuspaPulse.git
+cd ChuspaPulse
 ```
 
 ---
 
 ## Compilar el proyecto
  
-### Linux y macOS
+### Linux
  
 ```bash
 # Configurar el proyecto y crear la carpeta build
@@ -77,16 +75,16 @@ cmake --build build --config Release
  
 ## Ejecutar el programa
  
-### Linux y macOS
+### Linux
  
 ```bash
-./build/bin/pulso
+./build/bin/chuspapulse
 ```
  
 ### Windows
  
 ```bash
-build\bin\Release\pulso.exe
+build\bin\Release\chuspapulse.exe
 ```
  
 ---
@@ -94,10 +92,10 @@ build\bin\Release\pulso.exe
 ## Notas adicionales
  
 - En Linux, si aparecen errores de permisos al acceder a `/proc`, verifique que el usuario tenga los permisos necesarios. No se recomienda modificar permisos del sistema sin conocer su impacto.
-- Para compilar sin ejecutar los tests, agregue `-DPULSO_BUILD_TESTS=OFF` al comando de configuración:
+- Para compilar sin ejecutar los tests, agregue `-DBUILD_TESTS=OFF` al comando de configuración:
 
 ```bash
-cmake -B build -DPULSO_BUILD_TESTS=OFF
+cmake -B build -DBUILD_TESTS=OFF
 ```
 
 ---
