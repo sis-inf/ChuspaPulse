@@ -31,8 +31,8 @@ comprensión y la automatización:
    red, procesos, carga, uptime y temperatura siguen activos.
 3. El formato `text` y la tabla de `console_formatter.cpp` no comparten criterios de
    unidades ni nombres de métricas.
-4. Hay nombres de métricas que no coinciden entre formateadores y colectores, lo que
-   puede mostrar valores en cero.
+4. Hay nombres de métricas de RAM que no coinciden entre formateadores y colectores,
+   lo que puede mostrar la RAM en cero.
 5. Los errores de configuración no aprovechan la información de línea/columna de TOML.
 6. `NO_COLOR` no se lee explícitamente, aunque hoy no se emite color; la tabla usa
    caracteres Unicode que pueden fallar en terminales no UTF-8.
@@ -156,10 +156,12 @@ siempre en GB, red siempre en KB/s. Además, `formatAsTable()` no se invoca desd
   `src/collectors/memory/ram_usage.cpp` solo emite `memory.used`. El total queda en
   `0.0` y la salida muestra `RAM: <usado>/0.0 B`. Hay que emitir el total o calcularlo
   en el formateador.
-- **Nombres de métricas inconsistentes en la tabla.** `formatAsTable()` espera
-  `ram.used`, `ram.total`, `network.rx` y `network.tx`, mientras el registro actual
-  emite `memory.used`, `net.rx` y `net.tx`. Si se conectara la tabla, RAM y red
-  aparecerían en cero. `FormatterText` sí usa `memory.used` y `net.rx`/`net.tx`.
+- **Nombres de métricas de RAM inconsistentes en la tabla.** `formatAsTable()` acepta
+  `ram.used`/`ram.usado` y `ram.total`, mientras el registro actual emite
+  `memory.used` y no emite el total. Si se conectara la tabla, la RAM aparecería en
+  cero. La red sí es compatible: la tabla acepta `network.rx`/`network.tx` y también
+  `net.rx`/`net.tx`, que es lo que emite el colector. `FormatterText` usa
+  `memory.used` y `net.rx`/`net.tx`.
 - **Unidades binarias con nombres decimales.** `formatearBytesHumanos()` divide entre
   1024 pero etiqueta `KB`, `MB`, `GB` y `TB`. Lo mismo ocurre con `aGB()` y `aKB()`.
   Para evitar ambigüedad se debe usar `KiB`, `MiB`, `GiB`, `TiB`, o documentar
@@ -283,7 +285,7 @@ chuspapulse: error: valor inválido para --interval: '99999999'
 | Prioridad | Propuesta | Archivos principales | Beneficio |
 |---|---|---|---|
 | Alta | Documentar `--config`, archivo por defecto y variables de entorno en `--help` | `src/cli/arg_parser.cpp` | Descubrimiento y menos soporte |
-| Alta | Corregir nombres `memory.*`, `net.*` y RAM total entre formateadores y colectores | `src/formatters/formatter_text.cpp`, `src/utils/console_formatter.cpp`, `src/collectors/memory/ram_usage.cpp` | Evita valores en cero |
+| Alta | Alinear los nombres de RAM (`memory.used`/`ram.used`) y emitir `memory.total` | `src/formatters/formatter_text.cpp`, `src/utils/console_formatter.cpp`, `src/collectors/memory/ram_usage.cpp` | Evita que la RAM aparezca en cero |
 | Alta | Aclarar el alcance real de `--metrics` | `src/cli/arg_parser.cpp`, `README.md` | Evita expectativas incorrectas |
 | Media | Unificar unidades (IEC) y semántica de red (total vs tasa) | `src/utils/formato_bytes.cpp`, `src/formatters/formatter_text.cpp`, `src/utils/console_formatter.cpp` | Lectura correcta |
 | Media | Incluir línea/columna en errores TOML y unificar prefijo de error | `src/config/config.cpp`, `src/cli/arg_parser.cpp`, `src/main.cpp` | Diagnóstico más rápido |
