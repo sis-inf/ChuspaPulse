@@ -1,0 +1,345 @@
+{
+  "info": {
+    "name": "ChuspaPulse API",
+    "description": "Coleccion para probar los puntos finales HTTP de ChuspaPulse. Usa la variable baseUrl (por defecto http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('status es ok y hay uptime', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json.status).to.eql('ok');",
+              "  pm.expect(json.uptime_seconds).to.be.a('number');",
+              "  pm.expect(json).to.have.property('version');",
+              "  pm.expect(json).to.have.property('hostname');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /ready",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200 o 503', function () { pm.expect([200, 503]).to.include(pm.response.code); });",
+              "pm.test('status y componentes presentes', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(['ready', 'not_ready']).to.include(json.status);",
+              "  pm.expect(json.componentes).to.have.property('storage');",
+              "  pm.expect(json.componentes).to.have.property('sampler');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ready",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ready"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /version",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Devuelve la version', function () {",
+              "  pm.expect(pm.response.json().version).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/version",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "version"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /version?x=1 (caso negativo)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 400', function () { pm.response.to.have.status(400); });",
+              "pm.test('Mensaje de error', function () {",
+              "  pm.expect(pm.response.json().error).to.eql('parametros no soportados');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/version?x=1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "version"
+          ],
+          "query": [
+            {
+              "key": "x",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /config",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Campos de configuracion', function () {",
+              "  var json = pm.response.json();",
+              "  ['interval_ms', 'http_port', 'log_level', 'output_format', 'version'].forEach(function (k) {",
+              "    pm.expect(json).to.have.property(k);",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/config",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "config"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /metrics",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200 o 503', function () { pm.expect([200, 503]).to.include(pm.response.code); });",
+              "pm.test('Formato Prometheus si hay datos', function () {",
+              "  if (pm.response.code === 200) {",
+              "    pm.expect(pm.response.text()).to.include('# HELP');",
+              "  } else {",
+              "    pm.expect(pm.response.json().error).to.eql('no data available');",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/metrics",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "metrics"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /alerts",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('alerts es una lista', function () {",
+              "  pm.expect(pm.response.json().alerts).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/alerts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "alerts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /metrics/prometheus",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Respuesta en texto Prometheus', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type')).to.include('text/plain');",
+              "  if (pm.response.text().length > 0) { pm.expect(pm.response.text()).to.include('# HELP'); }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/metrics/prometheus",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "metrics",
+            "prometheus"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /metrics/history",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Tiene Content-Type', function () {",
+              "  pm.expect(pm.response.headers.get('Content-Type')).to.be.a('string').and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/metrics/history",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "metrics",
+            "history"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /alerts/history",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Codigo 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Es una lista JSON', function () {",
+              "  var json = pm.response.json();",
+              "  pm.expect(json).to.be.an('array');",
+              "  if (json.length > 0) {",
+              "    ['id', 'timestamp', 'metrica', 'umbral', 'valor', 'mensaje'].forEach(function (k) {",
+              "      pm.expect(json[0]).to.have.property(k);",
+              "    });",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/alerts/history",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "alerts",
+            "history"
+          ]
+        }
+      }
+    }
+  ]
+}
