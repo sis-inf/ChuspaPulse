@@ -1,0 +1,77 @@
+# Stack de observabilidad de ChuspaPulse para demos, laboratorios y pruebas:
+#   ChuspaPulse -> Prometheus -> Grafana
+#
+# Uso:
+#   cd deploy
+#   docker compose up -d --build
+#
+# Variables de entorno opcionales:
+#   GRAFANA_ADMIN_USER     Usuario administrador de Grafana (por defecto: admin).
+#   GRAFANA_ADMIN_PASSWORD Contraseña administrador de Grafana (por defecto: admin).
+#                          Sobrescríbala en producción, por ejemplo:
+#                          GRAFANA_ADMIN_PASSWORD='una-clave-segura' docker compose up -d
+
+services:
+  chuspapulse:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: chuspapulse:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - chuspapulse-data:/data
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - >-
+          exec 3<>/dev/tcp/127.0.0.1/8080 &&
+          printf 'GET /health HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+          head -n 1 <&3 | grep -q ' 200 '
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - monitoring
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    depends_on:
+      - chuspapulse
+    networks:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    networks:
+      - monitoring
+
+volumes:
+  chuspapulse-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  monitoring:
+    driver: bridge
