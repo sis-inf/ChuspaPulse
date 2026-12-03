@@ -8,7 +8,7 @@ image:
 # Configuración HTTP del agente.
 http:
   host: "0.0.0.0"
-  port: 8080
+  puerto: 8080
 
 # Intervalo de muestreo en segundos.
 # Se recomienda mantener valores entre 5 y 60.
