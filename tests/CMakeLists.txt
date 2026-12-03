@@ -280,6 +280,22 @@ target_link_libraries(test_health_integration PRIVATE
 )
 gtest_discover_tests(test_health_integration)
 
+add_executable(test_processes_integration
+    automatizados/integration/test_processes.cpp
+    ${PROJECT_SOURCE_DIR}/src/http/handler_processes.cpp
+)
+target_include_directories(test_processes_integration PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_processes_integration PRIVATE
+    httplib
+    nlohmann_json::nlohmann_json
+    GTest::gtest
+    GTest::gtest_main
+    Threads::Threads
+)
+gtest_discover_tests(test_processes_integration)
+
 add_executable(test_bateria_collector
     automatizados/unit/test_bateria_collector.cpp
     ${PROJECT_SOURCE_DIR}/src/collectors/bateria/bateria_collector.cpp

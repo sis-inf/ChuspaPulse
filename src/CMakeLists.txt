@@ -29,6 +29,7 @@ target_sources(chuspapulse PRIVATE
     http/handler_config.cpp
     http/handler_prometheus.cpp
     http/handler_metrics.cpp
+    http/handler_processes.cpp
     sampler/sampler.cpp
     storage/schema.cpp
     storage/storage.cpp

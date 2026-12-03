@@ -251,19 +251,25 @@ paths:
           description: Error interno del servidor
   /processes/top:
     get:
-      summary: Procesos principales (pendiente de implementacion)
+      summary: Procesos principales por uso de CPU y memoria
       description: >-
-        PENDIENTE: este endpoint aun no esta implementado (no existe handler
-        en src/). Describe el comportamiento previsto.
-      x-estado: pendiente
+        Devuelve hasta `limit` procesos ordenados de mayor a menor uso
+        combinado de CPU y memoria residente (RSS). El valor de `cpu` es un
+        porcentaje aproximado y puede superar 100 en procesos multi-hilo.
+      x-estado: implementado
       parameters:
         - name: limit
           in: query
           required: false
           schema:
             type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
             example: 10
-          description: Cantidad de procesos a devolver
+          description: >-
+            Cantidad de procesos a devolver. Debe ser un entero entre 1 y 100;
+            por defecto 10.
       responses:
         200:
           description: Lista de procesos principales
@@ -271,22 +277,51 @@ paths:
             application/json:
               schema:
                 type: object
+                required:
+                  - processes
                 properties:
                   processes:
                     type: array
                     items:
                       type: object
+                      required:
+                        - pid
+                        - nombre
+                        - cpu
+                        - memoria
                       properties:
                         pid:
                           type: integer
+                          description: PID del proceso
                         nombre:
                           type: string
+                          description: Nombre del ejecutable
                         cpu:
                           type: number
+                          description: Uso aproximado de CPU en porcentaje
                         memoria:
                           type: number
+                          description: Memoria residente (RSS) en bytes
+        400:
+          description: >-
+            `limit` inválido (no entero o fuera de 1-100) o parámetro de query
+            no soportado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
         500:
           description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
   /ready:
     get:
       summary: Chequeo de readiness

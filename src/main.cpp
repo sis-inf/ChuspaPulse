@@ -41,6 +41,7 @@
 #include "http/handler_history.hpp"
 #include "http/handler_alerts_history.hpp"
 #include "http/handler_metrics.hpp"
+#include "http/handler_processes.hpp"
 #include "http/handler_prometheus.hpp"
 #include "http/handler_version.hpp"
 
@@ -407,6 +408,9 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
     chuspapulse::http::registrarPrometheus(server, storage);
     // GET /alerts/history
     chuspapulse::http::registrarAlertsHistory(server, gestorAlertas);
+
+    // GET /processes/top
+    chuspapulse::http::registrarProcessesTop(server);
 
 
     // Arrancar servidor HTTP en thread separado.
