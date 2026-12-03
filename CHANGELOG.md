@@ -5,11 +5,6 @@ Todos los cambios importantes de este proyecto serán documentados en este archi
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/)
 y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
-## [No publicado]
-
-### Añadido
-- feat(http): implementar GET /processes/top con validacion de limit (#2035)
-
 ## [v0.1.0] - 2026-08-30
 
 ### Añadido

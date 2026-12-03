@@ -2,6 +2,7 @@
 #include <httplib.h>
 
 #include <cstdint>
+#include <functional>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -10,7 +11,21 @@
 
 #include <nlohmann/json.hpp>
 
-#include "http/handler_processes.hpp"
+#include "collectors/procesos/top_procesos.hpp"
+
+namespace chuspapulse::http {
+
+using ObtenedorProcesos = std::function<
+    std::vector<chuspapulse::collectors::procesos::ProcesoInfo>(int)>;
+
+std::string serializarProcesosTop(
+    const std::vector<chuspapulse::collectors::procesos::ProcesoInfo>& procesos);
+
+void registrarProcessesTop(
+    httplib::Server& servidor,
+    ObtenedorProcesos obtener);
+
+} // namespace chuspapulse::http
 
 namespace {
 
