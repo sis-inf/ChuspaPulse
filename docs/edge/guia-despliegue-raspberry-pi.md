@@ -113,7 +113,7 @@ sudo apt install -y cmake git gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
 Desde la raíz del repositorio:
 
 ```bash
-cmake -S . -B build-aarch64 -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-aarch64-linux.cmake -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build-aarch64 -DCMAKE_TOOLCHAIN_FILE=cmake/toolchain-aarch64-linux.cmake -DCMAKE_BUILD_TYPE=Release -DSQLITECPP_INTERNAL_SQLITE=ON
 ```
 
 Compilar:
@@ -132,7 +132,7 @@ file build-aarch64/bin/chuspapulse
 
 El resultado debe identificar un ejecutable ELF para ARM aarch64.
 
-**Importante:** la compilación cruzada debe disponer de las bibliotecas y dependencias compatibles con ARM64. Si CMake no encuentra alguna dependencia del destino, será necesario preparar el sysroot ARM64 correspondiente antes de continuar.
+**Importante:** `-DSQLITECPP_INTERNAL_SQLITE=ON` hace que SQLiteCpp compile SQLite desde su propio código fuente. Por tanto, para esta configuración no es necesario preparar un sysroot ARM64 con `libsqlite3-dev`. Las demás dependencias deben estar disponibles para la arquitectura de destino.
 
 Después de compilar, copiar el ejecutable y los archivos de configuración necesarios a la Raspberry Pi.
 
@@ -290,7 +290,7 @@ awk '{printf "%.1f °C\n", $1 / 1000}' /sys/class/thermal/thermal_zone0/temp
 Para actualizar la lectura cada cinco segundos:
 
 ```bash
-watch -n 5 "awk '{printf \"Temperatura: %.1f °C\n\", \$1 / 1000}' /sys/class/thermal/thermal_zone0/temp"
+watch -n 5 'awk "{printf \"Temperatura: %.1f °C\\n\", \$1 / 1000}" /sys/class/thermal/thermal_zone0/temp'
 ```
 
 La disponibilidad del archivo depende del hardware y del kernel. Si no existe o no puede leerse, la consulta no estará disponible.
