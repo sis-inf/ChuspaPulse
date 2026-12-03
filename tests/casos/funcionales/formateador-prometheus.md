@@ -85,6 +85,7 @@ La implementación vigente:
 - curl.
 - sqlite3.
 - Python 3.
+- Biblioteca Python prometheus_client.
 - promtool.
 - Puerto local 8080 disponible.
 - Acceso al repositorio y al commit que será probado.
@@ -102,7 +103,7 @@ o en un contenedor con compilador y acceso al código fuente.
 sudo apt-get update
 sudo apt-get install -y \
   git cmake g++ libsqlite3-dev \
-  curl sqlite3 python3 prometheus
+  curl sqlite3 python3 python3-prometheus-client prometheus
 ```
 
 Si promtool no está disponible mediante el gestor de paquetes,
@@ -173,6 +174,8 @@ docker run -d \
   -p 127.0.0.1:8080:8080 \
   -e CHUSPAPULSE_SERVIDOR_HOST=0.0.0.0 \
   -e CHUSPAPULSE_SERVIDOR_PUERTO=8080 \
+  -e CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=10 \
+  -e CHUSPAPULSE_STORAGE_RUTA_DB=/data/test.db \
   pulse-fmt2:manual
 ```
 
@@ -373,6 +376,41 @@ con un error de parsing. Cuando exista esa diferencia, utilizar un
 parser equivalente para confirmar la validez sintáctica y conservar
 ambos resultados.
 
+Como comprobación complementaria para exposiciones positivas,
+utilizar prometheus_client:
+
+```bash
+validar_parser() {
+    python3 - "$1" <<'PY'
+import sys
+from prometheus_client.parser import text_string_to_metric_families
+
+with open(sys.argv[1], encoding="utf-8") as archivo:
+    familias = list(text_string_to_metric_families(archivo.read()))
+
+print("Familias interpretadas:", len(familias))
+for familia in familias:
+    print(familia.name, len(familia.samples))
+PY
+}
+```
+
+Ejemplo de utilización:
+
+```bash
+validar_parser "$FMT_DIR/03.prom"
+```
+
+Registrar el código de salida y los mensajes obtenidos.
+Una excepción indica que el parser no pudo interpretar la
+exposición.
+
+Una lectura satisfactoria complementa la revisión de promtool,
+pero no sustituye todas sus comprobaciones.
+
+Para las entradas negativas de PULSE-FMT2-14 se mantiene
+promtool como validador principal.
+
 ### Reglas de ejecución
 
 - Ejecutar todos los casos de esta suite.
@@ -408,6 +446,17 @@ utiliza el formato Prometheus.
 
    ```bash
    "$BIN" --once --format prometheus \
+     > "$FMT_DIR/01.prom" \
+     2> "$FMT_DIR/01.log"
+
+   echo "Codigo: $?"
+   ```
+
+   Si se utiliza Docker, sustituir el comando anterior por:
+
+   ```bash
+   docker run --rm pulse-fmt2:manual \
+     --once --format prometheus \
      > "$FMT_DIR/01.prom" \
      2> "$FMT_DIR/01.log"
 
@@ -482,7 +531,15 @@ formateador Prometheus.
    Si se utiliza Docker, emplear el contenedor indicado en las
    precondiciones en lugar de iniciar otro servidor.
 
-2. Esperar hasta 60 segundos a que /metrics entregue datos:
+   Después de realizar las solicitudes HTTP, guardar los
+   registros del contenedor como evidencia:
+
+   ```bash
+   docker logs pulse-fmt2-manual \
+     > "$FMT_DIR/02-daemon.log" 2>&1
+   ```
+
+2. Esperar hasta aproximadamente 120 segundos a que /metrics entregue datos:
 
    ```bash
    for intento in $(seq 1 30); do
