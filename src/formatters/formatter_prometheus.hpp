@@ -24,8 +24,11 @@ public:
      *   escapan sus valores: '\' -> "\\", '"' -> "\"" y salto de línea ->
      *   "\n". Si no tienen esa forma, todo el nombre se normaliza para no
      *   generar una línea inválida.
-     * - Se emite una sola línea # HELP y una # TYPE (gauge) por métrica; el
-     *   texto de HELP escapa '\' y salto de línea.
+     * - Se emite una sola línea # HELP con una descripción específica por
+     *   métrica y una # TYPE por familia: `counter` para los contadores
+     *   acumulados de red (`net.rx`, `net.tx`, `network.rx_bytes`,
+     *   `network.tx_bytes`, entre otros) y `gauge` para uso, capacidad y
+     *   estado actual. El texto de HELP escapa '\' y salto de línea.
      * - Los valores no finitos se escriben como "NaN", "+Inf" y "-Inf"; el
      *   resto con 15 dígitos significativos.
      * - Las métricas se agrupan por nombre y se separan con una línea en

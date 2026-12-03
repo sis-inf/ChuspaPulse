@@ -72,7 +72,7 @@ TEST(TestFormatterPrometheus, Test_EstructuraDeLineas) {
     EXPECT_EQ(lineas[2].find("chuspapulse_cpu_usage "), 0U);
 }
 
-TEST(TestFormatterPrometheus, Test_TipoSiempreGauge) {
+TEST(TestFormatterPrometheus, Test_TipoGaugeParaUsoYCapacidad) {
     chuspapulse::formatters::FormatterPrometheus formatter;
 
     const auto snapshot = crearSnapshot(
@@ -80,6 +80,7 @@ TEST(TestFormatterPrometheus, Test_TipoSiempreGauge) {
         {
             {"cpu.usage", 42.0, "porcentaje", 1000},
             {"memory.used", 2048.0, "bytes", 1000},
+            {"disk.used", 512.0, "bytes", 1000},
         });
 
     const std::vector<std::string> lineas =
@@ -94,7 +95,81 @@ TEST(TestFormatterPrometheus, Test_TipoSiempreGauge) {
         }
     }
 
-    EXPECT_EQ(lineasTipo, 2U);
+    EXPECT_EQ(lineasTipo, 3U);
+}
+
+TEST(TestFormatterPrometheus, Test_RedAcumuladaSeExportaComoCounter) {
+    chuspapulse::formatters::FormatterPrometheus formatter;
+
+    const auto snapshot = crearSnapshot(
+        1000,
+        {
+            {"net.rx", 100.0, "bytes", 1000},
+            {"net.tx", 200.0, "bytes", 1000},
+            {"network.rx_bytes", 300.0, "bytes", 1000},
+            {"network.tx_bytes", 400.0, "bytes", 1000},
+        });
+
+    const std::vector<std::string> lineas =
+        obtenerLineas(formatter.formatear(snapshot));
+
+    std::size_t lineasTipo = 0;
+    for (const std::string& linea : lineas) {
+        if (linea.find("# TYPE ") == 0U) {
+            ++lineasTipo;
+            EXPECT_NE(linea.find(" counter"), std::string::npos) << linea;
+        }
+    }
+
+    EXPECT_EQ(lineasTipo, 4U);
+}
+
+TEST(TestFormatterPrometheus, Test_HelpEsEspecificoPorMetrica) {
+    chuspapulse::formatters::FormatterPrometheus formatter;
+
+    const std::string salida = formatter.formatear(crearSnapshot(
+        1000,
+        {
+            {"cpu.usage", 42.0, "porcentaje", 1000},
+            {"net.rx", 100.0, "bytes", 1000},
+            {"net.tx", 200.0, "bytes", 1000},
+        }));
+
+    EXPECT_NE(salida.find("# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.\n"),
+              std::string::npos);
+    EXPECT_NE(salida.find("# HELP chuspapulse_net_rx Bytes totales recibidos por la red"),
+              std::string::npos);
+    EXPECT_NE(salida.find("# HELP chuspapulse_net_tx Bytes totales transmitidos por la red"),
+              std::string::npos);
+
+    // Ninguna de las tres familias repite el texto genérico anterior.
+    EXPECT_EQ(salida.find("# HELP chuspapulse_cpu_usage Metrica de chuspapulse"),
+              std::string::npos);
+}
+
+TEST(TestFormatterPrometheus, Test_HelpDesconocidoIncluyeElNombre) {
+    chuspapulse::formatters::FormatterPrometheus formatter;
+
+    const std::string salida = formatter.formatear(crearSnapshot(
+        1000, {{"metrica.rara", 1.0, "u", 1000}}));
+
+    EXPECT_NE(salida.find(
+                  "# HELP chuspapulse_metrica_rara Metrica de chuspapulse: metrica.rara.\n"),
+              std::string::npos);
+    EXPECT_NE(salida.find("# TYPE chuspapulse_metrica_rara gauge\n"),
+              std::string::npos);
+}
+
+TEST(TestFormatterPrometheus, Test_RedConEtiquetasConservaElTipoCounter) {
+    chuspapulse::formatters::FormatterPrometheus formatter;
+
+    const std::string salida = formatter.formatear(crearSnapshot(
+        1000, {{"net.rx{if=\"eth0\"}", 150.0, "bytes", 1000}}));
+
+    EXPECT_NE(salida.find("# TYPE chuspapulse_net_rx counter\n"),
+              std::string::npos);
+    EXPECT_NE(salida.find("chuspapulse_net_rx{if=\"eth0\"} 150\n"),
+              std::string::npos);
 }
 
 TEST(TestFormatterPrometheus, Test_SnapshotVacio) {
@@ -164,7 +239,7 @@ TEST(TestFormatterPrometheus, Test_VariasInstanciasMismaMetrica_UnSoloHelpYType)
     EXPECT_EQ(contar("# TYPE chuspapulse_cpu_usage "), 1);
 
     const std::vector<std::string> esperado = {
-        "# HELP chuspapulse_cpu_usage Metrica de chuspapulse",
+        "# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.",
         "# TYPE chuspapulse_cpu_usage gauge",
         "chuspapulse_cpu_usage{core=\"0\"} 10.5",
         "chuspapulse_cpu_usage{core=\"1\"} 20.5",
@@ -189,12 +264,12 @@ TEST(TestFormatterPrometheus, Test_MetricasIntercaladas_SeAgrupanPorNombre) {
         obtenerLineas(formatter.formatear(snapshot));
 
     const std::vector<std::string> esperado = {
-        "# HELP chuspapulse_net_rx Metrica de chuspapulse",
-        "# TYPE chuspapulse_net_rx gauge",
+        "# HELP chuspapulse_net_rx Bytes totales recibidos por la red (contador acumulado).",
+        "# TYPE chuspapulse_net_rx counter",
         "chuspapulse_net_rx 100",
         "chuspapulse_net_rx 200",
         "",
-        "# HELP chuspapulse_cpu_usage Metrica de chuspapulse",
+        "# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.",
         "# TYPE chuspapulse_cpu_usage gauge",
         "chuspapulse_cpu_usage 42",
     };
@@ -426,7 +501,7 @@ TEST(TestFormatterPrometheus, Test_SalidaExacta_UnaMetrica) {
         1000, {{"cpu.usage", 42.0, "porcentaje", 1000}});
 
     EXPECT_EQ(formatter.formatear(snapshot),
-              "# HELP chuspapulse_cpu_usage Metrica de chuspapulse\n"
+              "# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.\n"
               "# TYPE chuspapulse_cpu_usage gauge\n"
               "chuspapulse_cpu_usage 42\n");
 }
@@ -442,11 +517,11 @@ TEST(TestFormatterPrometheus, Test_SalidaExacta_UnaLineaEnBlancoEntreFamilias) {
         });
 
     EXPECT_EQ(formatter.formatear(snapshot),
-              "# HELP chuspapulse_cpu_usage Metrica de chuspapulse\n"
+              "# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.\n"
               "# TYPE chuspapulse_cpu_usage gauge\n"
               "chuspapulse_cpu_usage 42\n"
               "\n"
-              "# HELP chuspapulse_memory_used Metrica de chuspapulse\n"
+              "# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.\n"
               "# TYPE chuspapulse_memory_used gauge\n"
               "chuspapulse_memory_used 2048\n");
 }
@@ -455,7 +530,7 @@ TEST(TestFormatterPrometheus, Test_NombreVacio_UsaSoloElPrefijo) {
     FormatterPrometheus formatter;
 
     const std::vector<std::string> esperado = {
-        "# HELP chuspapulse_ Metrica de chuspapulse",
+        "# HELP chuspapulse_ Metrica de chuspapulse.",
         "# TYPE chuspapulse_ gauge",
         "chuspapulse_ 1",
     };
