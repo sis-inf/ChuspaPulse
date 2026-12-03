@@ -1,0 +1,138 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sis-inf/ChuspaPulse/blob/dev/data/schemas/snapshot_metricas.schema.json",
+  "title": "Esquema de respuestas JSON de ChuspaPulse",
+  "description": "Valida las respuestas JSON de snapshots individuales, historiales de métricas y alertas activas.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/historial"
+    },
+    {
+      "$ref": "#/$defs/respuestaAlertas"
+    }
+  ],
+  "$defs": {
+    "metrica": {
+      "type": "object",
+      "description": "Representa una medición individual del sistema.",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "description": "Nombre identificador de la métrica."
+        },
+        "valor": {
+          "type": "number",
+          "description": "Valor numérico de la medición."
+        },
+        "unidad": {
+          "type": "string",
+          "description": "Unidad en la que se expresa la medición."
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Momento de la medición expresado como Unix timestamp en segundos."
+        }
+      },
+      "required": [
+        "nombre",
+        "valor",
+        "unidad",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "Snapshot individual generado por ChuspaPulse.",
+      "properties": {
+        "timestamp": {
+          "type": "integer",
+          "description": "Momento del muestreo expresado como Unix timestamp en segundos."
+        },
+        "metricas": {
+          "type": "array",
+          "description": "Colección de métricas capturadas durante el muestreo.",
+          "items": {
+            "$ref": "#/$defs/metrica"
+          }
+        }
+      },
+      "required": [
+        "timestamp",
+        "metricas"
+      ],
+      "additionalProperties": false
+    },
+    "historial": {
+      "type": "object",
+      "description": "Respuesta del endpoint GET /metrics/history.",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cantidad de snapshots devueltos."
+        },
+        "snapshots": {
+          "type": "array",
+          "description": "Snapshots incluidos en el historial.",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        }
+      },
+      "required": [
+        "total",
+        "snapshots"
+      ],
+      "additionalProperties": false
+    },
+    "alerta": {
+      "type": "object",
+      "description": "Representa una alerta activa.",
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Identificador numérico de la alerta."
+        },
+        "message": {
+          "type": "string",
+          "description": "Descripción del mensaje de alerta."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "description": "Fecha y hora UTC de la alerta."
+        }
+      },
+      "required": [
+        "id",
+        "message",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "respuestaAlertas": {
+      "type": "object",
+      "description": "Respuesta del endpoint GET /alerts.",
+      "properties": {
+        "alerts": {
+          "type": "array",
+          "description": "Lista de alertas activas.",
+          "items": {
+            "$ref": "#/$defs/alerta"
+          }
+        }
+      },
+      "required": [
+        "alerts"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
