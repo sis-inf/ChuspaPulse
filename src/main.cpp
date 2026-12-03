@@ -1,5 +1,3 @@
-#include "http/handler_alerts.hpp"
-#include "alertas/gestor_alertas.hpp"
 #include <iostream>
 #include <memory>
 #include <thread>
@@ -7,9 +5,160 @@
 #include <atomic>
 #include <vector>
 #include <ctime>
+#include <cstddef>
+#include <exception>
+#include <functional>
+#include <string>
+#include <utility>
 
 // httplib
 #include <httplib.h>
+#include <nlohmann/json.hpp>
+
+// Procesos
+#include "collectors/procesos/top_procesos.hpp"
+
+// ============================================
+// GET /processes/top
+// ============================================
+
+namespace chuspapulse::http {
+
+/**
+ * @brief Fuente de procesos usada por GET /processes/top.
+ *
+ * Recibe el limite ya validado (1 a 100) y devuelve hasta esa cantidad de
+ * procesos ordenados de mayor a menor uso combinado de CPU y memoria.
+ */
+using ObtenedorProcesos = std::function<
+    std::vector<chuspapulse::collectors::procesos::ProcesoInfo>(int)>;
+
+namespace {
+
+/// Limite por defecto y maximo admitido para el parametro `limit`.
+constexpr int kLimiteDefecto = 10;
+constexpr int kLimiteMaximo  = 100;
+
+/// Convierte el texto completo a entero positivo; falla si esta vacio o si
+/// contiene cualquier caracter que no sea un digito. No se aceptan espacios,
+/// signos ni sufijos como los que toleraria `std::stoll`.
+bool leerEntero(const std::string& texto, long long& valor)
+{
+    if (texto.empty()) {
+        return false;
+    }
+
+    long long resultado = 0;
+    for (const unsigned char c : texto) {
+        if (c < '0' || c > '9') {
+            return false;
+        }
+        resultado = resultado * 10 + static_cast<long long>(c - '0');
+        // El maximo valido es 100; este tope evita desbordar con entradas
+        // absurdamente largas sin cambiar el resultado de la validacion.
+        if (resultado > 1000000) {
+            return false;
+        }
+    }
+
+    valor = resultado;
+    return true;
+}
+
+void responderError(httplib::Response& res, int status, const std::string& mensaje)
+{
+    res.status = status;
+    res.set_content(nlohmann::json{{"error", mensaje}}.dump(), "application/json");
+}
+
+} // namespace
+
+/**
+ * @brief Serializa una lista de procesos con la forma documentada en el
+ *        OpenAPI: `{"processes":[{"pid","nombre","cpu","memoria"}]}`.
+ *
+ * `cpu` es el porcentaje aproximado de uso y `memoria` la memoria residente
+ * (RSS) en bytes.
+ */
+std::string serializarProcesosTop(
+    const std::vector<chuspapulse::collectors::procesos::ProcesoInfo>& procesos)
+{
+    nlohmann::json lista = nlohmann::json::array();
+
+    for (const auto& proceso : procesos) {
+        lista.push_back({
+            {"pid", proceso.pid},
+            {"nombre", proceso.nombre},
+            {"cpu", proceso.cpu_porcentaje},
+            {"memoria", proceso.memoria_rss_bytes},
+        });
+    }
+
+    return nlohmann::json{{"processes", lista}}.dump();
+}
+
+/**
+ * @brief Registra el endpoint GET /processes/top.
+ *
+ * Parametro opcional `limit`: entero entre 1 y 100 (por defecto 10).
+ * Cualquier otro parametro de la query se rechaza con 400.
+ */
+void registrarProcessesTop(
+    httplib::Server& servidor,
+    ObtenedorProcesos obtener = [](int limite) {
+        return chuspapulse::collectors::procesos::getTopProcesos(limite);
+    })
+{
+    servidor.Get("/processes/top",
+        [obtener = std::move(obtener)](
+            const httplib::Request& req,
+            httplib::Response& res)
+    {
+        // Solo se admite `limit`; cualquier otro parametro se rechaza para no
+        // dar por validas peticiones que el cliente cree filtradas.
+        for (const auto& parametro : req.params) {
+            if (parametro.first != "limit") {
+                responderError(res, 400,
+                    "parametro no soportado: solo se admite limit");
+                return;
+            }
+        }
+
+        int limite = kLimiteDefecto;
+
+        if (req.has_param("limit")) {
+            long long valor = 0;
+            if (!leerEntero(req.get_param_value("limit"), valor) ||
+                valor < 1 || valor > kLimiteMaximo) {
+                responderError(res, 400,
+                    "parametro invalido: limit debe ser un entero entre 1 y 100");
+                return;
+            }
+            limite = static_cast<int>(valor);
+        }
+
+        try {
+            const auto procesos = obtener(limite);
+            res.status = 200;
+            res.set_content(serializarProcesosTop(procesos), "application/json");
+        }
+        catch (const std::exception&) {
+            responderError(res, 500, "error interno");
+        }
+        catch (...) {
+            responderError(res, 500, "error interno");
+        }
+    });
+}
+
+} // namespace chuspapulse::http
+
+// La prueba de integracion del endpoint compila este archivo con
+// CHUSPAPULSE_PROCESSES_TEST para enlazar unicamente el handler.
+#ifndef CHUSPAPULSE_PROCESSES_TEST
+
+#include "http/handler_alerts.hpp"
+#include "alertas/gestor_alertas.hpp"
 
 // Config
 #include "config/config.hpp"
@@ -408,6 +557,9 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
     // GET /alerts/history
     chuspapulse::http::registrarAlertsHistory(server, gestorAlertas);
 
+    // GET /processes/top
+    chuspapulse::http::registrarProcessesTop(server);
+
 
     // Arrancar servidor HTTP en thread separado.
     // Host y puerto se copian porque cfg puede reemplazarse al recibir SIGHUP.
@@ -467,3 +619,5 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
 
     return 0;
 }
+
+#endif // CHUSPAPULSE_PROCESSES_TEST

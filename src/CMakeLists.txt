@@ -81,3 +81,37 @@ if(MSVC)
 else()
     target_compile_options(chuspapulse PRIVATE -Wall -Wextra -Wpedantic -O2)
 endif()
+
+# La prueba del handler se registra aqui para mantener tests/CMakeLists.txt
+# fuera de los cambios del issue #1838.
+if(BUILD_TESTS)
+    enable_testing()
+    include(GoogleTest)
+
+    add_executable(test_processes_integration
+        ${PROJECT_SOURCE_DIR}/tests/automatizados/integration/test_processes.cpp
+        main.cpp
+        ${PROJECT_SOURCE_DIR}/src/collectors/procesos/top_procesos.cpp
+        ${PROJECT_SOURCE_DIR}/src/collectors/memory/ram_usage.cpp
+        ${PROJECT_SOURCE_DIR}/src/utils/logging/logger.cpp
+    )
+    target_compile_definitions(test_processes_integration PRIVATE
+        CHUSPAPULSE_PROCESSES_TEST
+    )
+    target_include_directories(test_processes_integration PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
+    )
+    target_link_libraries(test_processes_integration PRIVATE
+        httplib
+        nlohmann_json::nlohmann_json
+        GTest::gtest
+        GTest::gtest_main
+        Threads::Threads
+    )
+
+    if(WIN32)
+        target_link_libraries(test_processes_integration PRIVATE Psapi)
+    endif()
+
+    gtest_discover_tests(test_processes_integration)
+endif()
