@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/sis-inf/ChuspaPulse/blob/dev/data/schemas/snapshot_metricas.schema.json",
@@ -19,6 +18,14 @@
     "metrica": {
       "type": "object",
       "description": "Representa una medición individual del sistema.",
+      "examples": [
+        {
+          "nombre": "cpu.usage",
+          "valor": 45.5,
+          "unidad": "porcentaje",
+          "timestamp": 1796300000
+        }
+      ],
       "properties": {
         "nombre": {
           "type": "string",
@@ -48,6 +55,25 @@
     "snapshot": {
       "type": "object",
       "description": "Snapshot individual generado por ChuspaPulse.",
+      "examples": [
+        {
+          "timestamp": 1796300000,
+          "metricas": [
+            {
+              "nombre": "cpu.usage",
+              "valor": 45.5,
+              "unidad": "porcentaje",
+              "timestamp": 1796300000
+            },
+            {
+              "nombre": "ram.used",
+              "valor": 2048,
+              "unidad": "bytes",
+              "timestamp": 1796300000
+            }
+          ]
+        }
+      ],
       "properties": {
         "timestamp": {
           "type": "integer",
@@ -69,7 +95,25 @@
     },
     "historial": {
       "type": "object",
-      "description": "Respuesta del endpoint GET /metrics/history.",
+      "description": "Respuesta exitosa del endpoint GET /metrics/history.",
+      "examples": [
+        {
+          "total": 1,
+          "snapshots": [
+            {
+              "timestamp": 1796300000,
+              "metricas": [
+                {
+                  "nombre": "cpu.usage",
+                  "valor": 45.5,
+                  "unidad": "porcentaje",
+                  "timestamp": 1796300000
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "properties": {
         "total": {
           "type": "integer",
@@ -93,6 +137,13 @@
     "alerta": {
       "type": "object",
       "description": "Representa una alerta activa.",
+      "examples": [
+        {
+          "id": 1,
+          "message": "Uso de CPU por encima del umbral",
+          "timestamp": "2026-12-03T16:00:00Z"
+        }
+      ],
       "properties": {
         "id": {
           "type": "integer",
@@ -101,13 +152,13 @@
         },
         "message": {
           "type": "string",
-          "description": "Descripción del mensaje de alerta."
+          "description": "Mensaje descriptivo de la alerta."
         },
         "timestamp": {
           "type": "string",
           "format": "date-time",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
-          "description": "Fecha y hora UTC de la alerta."
+          "description": "Fecha y hora UTC de la alerta, con formato YYYY-MM-DDTHH:mm:ssZ."
         }
       },
       "required": [
@@ -119,7 +170,18 @@
     },
     "respuestaAlertas": {
       "type": "object",
-      "description": "Respuesta del endpoint GET /alerts.",
+      "description": "Respuesta exitosa del endpoint GET /alerts.",
+      "examples": [
+        {
+          "alerts": [
+            {
+              "id": 1,
+              "message": "Uso de CPU por encima del umbral",
+              "timestamp": "2026-12-03T16:00:00Z"
+            }
+          ]
+        }
+      ],
       "properties": {
         "alerts": {
           "type": "array",
