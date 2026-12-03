@@ -1,0 +1,83 @@
+# DaemonSet oficial de ChuspaPulse para Kubernetes.
+#
+# Ejecuta una instancia del agente en cada nodo y expone el puerto 8080
+# para que Prometheus pueda recolectar /metrics/prometheus.
+#
+# Aplicar con:
+#   kubectl apply -f deploy/k8s/daemonset.yaml
+#
+# El volumen /data es local y efímero por nodo. Para conservar la base
+# SQLite entre reinicios, reemplácelo por un volumen compatible con el
+# almacenamiento persistente disponible en el clúster.
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: chuspapulse
+  labels:
+    app: chuspapulse
+spec:
+  selector:
+    matchLabels:
+      app: chuspapulse
+  template:
+    metadata:
+      labels:
+        app: chuspapulse
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chuspapulse
+          image: chuspapulse:0.1.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: metrics
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
