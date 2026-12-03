@@ -83,54 +83,30 @@ Los valores descriptivos de errores enviados por HTTP pueden ser traducibles en 
 La siguiente tabla recoge mensajes existentes en `src/cli/arg_parser.cpp` y sus traducciones propuestas.
 
 
-
 | Contexto | Español (ES) | Inglés (EN) |
-
 |---|---|---|
-
 | Ayuda | Uso: | Usage: |
-
 | Ayuda | Opciones: | Options: |
-
 | Intervalo | Intervalo de muestreo en milisegundos | Sampling interval in milliseconds |
-
 | Métricas | Métricas a recolectar | Metrics to collect |
-
 | Ejecución única | Ejecutar una sola lectura y salir | Perform a single reading and exit |
-
 | Formato | Formato de salida con --once | Output format with --once |
-
 | Ayuda | Mostrar ayuda | Show help |
-
 | Versión | Mostrar versión | Show version |
-
 | Error | Error: la lista de --metrics está vacía | Error: --metrics list is empty |
-
 | Error | Error: métricas desconocidas | Error: unknown metrics |
-
 | Error | Métricas válidas | Valid metrics |
-
 | Error | Error: falta valor para --interval | Error: missing value for --interval |
-
 | Error | --interval debe ser un entero positivo en milisegundos | --interval must be a positive integer in milliseconds |
-
 | Error | --interval fuera de rango | --interval out of range |
-
 | Error | Error: falta valor para --metrics | Error: missing value for --metrics |
 | Error | Error: falta valor para --format | Error: missing value for --format |
-
 | Error | Error: formato no soportado | Error: unsupported format |
-
 | Error | Formatos válidos | Valid formats |
-
 | Error | Error: falta ruta para --config | Error: missing path for --config |
-
 | Error | Uso: --config <ruta> | Usage: --config <path> |
-
 | Error | El archivo de configuración no existe | Configuration file does not exist |
-
 | Error | No se puede leer el archivo de configuración | Cannot read configuration file |
-
 | Error | Error: argumento desconocido | Error: unknown argument |
 
 
@@ -146,23 +122,14 @@ Los valores dinámicos, como rutas, nombres de argumentos, métricas y valores r
 Los siguientes textos corresponden a `src/alertas/alerta_umbral.cpp` y `src/alertas/gestor_alertas.cpp`.
 
 
-
 | Contexto | Español (ES) | Inglés (EN) |
-
 |---|---|---|
-
 | Alerta activa | Alerta: {metrica} {operador} {umbral} | Alert: {metric} {operator} {threshold} |
-
 | Recuperación | Alerta resuelta: {metrica} {operador} {umbral} | Alert resolved: {metric} {operator} {threshold} |
-
 | Error | Métrica desconocida | Unknown metric |
-
 | Error | Métricas válidas | Valid metrics |
-
 | Error | Operador no válido | Invalid operator |
-
 | Error | Use '>' o '<'. | Use '>' or '<'. |
-
 | Error | No se pudo guardar la alerta | Could not save the alert |
 
 
