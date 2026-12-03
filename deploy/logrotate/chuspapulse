@@ -1,0 +1,34 @@
+# Politica de rotacion de logs de ChuspaPulse para logrotate.
+#
+# Instalacion (Linux):
+#   sudo install -m 0644 -o root -g root deploy/logrotate/chuspapulse /etc/logrotate.d/chuspapulse
+#
+# Como probar la regla antes de activarla:
+#   1. Simulacion (-d = debug, no modifica ningun archivo; revisa que no haya errores):
+#        sudo logrotate -d /etc/logrotate.d/chuspapulse
+#   2. Rotacion real forzada (-f) con salida detallada (-v), solo para verificar:
+#        sudo logrotate -f -v /etc/logrotate.d/chuspapulse
+#      Debe aparecer chuspapulse.log.1 junto al log original (que queda vacio).
+#
+# Notas:
+#   - `daily` + `maxsize 50M`: se rota cada dia o antes si el log supera 50 MB.
+#     logrotate solo revisa el tamano cuando se ejecuta (normalmente una vez al dia
+#     por cron o por logrotate.timer); para revisarlo con mas frecuencia hay que
+#     ejecutarlo mas seguido.
+#   - `copytruncate` copia el log y lo vacia en el mismo archivo, de modo que
+#     ChuspaPulse sigue escribiendo sin reabrirlo ni reiniciarse. Entre la copia y
+#     el vaciado podrian perderse unas pocas lineas.
+#   - Si logrotate se queja de "insecure permissions" en /var/log/chuspapulse
+#     (directorio con escritura para el grupo), descomenta la linea `su` de abajo.
+
+/var/log/chuspapulse/*.log {
+    daily
+    maxsize 50M
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    #su chuspapulse chuspapulse
+}
