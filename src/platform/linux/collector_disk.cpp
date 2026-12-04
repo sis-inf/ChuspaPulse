@@ -2,14 +2,17 @@
 
 #include <sys/statvfs.h>
 #include <cerrno>
+#include <cstdint>
 #include <cstring>
 #include <ctime>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 namespace chuspapulse::platform::linux_platform {
 
 std::string CollectorDiskLinux::nombre() const {
-    return "disk";
+    return std::string(NOMBRE_COLLECTOR);
 }
 
 std::vector<chuspapulse::core::Metrica> CollectorDiskLinux::recolectar() {
@@ -38,12 +41,14 @@ std::vector<chuspapulse::core::Metrica> CollectorDiskLinux::recolectar() {
 
     const double used_bytes = total_bytes - free_bytes;
 
-    const std::int64_t ahora = static_cast<std::int64_t>(std::time(nullptr));
+    // std::time devuelve time_t; en Linux de 64 bits ya es int64_t, por lo que
+    // no hace falta un cast explícito (evita -Wuseless-cast).
+    const std::int64_t ahora = std::time(nullptr);
 
     return {
-        {"disk.total_bytes", total_bytes, "bytes", ahora},
-        {"disk.used_bytes",  used_bytes,  "bytes", ahora},
-        {"disk.free_bytes",  free_bytes,  "bytes", ahora},
+        {std::string(METRICA_TOTAL_BYTES), total_bytes, "bytes", ahora},
+        {std::string(METRICA_USED_BYTES),  used_bytes,  "bytes", ahora},
+        {std::string(METRICA_FREE_BYTES),  free_bytes,  "bytes", ahora},
     };
 }
 
