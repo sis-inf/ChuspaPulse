@@ -1,8 +1,11 @@
 #pragma once
+#ifndef CHUSPAPULSE_PLATFORM_WINDOWS_COLLECTOR_CPU_HPP
+#define CHUSPAPULSE_PLATFORM_WINDOWS_COLLECTOR_CPU_HPP
 
 #ifdef _WIN32
 
 #include "../../collectors/icollector.hpp"
+#include "../../core/types.hpp"
 
 #include <string>
 #include <vector>
@@ -34,7 +37,7 @@ public:
      * @return "cpu" — identico al collector Linux para compatibilidad
      *         de metricas entre plataformas.
      */
-    std::string nombre() const override;
+    [[nodiscard]] std::string nombre() const override;
 
     /**
      * @brief Calcula el uso de CPU llamando a GetSystemTimes dos veces
@@ -44,9 +47,11 @@ public:
      * @throws chuspapulse::collectors::ErrorRecoleccion si GetSystemTimes
      *         falla (no deberia ocurrir en condiciones normales).
      */
-    std::vector<chuspapulse::core::Metrica> recolectar() override;
+    [[nodiscard]] std::vector<chuspapulse::core::Metrica> recolectar() override;
 };
 
 } // namespace chuspapulse::platform::windows_platform
 
 #endif // _WIN32
+
+#endif // CHUSPAPULSE_PLATFORM_WINDOWS_COLLECTOR_CPU_HPP
