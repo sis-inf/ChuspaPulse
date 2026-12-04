@@ -51,6 +51,16 @@ void registrarHistory(
         std::int64_t hasta = 0;
         std::int64_t limite = 1000;
 
+        for (const auto& parametro : req.params) {
+            if (parametro.first != "desde" &&
+                parametro.first != "hasta" &&
+                parametro.first != "limite") {
+                responderError(res, 400,
+                    "parametro no soportado: solo se admiten desde, hasta y limite");
+                return;
+            }
+        }
+
         if (req.params.count("desde") > 1 ||
             req.params.count("hasta") > 1 ||
             req.params.count("limite") > 1) {
