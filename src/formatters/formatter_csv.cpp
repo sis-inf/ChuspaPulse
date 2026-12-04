@@ -1,6 +1,7 @@
 #include "formatter_csv.hpp"
 
 #include <iomanip>
+#include <locale>
 #include <sstream>
 
 namespace chuspapulse::formatters {
@@ -49,6 +50,10 @@ std::string FormatterCSV::filaDeSnapshot(const chuspapulse::core::Snapshot& snap
     }
 
     std::ostringstream oss;
+    // Configuración regional "C" explícita: el punto es siempre el separador
+    // decimal y no se agrupan miles, aunque el programa o el sistema tengan
+    // otra configuración (por ejemplo, coma decimal en español).
+    oss.imbue(std::locale::classic());
     oss << std::fixed << std::setprecision(2);
     oss << snapshot.timestamp << ","
         << cpu_pct      << ","
