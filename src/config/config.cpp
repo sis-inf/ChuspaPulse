@@ -97,6 +97,21 @@ void aplicarEnv(Config& cfg)
 }
 
 
+/// Valida que nivel_log sea uno de los niveles soportados.
+void validarNivelLog(const Config& cfg)
+{
+    if (cfg.nivel_log != "debug" &&
+        cfg.nivel_log != "info" &&
+        cfg.nivel_log != "warn" &&
+        cfg.nivel_log != "error") {
+
+        throw std::invalid_argument(
+            "Valor inválido para nivel_log: " + cfg.nivel_log
+        );
+    }
+}
+
+
 /// Valida que output_format sea uno de los formatos soportados.
 void validarOutputFormat(const Config& cfg)
 {
@@ -190,6 +205,7 @@ Config cargar(const std::string& ruta)
         try {
             Config cfg = porDefecto();
             aplicarEnv(cfg);
+            validarNivelLog(cfg);
             validarOutputFormat(cfg);
             return cfg;
         }
@@ -206,15 +222,7 @@ Config cargar(const std::string& ruta)
 
 
         // Validar nivel_log
-        if (cfg.nivel_log != "debug" &&
-            cfg.nivel_log != "info" &&
-            cfg.nivel_log != "warn" &&
-            cfg.nivel_log != "error") {
-
-            throw std::invalid_argument(
-                "Valor inválido para nivel_log: " + cfg.nivel_log
-            );
-        }
+        validarNivelLog(cfg);
 
 
         // Validar output_format
