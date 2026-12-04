@@ -49,10 +49,32 @@ Este capítulo explica con palabras sencillas los términos que verás al usar C
 
 1. Mira la fuente de Linux: `cat /proc/loadavg`. Los tres primeros números son la carga de 1, 5 y 15 minutos (por ejemplo `0.08 0.04 0.00`).
 2. Mira `cat /proc/uptime`. El primer número son los segundos encendido (por ejemplo `265.09`, unos 4 minutos).
-3. Mira `grep eth0 /proc/net/dev`. El primer número tras `eth0:` son los bytes recibidos y el noveno son los transmitidos.
-4. Ejecuta `./build/bin/chuspapulse --once --format json` y busca `loadavg.1`, `uptime.seconds`, `net.rx` y `net.tx`.
+3. Identifica las interfaces de red de tu equipo. Su nombre cambia según el equipo (`eth0`, `enp0s3`, `ens33`, `wlan0`...). Ejecuta:
+
+   ```bash
+   ls /sys/class/net
+   ```
+
+   o bien:
+
+   ```bash
+   ip -br link
+   ```
+
+   Ignora `lo`, que es la interfaz interna del equipo, y elige la que corresponde a tu conexión real (en este ejemplo, `eth0`).
+
+4. Mira los datos de esa interfaz, reemplazando `eth0` por el nombre que encontraste:
+
+   ```bash
+   grep eth0 /proc/net/dev
+   ```
+
+   El primer número tras el nombre son los bytes recibidos y el noveno son los transmitidos.
+5. Ejecuta `./build/bin/chuspapulse --once --format json` y busca `loadavg.1`, `uptime.seconds`, `net.rx` y `net.tx`.
 
 **Resultado:** los valores de ChuspaPulse coinciden con los de `/proc` (con pequeñas diferencias, porque pasan unos instantes entre un comando y otro).
+
+`net.rx` y `net.tx` del agente suman el tráfico de todas las interfaces de red del equipo, excepto `lo` (la interfaz interna). Si tu equipo tiene varias, el valor del agente puede ser mayor que el de una sola interfaz. En este ejemplo solo hay `eth0`, así que ambos valores coinciden.
 
 ![Terminal con loadavg, uptime y net/dev de /proc junto a las métricas loadavg, uptime y net que muestra ChuspaPulse](./captura-01-loadavg-uptime-rxtx.png)
 
