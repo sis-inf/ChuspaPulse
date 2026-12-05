@@ -10,7 +10,7 @@
 |---|---|---|
 | Carga del TOML | `src/config/config.cpp` (`cargar`, `mapear`), `src/config/config.hpp` | Lectura de `[general]`, `[http]`, `[sampler]`, `[storage]` y `[alertas]`; formas alternativas `[servidor]`, `[umbrales]` y claves en la raíz, con prioridad de `[http]`, `[alertas]` y `[general]`. Validación de puerto (entero de 1 a 65535), `intervalo_segundos > 0`, umbrales de 0 a 100, `nivel_log` (`debug`, `info`, `warn`, `error`) y `output_format` (`json`, `csv`, `prometheus`, `text`). |
 | Archivo inexistente | `src/config/config.cpp` (`cargar`), `src/config/config.hpp` | Valores por defecto: host `0.0.0.0`, puerto `8080`, intervalo `10` s, base `chuspapulse.db`, umbrales `80/85/90`, `nivel_log = "info"`, `output_format = "json"`. |
-| Ruta del archivo | `src/cli/arg_parser.h`, `src/cli/arg_parser.cpp` | Sin `--config` se usa `pulso.toml`; con `--config <ruta>` la ruta debe existir o el programa termina con error. |
+| Ruta del archivo | `src/cli/arg_parser.h` (`config_path_por_defecto`), `src/cli/arg_parser.cpp` | Sin `--config` se usa `chuspapulse.toml` del directorio de trabajo; si no existe y sí existe `pulso.toml` (nombre histórico), se usa `pulso.toml`. Con `--config <ruta>` la ruta debe existir o el programa termina con error. |
 | Variables de entorno | `src/config/config.cpp` (`aplicarEnv`, `parsearPuerto`, `parsearIntervaloEnv`) | `CHUSPAPULSE_SERVIDOR_HOST`, `CHUSPAPULSE_SERVIDOR_PUERTO`, `CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS`, `CHUSPAPULSE_STORAGE_RUTA_DB`, `CHUSPAPULSE_NIVEL_LOG` y `CHUSPAPULSE_OUTPUT_FORMAT`, con prioridad sobre el TOML. |
 | Error de carga | `src/main.cpp` | Cualquier error de configuración imprime `[chuspapulse] Error al cargar configuracion: <motivo>` y termina con código `1`, también en `--once`. |
 | Recarga con `SIGHUP` | `src/main.cpp`, `src/config/config.cpp` (`recargar`, `camposModificados`), `src/utils/signal_handler.cpp` | Mensajes de log de recarga válida (sin cambios o con campos modificados) e inválida; el proceso sigue vivo. |
@@ -61,7 +61,7 @@
 
 - **Sin variables heredadas:** antes de empezar, `env | grep '^CHUSPAPULSE_'` no debe mostrar nada. Si muestra algo, se eliminan con `unset NOMBRE`.
 - **Puertos libres:** `ss -ltn | grep -E ':(8080|18080|18081|18082|18083) '` no debe mostrar nada antes de cada caso.
-- **Directorio limpio por caso:** cada caso empieza con `cd "$(mktemp -d)"`. Ahí no existe `pulso.toml` salvo que el caso lo copie.
+- **Directorio limpio por caso:** cada caso empieza con `cd "$(mktemp -d)"`. Ahí no existen `chuspapulse.toml` ni `pulso.toml` salvo que el caso los copie.
 - **Insumos:** los archivos de la sección siguiente se crean una sola vez en `$INS`.
 - **Arranque con configuración (A):** el archivo del caso se llama `cfg.toml`.
 
@@ -205,10 +205,10 @@ EOF
   - En el paso 5 existe `cfg-prueba.db` con tablas y no existe `chuspapulse.db`.
   - El paso 6 no es JSON (no empieza con `{`): sin `--format`, `--once` usa el `output_format = "csv"` del archivo.
 
-### PULSE-CFG-02: carga del `pulso.toml` del repositorio sin `--config`
+### PULSE-CFG-02: carga del `pulso.toml` del repositorio sin `--config` (nombre histórico)
 
 - **Tipo:** Válido
-- **Escenario:** sin `--config`, el agente lee `pulso.toml` del directorio de trabajo, incluida su marca BOM UTF-8.
+- **Escenario:** sin `--config` y sin `chuspapulse.toml`, el agente lee `pulso.toml` (nombre histórico) del directorio de trabajo, incluida su marca BOM UTF-8.
 - **Datos de entrada concretos:** copia de `pulso.toml` de la raíz del repositorio; puerto `8080`.
 - **Pasos de ejecución:**
   1. `cd "$(mktemp -d)"; cp "$REPO/pulso.toml" .; head -c 3 pulso.toml | od -An -tx1`
@@ -225,7 +225,7 @@ EOF
 ### PULSE-CFG-03: archivo inexistente, valores por defecto
 
 - **Tipo:** Válido
-- **Escenario:** sin `pulso.toml` y sin `--config`, el agente arranca con los valores por defecto.
+- **Escenario:** sin `chuspapulse.toml`, sin `pulso.toml` y sin `--config`, el agente arranca con los valores por defecto.
 - **Datos de entrada concretos:** directorio vacío, sin variables `CHUSPAPULSE_*`.
 - **Pasos de ejecución:**
   1. `cd "$(mktemp -d)"; ls -A`
