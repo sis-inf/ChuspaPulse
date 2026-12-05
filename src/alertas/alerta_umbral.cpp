@@ -1,4 +1,5 @@
 #include "alerta_umbral.hpp"
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -38,6 +39,12 @@ AlertaUmbral::AlertaUmbral(const std::string& metrica, float umbral, char operad
         throw std::invalid_argument(
             "Operador no válido: '" + std::string(1, operador_) +
             "'. Use '>' o '<'."
+        );
+    }
+
+    if (!std::isfinite(umbral_)) {
+        throw std::invalid_argument(
+            "Umbral no válido: debe ser un valor numérico finito."
         );
     }
 }
