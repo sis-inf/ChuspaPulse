@@ -1,75 +1,50 @@
 #include "handler_config.hpp"
 #include "core/version.hpp"
 
-#include <cstdio>
-#include <sstream>
+#include <nlohmann/json.hpp>
+
+#include <limits>
 #include <string>
 
 namespace chuspapulse::http {
 
 /**
- * @brief Escapa caracteres especiales JSON en un string.
- *
- * Escapa `"` y `\`, los saltos de línea, tabuladores y cualquier otro
- * carácter de control (menor que 0x20, como `\u00XX`) para evitar JSON
- * malformado si algún campo de configuración contiene esos caracteres.
- *
- * @param s  String original.
- * @return   String con caracteres especiales escapados.
- */
-static std::string jsonEscape(const std::string& s) {
-    std::string out;
-    out.reserve(s.size());
-    for (const char c : s) {
-        switch (c) {
-            case '"':  out += "\\\""; break;
-            case '\\': out += "\\\\"; break;
-            case '\n': out += "\\n";  break;
-            case '\r': out += "\\r";  break;
-            case '\t': out += "\\t";  break;
-            default:
-                if (static_cast<unsigned char>(c) < 0x20) {
-                    char buf[7];
-                    std::snprintf(buf, sizeof(buf), "\\u%04x",
-                                  static_cast<unsigned>(static_cast<unsigned char>(c)));
-                    out += buf;
-                } else {
-                    out += c;
-                }
-        }
-    }
-    return out;
-}
-
-/**
  * @brief Serializa los campos no sensibles de config en JSON.
  *
  * Convierte `sampler.intervalo_segundos` a milisegundos multiplicando por
- * 1000 usando `long long` para evitar desbordamiento, ya que la issue
- * especifica el campo como `interval_ms`.
+ * 1000, ya que la issue especifica el campo como `interval_ms`. Antes de
+ * multiplicar se valida que el valor sea no negativo y que el resultado
+ * quepa en un `long long`.
  *
- * Si ocurre un error inesperado durante la serialización no se propaga la
- * excepción: se devuelve un JSON de error bien formado.
+ * La serialización usa `nlohmann::ordered_json` (conserva el orden de los
+ * campos) y reemplaza los bytes UTF-8 inválidos en lugar de lanzar
+ * excepción, de modo que la salida siempre es JSON válido.
  *
  * @param config  Configuración activa de la instancia ChuspaPulse.
- * @return        String JSON con los cinco campos públicos, o
- *                `{"error":"error interno"}` ante un fallo inesperado.
+ * @return        String JSON con los cinco campos públicos, o un JSON
+ *                `{"error":...}` si el intervalo está fuera de rango o
+ *                ocurre un fallo inesperado.
  */
 std::string handleConfig(const chuspapulse::config::Config& config) {
     try {
-        const long long interval_ms =
-            static_cast<long long>(config.sampler.intervalo_segundos) * 1000LL;
+        const long long intervalo =
+            static_cast<long long>(config.sampler.intervalo_segundos);
+        constexpr long long kMaxSegundos =
+            std::numeric_limits<long long>::max() / 1000LL;
 
-        std::ostringstream json;
-        json << "{"
-             << "\"interval_ms\":"   << interval_ms                            << ","
-             << "\"http_port\":"     << config.servidor.puerto                 << ","
-             << "\"log_level\":\""   << jsonEscape(config.nivel_log)   << "\","
-             << "\"output_format\":\"" << jsonEscape(config.output_format) << "\","
-             << "\"version\":\""     << chuspapulse::APP_VERSION << "\""
-             << "}";
+        if (intervalo < 0 || intervalo > kMaxSegundos) {
+            return R"({"error":"intervalo_segundos fuera de rango"})";
+        }
 
-        return json.str();
+        nlohmann::ordered_json json;
+        json["interval_ms"]   = intervalo * 1000LL;
+        json["http_port"]     = config.servidor.puerto;
+        json["log_level"]     = config.nivel_log;
+        json["output_format"] = config.output_format;
+        json["version"]       = std::string(chuspapulse::APP_VERSION);
+
+        return json.dump(-1, ' ', false,
+                         nlohmann::json::error_handler_t::replace);
     } catch (...) {
         return R"({"error":"error interno"})";
     }
