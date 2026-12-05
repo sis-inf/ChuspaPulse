@@ -290,7 +290,7 @@ awk '{printf "%.1f °C\n", $1 / 1000}' /sys/class/thermal/thermal_zone0/temp
 Para actualizar la lectura cada cinco segundos:
 
 ```bash
-watch -n 5 'awk "{printf \"Temperatura: %.1f °C\\n\", \$1 / 1000}" /sys/class/thermal/thermal_zone0/temp'
+watch -n 5 "awk '{printf \"Temperatura: %.1f °C\\n\", \$1 / 1000}' /sys/class/thermal/thermal_zone0/temp"
 ```
 
 La disponibilidad del archivo depende del hardware y del kernel. Si no existe o no puede leerse, la consulta no estará disponible.
