@@ -9,6 +9,26 @@
 # El volumen /data es local y efímero por nodo. Para conservar la base
 # SQLite entre reinicios, reemplácelo por un volumen compatible con el
 # almacenamiento persistente disponible en el clúster.
+#
+# Imagen del contenedor:
+#   Se usa `chuspapulse:0.1.0`, la misma etiqueta versionada del chart de Helm
+#   (deploy/helm/values.yaml). No hay una imagen publicada en un registro
+#   público, así que debe construirse desde el Dockerfile del repositorio y
+#   quedar disponible en cada nodo antes de aplicar este DaemonSet.
+#
+#   Opción A: publicar en un registro y usar esa referencia.
+#     docker build -t <registro>/chuspapulse:0.1.0 .
+#     docker push <registro>/chuspapulse:0.1.0
+#     # Reemplace la línea `image:` por <registro>/chuspapulse:0.1.0.
+#
+#   Opción B: cargar la imagen local en cada nodo (sin registro).
+#     docker build -t chuspapulse:0.1.0 .
+#     docker save chuspapulse:0.1.0 | ssh <nodo> "sudo ctr -n k8s.io images import -"
+#     # En k3s, use `sudo k3s ctr images import -`.
+#     # En nodos con Docker, use `docker load`.
+#
+#   `imagePullPolicy: IfNotPresent` permite que Kubernetes use la imagen local
+#   ya presente en el nodo y solo intente descargarla si no existe.
 
 apiVersion: apps/v1
 kind: DaemonSet
@@ -35,6 +55,8 @@ spec:
           type: RuntimeDefault
       containers:
         - name: chuspapulse
+          # Imagen local construida desde el Dockerfile; consulte el
+          # procedimiento de construcción y distribución en el encabezado.
           image: chuspapulse:0.1.0
           imagePullPolicy: IfNotPresent
           securityContext:
