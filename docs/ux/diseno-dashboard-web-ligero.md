@@ -157,7 +157,18 @@ Se proponen cuatro tarjetas principales:
 - Bytes transmitidos (TX).
 - Diferencia o tasa de transferencia únicamente si existen muestras temporales suficientes.
 
-Las tarjetas representan una propuesta de presentación. Los nombres internos de las métricas no están fijados por el formateador: se obtienen de `snapshot.metricas`.
+Correspondencia con las métricas internas expuestas por los recolectores:
+
+| Tarjeta | Métrica interna | Presentación |
+|---|---|---|
+| CPU | `cpu.usage` | Porcentaje de uso, calculado por el recolector. |
+| RAM | `memory.used` | Memoria utilizada en bytes. El porcentaje no está disponible porque actualmente no se expone `memory.total`. |
+| Disco | `disk.used`, `disk.total` | Porcentaje calculado como `(disk.used / disk.total) * 100`, únicamente si `disk.total` es mayor que cero. |
+| Red | `net.rx`, `net.tx` | Bytes recibidos (RX) y transmitidos (TX). Una tasa de transferencia requiere muestras temporales suficientes. |
+
+Para la exposición Prometheus, los nombres se presentan con el prefijo `chuspapulse_` y los puntos se normalizan como guiones bajos; por ejemplo, `cpu.usage` se expone como `chuspapulse_cpu_usage`.
+
+Si una métrica no está presente, su valor es inválido o no se dispone de los datos necesarios para calcular un porcentaje, la tarjeta debe mostrar `No disponible` en lugar de asumir que el valor es cero. En particular, no debe calcularse el porcentaje de RAM hasta que el backend exponga también la memoria total.
 
 ### 5.3. Alertas
 
@@ -216,7 +227,7 @@ Ejemplo:
 
 `GET /metrics/history?desde=0&hasta=0&limite=100`
 
-La respuesta depende del formateador configurado en el backend. La interfaz debe respetar el `Content-Type` recibido y no asumir que siempre se devuelve JSON.
+El endpoint está registrado con `FormatterJSON` en `src/main.cpp`, por lo que devuelve datos JSON con `Content-Type: application/json`. La respuesta contiene el total de snapshots y una colección `snapshots`; cada snapshot incluye su marca temporal y las métricas con nombre, valor, unidad y timestamp.
 
 ## 6. Integración con los endpoints
 
@@ -226,27 +237,37 @@ Cada componente visual debe estar vinculado a una ruta existente.
 |---|---|---|
 | Estado general | `/health` | Estado, uptime, versión y host |
 | Preparación | `/ready` | Estado de componentes |
-| Tarjetas de métricas | `/metrics` | Último snapshot en formato Prometheus |
-| Exposición Prometheus | `/metrics/prometheus` | Último snapshot en formato Prometheus |
+| Tarjetas de métricas | `/metrics` | Último snapshot en formato Prometheus; devuelve HTTP 503 con JSON si no hay datos |
+| Exposición Prometheus | `/metrics/prometheus` | Último snapshot en formato Prometheus; devuelve HTTP 200 con cuerpo vacío si no hay métricas |
 | Alertas activas | `/alerts` | Identificador, mensaje y fecha |
-| Historial de métricas | `/metrics/history` | Snapshots históricos |
+| Historial de métricas | `/metrics/history` | Snapshots históricos en JSON (`application/json`) |
 | Historial de alertas | `/alerts/history` | Registros históricos de alertas |
 
 ### 6.1. Consideraciones sobre las métricas
 
-Los endpoints `/metrics` y `/metrics/prometheus` utilizan el formato de exposición de Prometheus:
+Los endpoints `/metrics` y `/metrics/prometheus` exponen métricas en formato Prometheus, con el tipo de contenido:
 
 `text/plain; version=0.0.4`
 
-El formateador:
+Los nombres se presentan con el prefijo `chuspapulse_` y los caracteres separadores no válidos se normalizan como guiones bajos. Las métricas se exponen como `gauge`.
 
-- Antecede `chuspapulse_` a los nombres.
-- Reemplaza caracteres no válidos por guiones bajos.
-- Conserva etiquetas válidas.
-- Expone cada métrica como `gauge`.
-- Devuelve un cuerpo vacío cuando no hay métricas disponibles.
+La correspondencia de las métricas utilizadas por las tarjetas es:
 
-Ejemplo ilustrativo de la estructura:
+| Métrica interna | Nombre expuesto en Prometheus | Tarjeta |
+|---|---|---|
+| `cpu.usage` | `chuspapulse_cpu_usage` | CPU |
+| `memory.used` | `chuspapulse_memory_used` | RAM |
+| `disk.used` | `chuspapulse_disk_used` | Disco |
+| `disk.total` | `chuspapulse_disk_total` | Disco |
+| `net.rx` | `chuspapulse_net_rx` | Red (RX) |
+| `net.tx` | `chuspapulse_net_tx` | Red (TX) |
+
+El comportamiento cuando no existen métricas es diferente en cada ruta:
+
+- **`GET /metrics`:** devuelve HTTP 503 y un cuerpo JSON con el error `no data available` cuando no existe un snapshot con datos. Cuando hay datos, devuelve HTTP 200 con formato Prometheus.
+- **`GET /metrics/prometheus`:** devuelve HTTP 200 con formato Prometheus. Si no hay métricas, el cuerpo de la respuesta queda vacío.
+
+Ejemplo ilustrativo de una métrica:
 
 ```text
 # HELP chuspapulse_cpu_usage Metrica de chuspapulse
@@ -254,9 +275,7 @@ Ejemplo ilustrativo de la estructura:
 chuspapulse_cpu_usage 42.5
 ```
 
-Este ejemplo no establece un nombre obligatorio para las métricas reales. El dashboard debe interpretar los nombres efectivamente recibidos y asociarlos con sus tarjetas cuando exista una correspondencia conocida.
-
-No debe tratar el contenido de `/metrics` como JSON.
+El dashboard debe interpretar el contenido de estas rutas como texto Prometheus, no como JSON. Si una ruta no proporciona datos utilizables, debe mostrar un estado de información no disponible.
 
 ### 6.2. Aclaración sobre las rutas de historial
 
