@@ -1,8 +1,8 @@
-\# Benchmarking competitivo de ChuspaPulse
+# Benchmarking competitivo de ChuspaPulse
 
 
 
-\## 1. Objetivo
+## 1. Objetivo
 
 
 
@@ -18,44 +18,31 @@ La comparación describe las características documentadas de cada herramienta. 
 
 
 
-\## 2. Herramientas evaluadas
+## 2. Herramientas evaluadas
 
 
 
 | Herramienta | Lenguaje | Enfoque principal |
-
 |---|---|---|
-
 | ChuspaPulse | C++17 | Agente ligero con almacenamiento local y API HTTP |
-
 | Prometheus node\_exporter | Go | Exportación de métricas de hardware y sistema para Prometheus |
-
 | Netdata | C | Monitoreo y observabilidad en tiempo real con almacenamiento, dashboards y alertas |
-
 | Telegraf | Go | Recolección, procesamiento y exportación de métricas mediante plugins |
-
 | Glances | Python | Monitoreo multiplataforma mediante terminal, web y API |
 
 
 
-\## 3. Comparación de arquitectura y dependencias
+## 3. Comparación de arquitectura y dependencias
 
 
 
 | Característica | ChuspaPulse | node\_exporter | Netdata | Telegraf | Glances |
-
 |---|---|---|---|---|---|
-
 | Lenguaje | C++17 | Go | C | Go | Python |
-
 | Distribución | Ejecutable del agente | Binario estático | Agente instalable | Binario único | Paquete Python |
-
 | Dependencias relevantes | SQLite3 y componentes HTTP | Sin dependencias externas en ejecución | Dependencias propias del agente | Sin dependencias externas en ejecución | Python y psutil |
-
 | Arquitectura extensible | Collectors | Collectors | Integraciones y collectors | Plugins de entrada, salida, procesamiento y agregación | Plugins |
-
 | Interfaz web integrada | No | No | Sí | No nativa | Sí, opcional |
-
 | API | HTTP | HTTP para exposición de métricas | API y endpoints de integración | Según plugins y configuración | REST API |
 
 
@@ -68,11 +55,11 @@ ChuspaPulse utiliza C++17 y mantiene una arquitectura de agente con collectors, 
 
 
 
-\## 4. Huella de recursos: CPU y RAM
+## 4. Huella de recursos: CPU y RAM
 
 
 
-\### 4.1. Datos documentados de ChuspaPulse
+### 4.1. Datos documentados de ChuspaPulse
 
 
 
@@ -81,21 +68,13 @@ La documentación de rendimiento del proyecto establece las siguientes estimacio
 
 
 | Métrica | Valor documentado |
-
 |---|---|
-
 | Memoria RSS en reposo | 15–25 MB |
-
 | Memoria durante muestreo | 20–30 MB |
-
 | Memoria máxima estimada | 40–50 MB |
-
 | CPU en reposo | Menos de 0,1 % de un núcleo |
-
 | CPU promedio | Menos de 0,5 % con intervalo de 10 segundos |
-
 | CPU durante muestreo | 1–3 % durante aproximadamente 50–100 ms |
-
 | Tamaño del binario | Aproximadamente 2–3 MB |
 
 
@@ -104,7 +83,7 @@ Estos valores corresponden a estimaciones documentadas por el proyecto y no cons
 
 
 
-\### 4.2. Referencia de Netdata
+### 4.2. Referencia de Netdata
 
 
 
@@ -120,22 +99,16 @@ Por tanto, la cifra no representa un consumo mínimo universal ni debe comparars
 
 
 
-\### 4.3. Comparación de disponibilidad de mediciones
+### 4.3. Comparación de disponibilidad de mediciones
 
 
 
 | Herramienta | Información de recursos disponible en las fuentes consultadas |
-
 |---|---|
-
 | ChuspaPulse | Estimaciones documentadas de CPU y RAM |
-
 | node\_exporter | Sin medición homogénea incluida en este documento |
-
 | Netdata | Referencia oficial de consumo bajo una configuración específica |
-
 | Telegraf | Sin medición homogénea incluida en este documento |
-
 | Glances | Sin medición homogénea incluida en este documento |
 
 
@@ -144,7 +117,7 @@ No se asignan cifras de CPU o RAM a las herramientas para las que no se dispone 
 
 
 
-\### 4.4. Metodología recomendada para una comparación experimental
+### 4.4. Metodología recomendada para una comparación experimental
 
 
 
@@ -186,20 +159,15 @@ Este comando mide el tiempo de ejecución de los collectors; no sustituye una me
 
 
 
-\## 5. Almacenamiento histórico
+## 5. Almacenamiento histórico
 
 
 
 | Característica | ChuspaPulse | node\_exporter | Netdata | Telegraf | Glances |
-
 |---|---|---|---|---|---|
-
 | Almacenamiento histórico integrado | Sí | No | Sí | Depende de la configuración y destino | Depende de la configuración de exportación |
-
 | Motor local | SQLite | No aplica | Base de datos propia | No tiene una base histórica general integrada | No es su función principal |
-
 | Retención | Configurable en el proyecto | Depende de Prometheus u otro consumidor | Configurable por tiers | Depende del destino | Depende del destino |
-
 | Replicación distribuida | No | No | Arquitectura distribuida mediante Parents | Depende de los destinos | Depende de los destinos |
 
 
@@ -220,20 +188,15 @@ Netdata ofrece una base de datos local propia con diferentes modos de almacenami
 
 
 
-\## 6. Alertas locales
+## 6. Alertas locales
 
 
 
 | Característica | ChuspaPulse | node\_exporter | Netdata | Telegraf | Glances |
-
 |---|---|---|---|---|---|
-
 | Evaluación local de reglas | Sí | No nativa | Sí | Depende de plugins y configuración externa | Sí |
-
 | Umbrales | Sí | No nativo | Sí | Según integración | Sí |
-
 | Historial de alertas | SQLite | No | Sí, según configuración | Depende del destino | Eventos según configuración |
-
 | Notificaciones avanzadas | No integradas | No | Sí | Mediante integraciones | Limitadas frente a plataformas dedicadas |
 
 
@@ -250,13 +213,13 @@ Las alertas actuales tienen limitaciones:
 
 
 
-\- Se activan en la primera lectura que cumple la condición.
+- Se activan en la primera lectura que cumple la condición.
 
-\- No exigen varias lecturas consecutivas.
+- No exigen varias lecturas consecutivas.
 
-\- No aplican histéresis.
+- No aplican histéresis.
 
-\- No incorporan un sistema completo de notificaciones externas.
+- No incorporan un sistema completo de notificaciones externas.
 
 
 
@@ -264,48 +227,24 @@ Netdata ofrece un sistema de alertas más avanzado, con plantillas, capacidades 
 
 
 
-\## 7. Formatos de salida e integración
+## 7. Formatos de salida e integración
 
 
 
-ChuspaPulse documenta los siguientes formatos:
+La CLI de ChuspaPulse registra actualmente cuatro formatos de salida:
 
+- JSON.
+- CSV.
+- Texto.
+- Prometheus.
 
-
-\- JSON.
-
-\- CSV.
-
-\- Texto.
-
-\- Prometheus.
-
-\- OpenMetrics.
-
-\- Influx.
-
-\- YAML.
-
-\- Markdown.
-
-
-
-Como formatos especialmente relevantes para interoperabilidad, destacan JSON, CSV, Prometheus y OpenMetrics.
-
-
-
+OpenMetrics, Influx, YAML y Markdown no están registrados como formatos disponibles en la CLI.
 | Herramienta | Formatos e integración |
-
 |---|---|
-
-| ChuspaPulse | JSON, CSV, texto, Prometheus, OpenMetrics, Influx, YAML y Markdown |
-
+| ChuspaPulse | JSON, CSV, texto y Prometheus |
 | node\_exporter | Exposición de métricas en formato Prometheus |
-
 | Netdata | API y exportación mediante integraciones, incluyendo Prometheus |
-
 | Telegraf | Serializadores y plugins para distintos destinos y formatos |
-
 | Glances | Exportación a CSV, JSON, InfluxDB y otros destinos |
 
 
@@ -318,25 +257,20 @@ Telegraf destaca por la amplitud de sus plugins de salida y la posibilidad de co
 
 
 
-\## 8. Compatibilidad multiplataforma
+## 8. Compatibilidad multiplataforma
 
 
 
 | Sistema operativo | ChuspaPulse | node\_exporter | Netdata | Telegraf | Glances |
-
 |---|---|---|---|---|---|
-
 | Linux | Sí | Sí | Sí | Sí | Sí |
-
-| Windows | Sí, Windows 10/11 | Se recomienda Windows Exporter | Sí | Sí | Sí |
-
+| Windows | En desarrollo; soporte parcial, sin integración completa | Se recomienda Windows Exporter | Sí | Sí | Sí |
 | macOS | No | Soporte según collectors | Sí | Sí | Sí |
-
 | FreeBSD | No documentado como soportado | Soporte según collectors | Sí | Sí | Según versión y dependencias |
 
 
 
-ChuspaPulse dispone de collectors específicos para Linux y Windows. Sin embargo, no debe asumirse una equivalencia completa entre ambas plataformas: algunas métricas, como load average, tienen semánticas diferentes.
+ChuspaPulse cuenta con componentes específicos para Windows, incluido un collector de CPU, pero su integración en el flujo principal de ejecución todavía está en desarrollo. Por tanto, Windows no debe considerarse una plataforma completamente soportada. Además, algunas métricas, como load average, tienen semánticas diferentes entre sistemas operativos.
 
 
 
@@ -348,7 +282,7 @@ El soporte para macOS no está implementado actualmente. Tampoco debe afirmarse 
 
 
 
-\## 9. Diferenciadores de ChuspaPulse
+## 9. Diferenciadores de ChuspaPulse
 
 
 
@@ -356,7 +290,7 @@ Los principales diferenciadores del proyecto son:
 
 
 
-\### 9.1. Implementación en C++17
+### 9.1. Implementación en C++17
 
 
 
@@ -364,7 +298,7 @@ El uso de C++17 permite desarrollar un agente nativo con control sobre la memori
 
 
 
-\### 9.2. SQLite local integrado
+### 9.2. SQLite local integrado
 
 
 
@@ -372,15 +306,15 @@ El almacenamiento histórico SQLite permite conservar snapshots en el mismo host
 
 
 
-\### 9.3. Varios formatos de salida
+### 9.3. Varios formatos de salida
 
 
 
-La disponibilidad de formatos estructurados y de monitoreo facilita la integración con scripts, aplicaciones y herramientas externas.
+Los cuatro formatos actualmente registrados —JSON, CSV, texto y Prometheus— facilitan la integración con scripts, aplicaciones y herramientas externas.
 
 
 
-\### 9.4. Alertas locales
+### 9.4. Alertas locales
 
 
 
@@ -388,7 +322,7 @@ El agente puede evaluar umbrales y almacenar las activaciones localmente sin nec
 
 
 
-\### 9.5. Simplicidad operativa
+### 9.5. Simplicidad operativa
 
 
 
@@ -396,7 +330,7 @@ ChuspaPulse busca cubrir necesidades de monitoreo de sistema con una instalació
 
 
 
-\## 10. Brechas técnicas y oportunidades de mejora
+## 10. Brechas técnicas y oportunidades de mejora
 
 
 
@@ -405,21 +339,13 @@ Las ventajas anteriores no eliminan las siguientes limitaciones:
 
 
 | Brecha | Estado actual | Impacto |
-
 |---|---|---|
-
 | TLS integrado | No implementado | El servidor HTTP no cifra el tráfico por sí mismo |
-
 | Autenticación HTTP | No implementada como capacidad completa | No debe exponerse la API directamente a redes no confiables |
-
 | Paridad completa en Windows | Limitada | Algunas métricas pueden diferir entre sistemas operativos |
-
 | macOS | No soportado | No es apropiado para despliegues en esa plataforma |
-
 | eBPF | No documentado como capacidad implementada | No dispone de instrumentación eBPF para observabilidad avanzada del kernel |
-
 | Almacenamiento distribuido | No implementado | SQLite está orientado al almacenamiento local |
-
 | Alertas avanzadas | Limitadas | No cuenta con todas las capacidades de reglas, notificaciones e histéresis de plataformas maduras |
 
 
@@ -432,85 +358,85 @@ Las brechas de seguridad, compatibilidad y observabilidad avanzada deben conside
 
 
 
-\## 11. Escenarios de uso recomendados
+## 11. Escenarios de uso recomendados
 
 
 
-\### Elegir ChuspaPulse cuando:
+### Elegir ChuspaPulse cuando:
 
 
 
-\- Se necesita un agente de monitoreo sencillo.
+- Se necesita un agente de monitoreo sencillo.
 
-\- Se desea almacenar un historial local mediante SQLite.
+- Se desea almacenar un historial local mediante SQLite.
 
-\- Se requieren alertas básicas sin desplegar un sistema externo.
+- Se requieren alertas básicas sin desplegar un sistema externo.
 
-\- Se necesitan formatos de salida variados.
+- Se necesitan formatos de salida JSON, CSV, texto o Prometheus.
 
-\- El entorno utiliza Linux o Windows dentro de las capacidades implementadas.
+- El entorno utiliza Linux, que es la plataforma actualmente soportada.
 
-\- Se prioriza una instalación compacta y una configuración directa.
-
-
-
-\### Elegir node\_exporter cuando:
+- Se prioriza una instalación compacta y una configuración directa.
 
 
 
-\- La infraestructura ya utiliza Prometheus.
-
-\- Se necesita un exportador especializado para métricas de sistemas Unix.
-
-\- Se desea aprovechar el ecosistema de collectors y herramientas de Prometheus.
+### Elegir node\_exporter cuando:
 
 
 
-\### Elegir Netdata cuando:
+- La infraestructura ya utiliza Prometheus.
+
+- Se necesita un exportador especializado para métricas de sistemas Unix.
+
+- Se desea aprovechar el ecosistema de collectors y herramientas de Prometheus.
 
 
 
-\- Se necesita un dashboard web integrado.
-
-\- Se requiere observabilidad en tiempo real.
-
-\- Se necesitan alertas avanzadas y análisis de anomalías.
-
-\- Se desea monitorear sistemas, aplicaciones, redes y otros componentes desde una misma plataforma.
+### Elegir Netdata cuando:
 
 
 
-\### Elegir Telegraf cuando:
+- Se necesita un dashboard web integrado.
+
+- Se requiere observabilidad en tiempo real.
+
+- Se necesitan alertas avanzadas y análisis de anomalías.
+
+- Se desea monitorear sistemas, aplicaciones, redes y otros componentes desde una misma plataforma.
 
 
 
-\- Se necesita recolectar métricas de numerosas fuentes.
-
-\- Se requiere transformar y agregar datos.
-
-\- Se necesitan múltiples destinos de exportación.
-
-\- La infraestructura depende de un ecosistema amplio de plugins.
+### Elegir Telegraf cuando:
 
 
 
-\### Elegir Glances cuando:
+- Se necesita recolectar métricas de numerosas fuentes.
+
+- Se requiere transformar y agregar datos.
+
+- Se necesitan múltiples destinos de exportación.
+
+- La infraestructura depende de un ecosistema amplio de plugins.
 
 
 
-\- Se necesita una herramienta interactiva para inspeccionar un sistema.
-
-\- Se desea una interfaz de terminal o web.
-
-\- Se necesita una API para consultar métricas y exportar información.
+### Elegir Glances cuando:
 
 
 
-\## 12. Conclusión
+- Se necesita una herramienta interactiva para inspeccionar un sistema.
+
+- Se desea una interfaz de terminal o web.
+
+- Se necesita una API para consultar métricas y exportar información.
 
 
 
-ChuspaPulse se posiciona como un agente de monitoreo ligero orientado a instalaciones sencillas, con almacenamiento histórico SQLite, formatos de salida variados y evaluación local de alertas.
+## 12. Conclusión
+
+
+
+ChuspaPulse se posiciona como un agente de monitoreo ligero orientado a instalaciones sencillas, con almacenamiento histórico SQLite, formatos de salida JSON, CSV, texto y Prometheus y evaluación local de alertas.
 
 
 
@@ -526,53 +452,53 @@ Antes de utilizar ChuspaPulse en infraestructuras críticas o distribuidas, debe
 
 
 
-\## 13. Referencias
+## 13. Referencias
 
 
 
-\### Documentación de ChuspaPulse
+### Documentación de ChuspaPulse
 
 
 
-\- \[Rendimiento y requisitos de hardware](../rendimiento.md).
+- [Rendimiento y requisitos de hardware](../rendimiento.md).
 
-\- \[Benchmark de collectors](../bench.md).
+- [Benchmark de collectors](../bench.md).
 
-\- \[Comparación de herramientas](../comparacion-herramientas.md).
+- [Comparación de herramientas](../comparacion-herramientas.md).
 
-\- \[Comparativa de plataformas](../comparativa-plataformas.md).
+- [Comparativa de plataformas](../comparativa-plataformas.md).
 
-\- \[Comparación de formatos de salida](../exportacion-formatos.md).
+- [Comparación de formatos de salida](../exportacion-formatos.md).
 
-\- \[Guía de alertas](../alertas.md).
+- [Guía de alertas](../alertas.md).
 
-\- \[Configuración HTTPS/TLS](../seguridad-tls.md).
+- [Configuración HTTPS/TLS](../seguridad-tls.md).
 
-\- \[Limitaciones conocidas](../limites-conocidos.md).
-
-
-
-\### Documentación oficial externa
+- [Limitaciones conocidas](../limites-conocidos.md).
 
 
 
-\- \[Prometheus node\_exporter](https://github.com/prometheus/node\_exporter).
+### Documentación oficial externa
 
-\- \[Guía oficial de Prometheus Node Exporter](https://prometheus.io/docs/guides/node-exporter/).
 
-\- \[Netdata: Resource utilization](https://learn.netdata.cloud/docs/netdata-agent/resource-utilization/).
 
-\- \[Netdata: Database](https://learn.netdata.cloud/docs/netdata-agent/database).
+- [Prometheus node\_exporter](https://github.com/prometheus/node\_exporter).
 
-\- \[Netdata: Alerts and Notifications](https://learn.netdata.cloud/docs/alerts-%26-notifications/).
+- [Guía oficial de Prometheus Node Exporter](https://prometheus.io/docs/guides/node-exporter/).
 
-\- \[Telegraf Documentation](https://docs.influxdata.com/telegraf/v1/).
+- [Netdata: Resource utilization](https://learn.netdata.cloud/docs/netdata-agent/resource-utilization/).
 
-\- \[Telegraf Plugin Directory](https://docs.influxdata.com/telegraf/v1/plugins/).
+- [Netdata: Database](https://learn.netdata.cloud/docs/netdata-agent/database).
 
-\- \[Glances Documentation](https://glances.readthedocs.io/en/latest/).
+- [Netdata: Alerts and Notifications](https://learn.netdata.cloud/docs/alerts-%26-notifications/).
 
-\- \[Glances Installation](https://glances.readthedocs.io/en/latest/install.html).
+- [Telegraf Documentation](https://docs.influxdata.com/telegraf/v1/).
+
+- [Telegraf Plugin Directory](https://docs.influxdata.com/telegraf/v1/plugins/).
+
+- [Glances Documentation](https://glances.readthedocs.io/en/latest/).
+
+- [Glances Installation](https://glances.readthedocs.io/en/latest/install.html).
 
 
 
