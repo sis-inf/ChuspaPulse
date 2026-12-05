@@ -15,6 +15,8 @@ namespace {
 /// Muestras de una misma métrica, en el orden en que aparecen.
 struct FamiliaMetrica {
     std::string nombre;
+    std::string help;      ///< Texto específico para la línea # HELP.
+    std::string tipo;      ///< "gauge" o "counter" para la línea # TYPE.
     std::string original;  ///< Nombre interno, solo si hubo colisión.
     std::vector<std::string> muestras;
 };
@@ -199,6 +201,92 @@ NombreSeparado separarNombre(const std::string& nombre) {
     return {nombre, ""};
 }
 
+/// Convierte el nombre a minúsculas ASCII para compararlo con las tablas de
+/// tipos y descripciones sin depender del uso de mayúsculas.
+std::string minusculas(const std::string& texto) {
+    std::string resultado;
+    resultado.reserve(texto.size());
+    for (const unsigned char c : texto) {
+        const bool mayuscula = c >= 'A' && c <= 'Z';
+        resultado.push_back(
+            static_cast<char>(mayuscula ? c - 'A' + 'a' : c));
+    }
+    return resultado;
+}
+
+/// Indica si la métrica es un contador acumulado de red. Los bytes
+/// recibidos/transmitidos solo crecen (salvo reinicio del sistema o de la
+/// interfaz), por lo que Prometheus debe tratarlos como `counter`; las
+/// métricas de uso y capacidad son `gauge`.
+bool esContadorDeRed(const std::string& base) {
+    static const std::set<std::string> contadores = {
+        "net.rx",
+        "net.tx",
+        "net.rx_bytes",
+        "net.tx_bytes",
+        "network.rx",
+        "network.tx",
+        "network.rx_bytes",
+        "network.tx_bytes",
+    };
+    return contadores.count(minusculas(base)) > 0;
+}
+
+/// Tipo Prometheus de la métrica: `counter` para los acumulados de red y
+/// `gauge` para el resto (uso, capacidad y estado actual).
+std::string tipoMetrica(const std::string& base) {
+    return esContadorDeRed(base) ? "counter" : "gauge";
+}
+
+/// Descripción # HELP específica por métrica. Las métricas desconocidas
+/// incluyen su nombre para no reutilizar un texto genérico para todas.
+std::string descripcionMetrica(const std::string& base) {
+    static const std::unordered_map<std::string, std::string> descripciones = {
+        {"cpu.usage", "Porcentaje de uso de CPU."},
+        {"cpu.cores", "Cantidad de nucleos de CPU."},
+        {"memory.used", "Memoria RAM utilizada en bytes."},
+        {"memory.used_bytes", "Memoria RAM utilizada en bytes."},
+        {"memory.total", "Memoria RAM total en bytes."},
+        {"memory.total_bytes", "Memoria RAM total en bytes."},
+        {"memory.available_bytes", "Memoria RAM disponible en bytes."},
+        {"ram.used", "Memoria RAM utilizada en bytes."},
+        {"ram.total", "Memoria RAM total en bytes."},
+        {"disk.used", "Espacio de disco utilizado en bytes."},
+        {"disk.used_bytes", "Espacio de disco utilizado en bytes."},
+        {"disk.total", "Espacio total de disco en bytes."},
+        {"disk.total_bytes", "Espacio total de disco en bytes."},
+        {"disk.free", "Espacio libre de disco en bytes."},
+        {"disk.free_bytes", "Espacio libre de disco en bytes."},
+        {"net.rx", "Bytes totales recibidos por la red (contador acumulado)."},
+        {"net.tx", "Bytes totales transmitidos por la red (contador acumulado)."},
+        {"net.rx_bytes", "Bytes totales recibidos por la red (contador acumulado)."},
+        {"net.tx_bytes", "Bytes totales transmitidos por la red (contador acumulado)."},
+        {"network.rx", "Bytes totales recibidos por la red (contador acumulado)."},
+        {"network.tx", "Bytes totales transmitidos por la red (contador acumulado)."},
+        {"network.rx_bytes", "Bytes totales recibidos por la red (contador acumulado)."},
+        {"network.tx_bytes", "Bytes totales transmitidos por la red (contador acumulado)."},
+        {"loadavg.1", "Carga media del sistema en el ultimo minuto."},
+        {"loadavg.5", "Carga media del sistema en los ultimos 5 minutos."},
+        {"loadavg.15", "Carga media del sistema en los ultimos 15 minutos."},
+        {"procesos.total", "Numero total de procesos del sistema."},
+        {"procesos.running", "Numero de procesos en ejecucion."},
+        {"procesos.blocked", "Numero de procesos bloqueados."},
+        {"uptime.seconds", "Tiempo de actividad del sistema en segundos."},
+        {"temperatura.cpu", "Temperatura de la CPU en grados Celsius."},
+        {"bateria.porcentaje", "Nivel de carga de la bateria en porcentaje."},
+        {"bateria.cargando", "Indica si la bateria se esta cargando (0 o 1)."},
+    };
+
+    const auto encontrada = descripciones.find(minusculas(base));
+    if (encontrada != descripciones.end()) {
+        return encontrada->second;
+    }
+    if (base.empty()) {
+        return "Metrica de chuspapulse.";
+    }
+    return "Metrica de chuspapulse: " + base + ".";
+}
+
 } // namespace
 
 std::string FormatterPrometheus::normalizarNombre(const std::string& nombre) {
@@ -256,7 +344,13 @@ std::string FormatterPrometheus::formatear(
 
         auto [it, nueva] = indices.try_emplace(nombre, familias.size());
         if (nueva) {
-            familias.push_back({nombre, colision ? base : "", {}});
+            familias.push_back({
+                nombre,
+                descripcionMetrica(base),
+                tipoMetrica(base),
+                colision ? base : "",
+                {},
+            });
         }
 
         familias[it->second].muestras.push_back(muestra.str());
@@ -269,13 +363,15 @@ std::string FormatterPrometheus::formatear(
             output << "\n";
         }
 
-        output << "# HELP " << familias[i].nombre << " Metrica de chuspapulse";
+        output << "# HELP " << familias[i].nombre << " "
+               << escaparHelp(familias[i].help);
         if (!familias[i].original.empty()) {
             output << " (nombre original: " << escaparHelp(familias[i].original)
                    << ")";
         }
         output << "\n";
-        output << "# TYPE " << familias[i].nombre << " gauge\n";
+        output << "# TYPE " << familias[i].nombre << " " << familias[i].tipo
+               << "\n";
 
         for (const auto& muestra : familias[i].muestras) {
             output << muestra << "\n";
