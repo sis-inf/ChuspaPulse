@@ -3,10 +3,10 @@ add_executable(chuspapulse main.cpp)
 target_sources(chuspapulse PRIVATE
     cli/arg_parser.cpp
     collectors/bateria/bateria_collector.cpp
-    collectors/cpu/cpu_usage.cpp
+    # disk_usage.cpp es multiplataforma: usa Win32 en Windows y statvfs en
+    # Linux/macOS, por lo que no se condiciona.
     collectors/disk/disk_usage.cpp
     collectors/memory/ram_usage.cpp
-    collectors/network/network_io.cpp
     collectors/network/net_usage.cpp
     collectors/uptime/uptime_collector.cpp
     collectors/loadavg/loadavg_collector.cpp
@@ -44,11 +44,14 @@ target_sources(chuspapulse PRIVATE
     alertas/gestor_alertas.cpp
 )
 
-# Collector de CPU para Linux: no se compila en plataforma WIN32.
-# Lee /proc/stat y define los mismos simbolos que platform/windows/collector_cpu.cpp.
+# Fuentes Linux-only: no se compilan en plataforma WIN32.
+# Incluyen el colector de CPU (lee /proc/stat) y los lectores legacy de /proc
+# usados por SystemMonitor, que no forma parte del target de Windows.
 if(NOT WIN32)
     target_sources(chuspapulse PRIVATE
         platform/linux/collector_cpu.cpp
+        collectors/cpu/cpu_usage.cpp
+        collectors/network/network_io.cpp
     )
 endif()
 
@@ -106,11 +109,12 @@ if(BUILD_TESTS)
         nlohmann_json::nlohmann_json
         GTest::gtest
         GTest::gtest_main
-        Threads::Threads
     )
 
     if(WIN32)
         target_link_libraries(test_processes_integration PRIVATE Psapi)
+    else()
+        target_link_libraries(test_processes_integration PRIVATE Threads::Threads)
     endif()
 
     gtest_discover_tests(test_processes_integration)
