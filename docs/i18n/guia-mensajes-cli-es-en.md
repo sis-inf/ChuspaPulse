@@ -78,8 +78,8 @@ Los siguientes textos corresponden a `src/alertas/alerta_umbral.cpp` y `src/aler
 
 | Contexto | Español (ES) | Inglés (EN) |
 |---|---|---|
-| Alerta activa | Alerta: {metrica} {operador} {umbral} | Alert: {metric} {operator} {threshold} |
-| Recuperación | Alerta resuelta: {metrica} {operador} {umbral} | Alert resolved: {metric} {operator} {threshold} |
+| Alerta activa | Alerta: {metrica} {operador} {umbral} | Alert: {metrica} {operador} {umbral} |
+| Recuperación | Alerta resuelta: {metrica} {operador} {umbral} | Alert resolved: {metrica} {operador} {umbral} |
 | Error | Métrica desconocida | Unknown metric |
 | Error | Métricas válidas | Valid metrics |
 | Error | Operador no válido | Invalid operator |
