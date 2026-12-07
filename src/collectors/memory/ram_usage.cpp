@@ -1,4 +1,4 @@
-#include "ram_usage.hpp"
+#include "ram_usage.h"
 
 #include "../error_recoleccion.hpp"
 
@@ -110,7 +110,7 @@ std::string CollectorMemory::nombre() const {
 
 std::vector<chuspapulse::core::Metrica> CollectorMemory::recolectar() {
 
-    RamInfo ram = getRamUsage();
+    RamInfo ram = getRamUsageSeguro();
 
     auto timestamp = static_cast<std::int64_t>(
         std::chrono::system_clock::to_time_t(
