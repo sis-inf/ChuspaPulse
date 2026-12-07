@@ -1,0 +1,47 @@
+groups:
+  - name: chuspapulse.rules
+    rules:
+      - alert: ChuspaPulseDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ChuspaPulse no está disponible"
+          description: "Prometheus no puede obtener métricas del objetivo ChuspaPulse durante más de 2 minutos."
+
+      - alert: ChuspaPulseHighCPU
+        expr: chuspapulse_cpu_usage > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de CPU"
+          description: "El uso de CPU supera el 90% durante más de 5 minutos."
+
+      - alert: ChuspaPulseHighRAM
+        expr: (chuspapulse_memory_total_bytes > 0) and ((chuspapulse_memory_used_bytes / chuspapulse_memory_total_bytes) * 100 > 90)
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de memoria RAM"
+          description: "El uso de memoria RAM supera el 90% de la memoria total durante más de 5 minutos."
+
+      - alert: ChuspaPulseCriticalDisk
+        expr: (chuspapulse_disk_total_bytes > 0) and ((chuspapulse_disk_used_bytes / chuspapulse_disk_total_bytes) * 100 > 90)
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Espacio en disco crítico"
+          description: "El espacio ocupado en disco supera el 90% de la capacidad total durante más de 5 minutos."
+
+      - alert: ChuspaPulseFrequentRestarts
+        expr: chuspapulse_uptime_seconds < 300
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uptime de ChuspaPulse demasiado bajo"
+          description: "El sistema lleva menos de 5 minutos activo. Revisar si se están produciendo reinicios recientes."
