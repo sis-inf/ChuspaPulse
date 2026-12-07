@@ -1,0 +1,109 @@
+===== PULSE-HTTP2-02 (2026-12-06T16:44:54-04:00) =====
+$ sqlite3 "$DB_PATH" ".schema snapshots"
+CREATE TABLE snapshots (    timestamp        INTEGER NOT NULL,    cpu_usage        REAL    NOT NULL DEFAULT 0,    cpu_cores        INTEGER NOT NULL DEFAULT 0,    memory_total     INTEGER NOT NULL DEFAULT 0,    memory_used      INTEGER NOT NULL DEFAULT 0,    memory_available INTEGER NOT NULL DEFAULT 0,    disk_total       INTEGER NOT NULL DEFAULT 0,    disk_used        INTEGER NOT NULL DEFAULT 0,    disk_free        INTEGER NOT NULL DEFAULT 0,    network_rx_bytes INTEGER NOT NULL DEFAULT 0,    network_tx_bytes INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX idx_snapshots_timestamp ON snapshots(timestamp);
+
+$ sqlite3 -header -column "$DB_PATH" "SELECT timestamp, cpu_usage, memory_used, disk_used FROM snapshots ORDER BY timestamp DESC LIMIT 5;"
+timestamp   cpu_usage           memory_used  disk_used  
+----------  ------------------  -----------  -----------
+1796589891  0.0624570607707153  777236480    57390415872
+1796589883  0.0                 783773696    57390407680
+
+$ curl -i "$BASE_URL/metrics"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1410  100  1410    0     0  1423k      0 --:--:-- --:--:-- --:--:-- 1376k
+HTTP/1.1 200 OK
+Content-Length: 1410
+Content-Type: text/plain; version=0.0.4
+Keep-Alive: timeout=5, max=5
+
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0.0624570607707153
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 16
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 0
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 777236480
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 0
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 1081101176832
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 57390415872
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 1023710760960
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 0
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 0
+
+$ curl -i "$BASE_URL/metrics/prometheus"
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1410  100  1410    0     0  1742k      0 --:--:-- --:--:-- --:--:-- 1376k
+HTTP/1.1 200 OK
+Content-Length: 1410
+Content-Type: text/plain; version=0.0.4
+Keep-Alive: timeout=5, max=5
+
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0.0624570607707153
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 16
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 0
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 777236480
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 0
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 1081101176832
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 57390415872
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 1023710760960
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 0
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 0
+

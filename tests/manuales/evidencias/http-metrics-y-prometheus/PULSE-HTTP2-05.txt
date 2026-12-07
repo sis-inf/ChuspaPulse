@@ -1,0 +1,48 @@
+===== PULSE-HTTP2-05 (2026-12-06T16:44:54-04:00) =====
+$ curl -sS "$BASE_URL/metrics/prometheus"
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0.0624570607707153
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 16
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 0
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 777236480
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 0
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 1081101176832
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 57390415872
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 1023710760960
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 0
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 0
+
+$ curl -sS "$BASE_URL/metrics/prometheus" -o /tmp/chuspapulse-metrics.prom; echo "salida curl=$?"
+salida curl=0
+
+$ echo "HELP=$(grep -c "^# HELP " /tmp/chuspapulse-metrics.prom) TYPE=$(grep -c "^# TYPE " /tmp/chuspapulse-metrics.prom) muestras_chuspapulse_=$(grep -c "^chuspapulse_" /tmp/chuspapulse-metrics.prom) json_error=$(grep -c "\"error\"" /tmp/chuspapulse-metrics.prom)"
+HELP=10 TYPE=10 muestras_chuspapulse_=10 json_error=0
+
