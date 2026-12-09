@@ -4,24 +4,23 @@ on:
   push:
     branches: [dev]
   pull_request:
-    branches: [dev] # CAMBIO 1: El issue pide que el PR sea contra dev, no main
+    branches: [dev]
 
 permissions:
-  security-events: write
-  actions: read
   contents: read
+  security-events: write
 
 jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout código
+        uses: actions/checkout@v4
 
       - name: Inicializar CodeQL
-        uses: github/codeql-action/init@v4.37.3
+        uses: github/codeql-action/init@v4.39.5
         with:
-          languages: cpp # CAMBIO 2: Cambiado de javascript-typescript a cpp
-          # build-mode: manual # Descomenta esto si la compilación automática falla
+          languages: cpp
 
       - name: Compilar proyecto C++
         run: |
@@ -31,10 +30,28 @@ jobs:
           cmake --build build --parallel
 
       - name: Análisis de CodeQL
-        uses: github/codeql-action/analyze@v4.37.3
+        uses: github/codeql-action/analyze@v4.39.5
+
+      - name: Instalar cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      - name: Análisis estático con cppcheck (C++17)
+        run: cppcheck --enable=warning,performance,portability --std=c++17 src/
+
+      - name: Construir imagen Docker
+        run: docker build -t chuspapulse:security-scan .
+
+      - name: Escanear imagen con Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: chuspapulse:security-scan
+          format: table
+          severity: HIGH,CRITICAL
 
       - name: Escaneo de dependencias con OSV-Scanner
-        uses: google/osv-scanner-action/scan@v1
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
         with:
           scan-args: |-
             --recursive

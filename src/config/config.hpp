@@ -1,5 +1,7 @@
-#pragma once
+#ifndef CHUSPAPULSE_CONFIG_CONFIG_HPP
+#define CHUSPAPULSE_CONFIG_CONFIG_HPP
 
+#include <cstdint>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -51,7 +53,7 @@ struct ConfigServidor {
 };
 
 struct ConfigSampler {
-    int intervalo_segundos = 10;
+    std::int64_t intervalo_segundos = 10;
 };
 
 struct ConfigStorage {
@@ -98,4 +100,12 @@ bool recargar(const std::string& ruta, Config& destino, std::string& error);
 std::vector<std::string> camposModificados(const Config& antes,
                                            const Config& despues);
 
+/// Devuelve el formato que usa el modo --once: el de --format si se pasó de
+/// forma explícita; si no, el output_format de la configuración.
+std::string resolverFormatoOnce(const Config& cfg,
+                                bool format_explicito,
+                                const std::string& format_cli);
+
 } // namespace chuspapulse::config
+
+#endif // CHUSPAPULSE_CONFIG_CONFIG_HPP

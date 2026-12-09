@@ -1,0 +1,17 @@
+===== PULSE-HTTP2-10 (2026-12-06T16:44:54-04:00) =====
+$ for i in 1 2 3; do echo "Solicitud $i"; curl -sS -o /tmp/metrics-$i.txt -w "HTTP %{http_code}\n" "$BASE_URL/metrics"; done
+Solicitud 1
+HTTP 200
+Solicitud 2
+HTTP 200
+Solicitud 3
+HTTP 200
+
+$ head -5 /tmp/metrics-1.txt; kill -0 "$(cat "$WORK/pid")" && echo SERVIDOR_VIVO
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0.0624570607707153
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+SERVIDOR_VIVO
+

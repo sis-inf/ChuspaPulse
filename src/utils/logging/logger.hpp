@@ -1,7 +1,13 @@
-#pragma once
+#ifndef CHUSPAPULSE_UTILS_LOGGING_LOGGER_HPP
+#define CHUSPAPULSE_UTILS_LOGGING_LOGGER_HPP
 
 #include <mutex>
 #include <string>
+
+// Windows headers define ERROR as a macro, which collides with LogLevel::ERROR.
+#ifdef ERROR
+#undef ERROR
+#endif
 
 namespace chuspapulse::utils::logging {
 
@@ -9,7 +15,7 @@ namespace chuspapulse::utils::logging {
  * @brief Niveles de log disponibles para el Logger.
  * DEBUG=0, INFO=1, WARN=2, ERROR=3
  */
-enum class LogLevel {
+enum class LogLevel : int {
     DEBUG = 0,
     INFO  = 1,
     WARN  = 2,
@@ -43,3 +49,5 @@ private:
 };
 
 } // namespace chuspapulse::utils::logging
+
+#endif // CHUSPAPULSE_UTILS_LOGGING_LOGGER_HPP

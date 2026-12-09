@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sis-inf/ChuspaPulse/blob/dev/data/schemas/snapshot_metricas.schema.json",
+  "title": "Esquema de respuestas JSON de ChuspaPulse",
+  "description": "Valida las respuestas JSON de snapshots individuales, historiales de métricas y alertas activas.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/historial"
+    },
+    {
+      "$ref": "#/$defs/respuestaAlertas"
+    }
+  ],
+  "$defs": {
+    "metrica": {
+      "type": "object",
+      "description": "Representa una medición individual del sistema.",
+      "examples": [
+        {
+          "nombre": "cpu.usage",
+          "valor": 45.5,
+          "unidad": "porcentaje",
+          "timestamp": 1796300000
+        }
+      ],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "description": "Nombre identificador de la métrica."
+        },
+        "valor": {
+          "type": "number",
+          "description": "Valor numérico de la medición."
+        },
+        "unidad": {
+          "type": "string",
+          "description": "Unidad en la que se expresa la medición."
+        },
+        "timestamp": {
+          "type": "integer",
+          "description": "Momento de la medición expresado como Unix timestamp en segundos."
+        }
+      },
+      "required": [
+        "nombre",
+        "valor",
+        "unidad",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "description": "Snapshot individual generado por ChuspaPulse.",
+      "examples": [
+        {
+          "timestamp": 1796300000,
+          "metricas": [
+            {
+              "nombre": "cpu.usage",
+              "valor": 45.5,
+              "unidad": "porcentaje",
+              "timestamp": 1796300000
+            },
+            {
+              "nombre": "ram.used",
+              "valor": 2048,
+              "unidad": "bytes",
+              "timestamp": 1796300000
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "integer",
+          "description": "Momento del muestreo expresado como Unix timestamp en segundos."
+        },
+        "metricas": {
+          "type": "array",
+          "description": "Colección de métricas capturadas durante el muestreo.",
+          "items": {
+            "$ref": "#/$defs/metrica"
+          }
+        }
+      },
+      "required": [
+        "timestamp",
+        "metricas"
+      ],
+      "additionalProperties": false
+    },
+    "historial": {
+      "type": "object",
+      "description": "Respuesta exitosa del endpoint GET /metrics/history.",
+      "examples": [
+        {
+          "total": 1,
+          "snapshots": [
+            {
+              "timestamp": 1796300000,
+              "metricas": [
+                {
+                  "nombre": "cpu.usage",
+                  "valor": 45.5,
+                  "unidad": "porcentaje",
+                  "timestamp": 1796300000
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cantidad de snapshots devueltos."
+        },
+        "snapshots": {
+          "type": "array",
+          "description": "Snapshots incluidos en el historial.",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        }
+      },
+      "required": [
+        "total",
+        "snapshots"
+      ],
+      "additionalProperties": false
+    },
+    "alerta": {
+      "type": "object",
+      "description": "Representa una alerta activa.",
+      "examples": [
+        {
+          "id": 1,
+          "message": "Uso de CPU por encima del umbral",
+          "timestamp": "2026-12-03T16:00:00Z"
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Identificador numérico de la alerta."
+        },
+        "message": {
+          "type": "string",
+          "description": "Mensaje descriptivo de la alerta."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$",
+          "description": "Fecha y hora UTC de la alerta, con formato YYYY-MM-DDTHH:mm:ssZ."
+        }
+      },
+      "required": [
+        "id",
+        "message",
+        "timestamp"
+      ],
+      "additionalProperties": false
+    },
+    "respuestaAlertas": {
+      "type": "object",
+      "description": "Respuesta exitosa del endpoint GET /alerts.",
+      "examples": [
+        {
+          "alerts": [
+            {
+              "id": 1,
+              "message": "Uso de CPU por encima del umbral",
+              "timestamp": "2026-12-03T16:00:00Z"
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "alerts": {
+          "type": "array",
+          "description": "Lista de alertas activas.",
+          "items": {
+            "$ref": "#/$defs/alerta"
+          }
+        }
+      },
+      "required": [
+        "alerts"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

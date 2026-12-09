@@ -62,6 +62,10 @@ static double aKB(double bytes) {
  * @return     String de exactamente ANCHO_BARRA caracteres.
  */
 static std::string barraProgreso(double pct) {
+    if (!std::isfinite(pct)) {
+        pct = 0.0;
+    }
+
     const double p     = pct < 0.0 ? 0.0 : (pct > 100.0 ? 100.0 : pct);
     const int llenos   = static_cast<int>(std::round(p / 100.0 * BARRA_RELLENO));
     const int vacios   = BARRA_RELLENO - llenos;

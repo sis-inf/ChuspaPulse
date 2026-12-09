@@ -1,0 +1,87 @@
+
+# Configuración de la imagen del agente ChuspaPulse.
+image:
+  repository: chuspapulse
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+# Configuración HTTP del agente.
+http:
+  host: "0.0.0.0"
+  puerto: 8080
+
+# Intervalo de muestreo en segundos.
+# Se recomienda mantener valores entre 5 y 60.
+sampler:
+  intervalo_segundos: 10
+
+# Umbrales de alertas, alineados con pulso.toml.
+alertas:
+  cpu_max: 80.0
+  ram_max: 85.0
+  disco_max: 90.0
+
+# Configuración de seguridad del contenedor.
+# El proceso se ejecuta como usuario no privilegiado.
+podSecurityContext: {}
+
+securityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+# Solicitudes y límites de recursos del contenedor.
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# Almacenamiento persistente para la base de datos SQLite.
+# El contenedor utiliza /data como directorio de trabajo.
+persistence:
+  enabled: true
+  mountPath: /data
+  accessModes:
+    - ReadWriteOnce
+  size: 5Gi
+  storageClass: ""
+
+# Comprobaciones de salud del agente.
+livenessProbe:
+  enabled: true
+  httpGet:
+    path: /health
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 20
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  enabled: true
+  httpGet:
+    path: /ready
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+# Servicio interno para exponer el endpoint HTTP.
+service:
+  enabled: true
+  type: ClusterIP
+  port: 8080
+
+# Integración opcional con Prometheus Operator.
+serviceMonitor:
+  enabled: false
+  interval: 30s
+  scrapeTimeout: 10s
+  path: /metrics
+  labels: {}

@@ -1,7 +1,8 @@
 #pragma once
 
-#include <SQLiteCpp/SQLiteCpp.h>
+#include <cstddef>
 #include <cstdint>
+#include <SQLiteCpp/SQLiteCpp.h>
 #include <vector>
 #include <functional>
 #include <string>

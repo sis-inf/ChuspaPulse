@@ -26,7 +26,7 @@ struct ProcInfo {
  *
  * @return ProcInfo estructura con métricas de procesos.
  *
- * @throws std::runtime_error si no se pueden abrir o parsear
+ * @throws chuspapulse::collectors::ErrorRecoleccion (deriva de std::runtime_error) si no se pueden abrir o parsear
  *         los archivos requeridos.
  */
 ProcInfo getProcInfo();

@@ -1,5 +1,3 @@
-#include "http/handler_alerts.hpp"
-#include "alertas/gestor_alertas.hpp"
 #include <iostream>
 #include <memory>
 #include <thread>
@@ -7,12 +5,164 @@
 #include <atomic>
 #include <vector>
 #include <ctime>
+#include <cstddef>
+#include <exception>
+#include <functional>
+#include <string>
+#include <utility>
 
 // httplib
 #include <httplib.h>
+#include <nlohmann/json.hpp>
+
+// Procesos
+#include "collectors/procesos/top_procesos.hpp"
+
+// ============================================
+// GET /processes/top
+// ============================================
+
+namespace chuspapulse::http {
+
+/**
+ * @brief Fuente de procesos usada por GET /processes/top.
+ *
+ * Recibe el limite ya validado (1 a 100) y devuelve hasta esa cantidad de
+ * procesos ordenados de mayor a menor uso combinado de CPU y memoria.
+ */
+using ObtenedorProcesos = std::function<
+    std::vector<chuspapulse::collectors::procesos::ProcesoInfo>(int)>;
+
+namespace {
+
+/// Limite por defecto y maximo admitido para el parametro `limit`.
+constexpr int kLimiteDefecto = 10;
+constexpr int kLimiteMaximo  = 100;
+
+/// Convierte el texto completo a entero positivo; falla si esta vacio o si
+/// contiene cualquier caracter que no sea un digito. No se aceptan espacios,
+/// signos ni sufijos como los que toleraria `std::stoll`.
+bool leerEntero(const std::string& texto, long long& valor)
+{
+    if (texto.empty()) {
+        return false;
+    }
+
+    long long resultado = 0;
+    for (const unsigned char c : texto) {
+        if (c < '0' || c > '9') {
+            return false;
+        }
+        resultado = resultado * 10 + static_cast<long long>(c - '0');
+        // El maximo valido es 100; este tope evita desbordar con entradas
+        // absurdamente largas sin cambiar el resultado de la validacion.
+        if (resultado > 1000000) {
+            return false;
+        }
+    }
+
+    valor = resultado;
+    return true;
+}
+
+void responderError(httplib::Response& res, int status, const std::string& mensaje)
+{
+    res.status = status;
+    res.set_content(nlohmann::json{{"error", mensaje}}.dump(), "application/json");
+}
+
+} // namespace
+
+/**
+ * @brief Serializa una lista de procesos con la forma documentada en el
+ *        OpenAPI: `{"processes":[{"pid","nombre","cpu","memoria"}]}`.
+ *
+ * `cpu` es el porcentaje aproximado de uso y `memoria` la memoria residente
+ * (RSS) en bytes.
+ */
+std::string serializarProcesosTop(
+    const std::vector<chuspapulse::collectors::procesos::ProcesoInfo>& procesos)
+{
+    nlohmann::json lista = nlohmann::json::array();
+
+    for (const auto& proceso : procesos) {
+        lista.push_back({
+            {"pid", proceso.pid},
+            {"nombre", proceso.nombre},
+            {"cpu", proceso.cpu_porcentaje},
+            {"memoria", proceso.memoria_rss_bytes},
+        });
+    }
+
+    return nlohmann::json{{"processes", lista}}.dump();
+}
+
+/**
+ * @brief Registra el endpoint GET /processes/top.
+ *
+ * Parametro opcional `limit`: entero entre 1 y 100 (por defecto 10).
+ * Cualquier otro parametro de la query se rechaza con 400.
+ */
+void registrarProcessesTop(
+    httplib::Server& servidor,
+    ObtenedorProcesos obtener = [](int limite) {
+        return chuspapulse::collectors::procesos::getTopProcesos(limite);
+    })
+{
+    servidor.Get("/processes/top",
+        [obtener = std::move(obtener)](
+            const httplib::Request& req,
+            httplib::Response& res)
+    {
+        // Solo se admite `limit`; cualquier otro parametro se rechaza para no
+        // dar por validas peticiones que el cliente cree filtradas.
+        for (const auto& parametro : req.params) {
+            if (parametro.first != "limit") {
+                responderError(res, 400,
+                    "parametro no soportado: solo se admite limit");
+                return;
+            }
+        }
+
+        int limite = kLimiteDefecto;
+
+        if (req.has_param("limit")) {
+            long long valor = 0;
+            if (!leerEntero(req.get_param_value("limit"), valor) ||
+                valor < 1 || valor > kLimiteMaximo) {
+                responderError(res, 400,
+                    "parametro invalido: limit debe ser un entero entre 1 y 100");
+                return;
+            }
+            limite = static_cast<int>(valor);
+        }
+
+        try {
+            const auto procesos = obtener(limite);
+            res.status = 200;
+            res.set_content(serializarProcesosTop(procesos), "application/json");
+        }
+        catch (const std::exception&) {
+            responderError(res, 500, "error interno");
+        }
+        catch (...) {
+            responderError(res, 500, "error interno");
+        }
+    });
+}
+
+} // namespace chuspapulse::http
+
+// La prueba de integracion del endpoint compila este archivo con
+// CHUSPAPULSE_PROCESSES_TEST para enlazar unicamente el handler.
+#ifndef CHUSPAPULSE_PROCESSES_TEST
+
+#include "http/handler_alerts.hpp"
+#include "alertas/gestor_alertas.hpp"
 
 // Config
 #include "config/config.hpp"
+#include "core/version.hpp"
 
 // Logger
 #include "utils/logging/logger.hpp"
@@ -23,14 +173,7 @@
 
 // Collectors
 #include "collectors/memory/ram_usage.hpp"
-#include "collectors/bateria/bateria_collector.hpp"
-#include "collectors/disk/disk_usage.h"
-#include "collectors/network/net_usage.h"
-#include "platform/linux/collector_cpu.hpp"
-#include "collectors/procesos/proc_collector.h"
-#include "collectors/loadavg/loadavg_collector.h"
-#include "collectors/uptime/uptime_collector.h"
-#include "collectors/temperatura/temp_collector.h"
+#include "collectors/collector_registry.hpp"
 
 // Sampler
 #include "sampler/sampler.hpp"
@@ -55,84 +198,12 @@
 
 // Core types
 #include "core/types.hpp"
+#include "core/version.hpp"
 
 // Signal handler
 extern std::atomic<bool> isRunning;
 void setupSignalHandler();
 bool consume_reload_request();
-class CollectorProcesos : public pulso::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "procesos";
-    }
-
-    std::vector<pulso::core::Metrica> recolectar() override {
-        pulso::collectors::ProcInfo info = pulso::collectors::getProcInfo();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"procesos.running", static_cast<double>(info.running), "cantidad", ts},
-            {"procesos.blocked", static_cast<double>(info.blocked), "cantidad", ts},
-            {"procesos.total", static_cast<double>(info.total), "cantidad", ts}
-        };
-    }
-};
-
-class CollectorLoadAvg : public pulso::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "loadavg";
-    }
-
-    std::vector<pulso::core::Metrica> recolectar() override {
-        LoadAvgInfo info = getLoadAverage();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"loadavg.1", static_cast<double>(info.load1), "carga", ts},
-            {"loadavg.5", static_cast<double>(info.load5), "carga", ts},
-            {"loadavg.15", static_cast<double>(info.load15), "carga", ts}
-        };
-    }
-};
-
-class CollectorUptime : public pulso::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "uptime";
-    }
-
-    std::vector<pulso::core::Metrica> recolectar() override {
-        UptimeInfo info = getUptime();
-        auto ts = std::time(nullptr);
-
-        return {
-            {"uptime.seconds", static_cast<double>(info.total_seconds), "segundos", ts}
-        };
-    }
-};
-
-class CollectorTemperatura : public pulso::collectors::ICollector {
-public:
-    std::string nombre() const override {
-        return "temperatura";
-    }
-
-    std::vector<pulso::core::Metrica> recolectar() override {
-        ::collectors::TempInfo info = ::collectors::getTempInfo();
-
-        if (!info.disponible) {
-            return {};
-        }
-
-        auto ts = std::time(nullptr);
-
-        return {
-            {"temperatura.cpu", static_cast<double>(info.cpu_celsius), "celsius", ts}
-        };
-    }
-};
-
 // ============================================
 // NUEVO: Funcion helper para modo once
 // ============================================
@@ -143,16 +214,16 @@ public:
  * Usa los formatters OFICIALES del proyecto (JSON, CSV, Prometheus).
  */
 static int run_once_mode(
-    const std::vector<std::shared_ptr<pulso::collectors::ICollector>>& collectors,
+    const std::vector<std::shared_ptr<chuspapulse::collectors::ICollector>>& collectors,
     const std::string& format)
 {
-    using pulso::utils::logging::Logger;
+    using chuspapulse::utils::logging::Logger;
     auto& log = Logger::instancia();
 
     log.info("Modo once: ejecutando coleccion unica...");
 
     // 1. COLECCIONAR: ejecutar cada collector una sola vez
-    std::vector<std::vector<pulso::core::Metrica>> all_metrics;
+    std::vector<std::vector<chuspapulse::core::Metrica>> all_metrics;
     for (const auto& collector : collectors)
     {
         auto metrics = collector->recolectar();
@@ -160,7 +231,7 @@ static int run_once_mode(
     }
 
     // 2. CONSTRUIR SNAPSHOT
-    pulso::core::Snapshot snapshot;
+    chuspapulse::core::Snapshot snapshot;
     snapshot.timestamp = std::time(nullptr);
     for (const auto& metrics : all_metrics)
     {
@@ -171,29 +242,29 @@ static int run_once_mode(
     }
 
     // 3. FORMATEAR con los formatters OFICIALES
-std::unique_ptr<pulso::formatters::IFormatter> formatter;
+std::unique_ptr<chuspapulse::formatters::IFormatter> formatter;
 
 if (format == "json")
 {
-    formatter = std::make_unique<pulso::formatters::FormatterJSON>();
+    formatter = std::make_unique<chuspapulse::formatters::FormatterJSON>();
 }
 else if (format == "csv")
 {
-    formatter = std::make_unique<pulso::formatters::FormatterCSV>();
+    formatter = std::make_unique<chuspapulse::formatters::FormatterCSV>();
 }
 else if (format == "prometheus")
 {
-    formatter = std::make_unique<pulso::formatters::FormatterPrometheus>();
+    formatter = std::make_unique<chuspapulse::formatters::FormatterPrometheus>();
 }
 else if (format == "text")
 {
-    formatter = std::make_unique<pulso::formatters::FormatterText>();
+    formatter = std::make_unique<chuspapulse::formatters::FormatterText>();
 }
 
 // Validación explícita del formato recibido por CLI
 if (!formatter)
 {
-    std::cerr << "[pulso] Formato no soportado: "
+    std::cerr << "[chuspapulse] Formato no soportado: "
               << format
               << "\n";
 
@@ -220,10 +291,10 @@ std::string output = formatter->formatear(snapshot);
  * CPU llega en porcentaje. Disco y RAM llegan en bytes, así que se
  * convierten a porcentaje para poder compararlos con los umbrales.
  */
-static pulso::MetricSnapshot construirMetricSnapshot(
-    const pulso::core::Snapshot& snap)
+static chuspapulse::MetricSnapshot construirMetricSnapshot(
+    const chuspapulse::core::Snapshot& snap)
 {
-    pulso::MetricSnapshot ms;
+    chuspapulse::MetricSnapshot ms;
 
     double discoUsado = 0.0;
     double discoTotal = 0.0;
@@ -244,7 +315,7 @@ static pulso::MetricSnapshot construirMetricSnapshot(
 
     // La métrica "memory.used" no trae el total, así que se consulta aparte.
     try {
-        const auto ram = pulso::collectors::memory::getRamUsage();
+        const auto ram = chuspapulse::collectors::memory::getRamUsage();
         if (ram.total > 0) {
             ms.ram = static_cast<double>(ram.used) /
                      static_cast<double>(ram.total) * 100.0;
@@ -264,8 +335,14 @@ int main(int argc, char* argv[]) {
     // -------------------------------------------------------------------------
     // 1. Parsear argumentos CLI
     // -------------------------------------------------------------------------
-    pulso::cli::CliOptions cli_opts;
-    if (!pulso::cli::parse_arguments(argc, argv, cli_opts)) {
+    chuspapulse::cli::CliOptions cli_opts;
+    const auto resultado_cli =
+    chuspapulse::cli::analizar_argumentos(argc, argv, cli_opts);
+
+    if (resultado_cli == chuspapulse::cli::ResultadoParseo::AyudaMostrada) {
+        return 0;
+    }
+    if (resultado_cli == chuspapulse::cli::ResultadoParseo::Error) {
         return 1;
     }
 
@@ -275,19 +352,22 @@ int main(int argc, char* argv[]) {
     // -------------------------------------------------------------------------
     // 2. Cargar configuracion
     // -------------------------------------------------------------------------
-    pulso::config::Config cfg;
+    chuspapulse::config::Config cfg;
     try {
-        cfg = pulso::config::cargar(config_path);
-    } catch (const pulso::config::ErrorConfig& e) {
-        std::cerr << "[pulso] Error al cargar configuracion: " << e.what() << "\n";
+        cfg = chuspapulse::config::cargar(config_path);
+    } catch (const chuspapulse::config::ErrorConfig& e) {
+        std::cerr << "[chuspapulse] Error al cargar configuracion: " << e.what() << "\n";
+        return 1;
+    } catch (const std::exception& e) {
+        std::cerr << "[chuspapulse] Error inesperado al cargar configuracion: " << e.what() << "\n";
         return 1;
     }
 
     // -------------------------------------------------------------------------
     // 3. Configurar logger
     // -------------------------------------------------------------------------
-    using pulso::utils::logging::LogLevel;
-    using pulso::utils::logging::Logger;
+    using chuspapulse::utils::logging::LogLevel;
+    using chuspapulse::utils::logging::Logger;
 
     auto& log = Logger::instancia();
     if      (cfg.nivel_log == "debug") log.setMinLevel(LogLevel::DEBUG);
@@ -295,72 +375,34 @@ int main(int argc, char* argv[]) {
     else if (cfg.nivel_log == "error") log.setMinLevel(LogLevel::ERROR);
     else                               log.setMinLevel(LogLevel::INFO);
 
-    log.info("pulso v" + pulso::APP_VERSION + " iniciando");
+    log.info("chuspapulse v" + chuspapulse::APP_VERSION + " iniciando");
 
     // -------------------------------------------------------------------------
     // 4. Collectors (comun para modo once Y modo daemon)
     // -------------------------------------------------------------------------
-    std::vector<std::shared_ptr<pulso::collectors::ICollector>> collectors;
-
-    // Si no se pasa --metrics mantiene comportamiento actual:
-    // todos los collectors activos por defecto
-    bool usar_todos = cli_opts.monitor.cpu &&
-                  cli_opts.monitor.ram &&
-                  cli_opts.monitor.disk;
-
-    if (cli_opts.monitor.cpu || usar_todos)
-    {
-       collectors.push_back(
-          std::make_shared<pulso::collectors::CollectorCPU>()
-       );
-    }
-
-    if (cli_opts.monitor.ram || usar_todos)
-    {
-       collectors.push_back(
-          std::make_shared<pulso::collectors::memory::CollectorMemory>()
-       );
-    }
-
-    // CollectorBateria se mantiene activo porque todavía no existe flag dedicado
-     collectors.push_back(
-        std::make_shared<pulso::collectors::bateria::CollectorBateria>()
-     );
-
-    if (cli_opts.monitor.disk || usar_todos)
-    {
-        collectors.push_back(
-            std::make_shared<pulso::collectors::disk::DiskCollector>()
-        );
-    }
-
-    // La CLI todavía no tiene un flag dedicado para red, por eso se mantiene activa.
-    collectors.push_back(
-        std::make_shared<pulso::collectors::network::NetworkCollector>()
-    );
-    collectors.push_back(
-        std::make_shared<CollectorProcesos>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorLoadAvg>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorUptime>()
-    );
-
-    collectors.push_back(
-        std::make_shared<CollectorTemperatura>()
-    );
-
+    auto collectors = chuspapulse::collectors::crearRegistroColectores(cli_opts.monitor);
 
     // =========================================================================
     // MODO ONCE
     // =========================================================================
     if (cli_opts.once)
     {
-        return run_once_mode(collectors, cli_opts.format);
+        // arg_parser deja format = "json" por defecto, así que se mira argv
+        // para saber si el usuario pasó --format de forma explícita.
+        bool format_explicito = false;
+        for (int i = 1; i < argc; ++i)
+        {
+            if (std::string(argv[i]) == "--format")
+            {
+                format_explicito = true;
+                break;
+            }
+        }
+
+        const std::string formato = chuspapulse::config::resolverFormatoOnce(
+            cfg, format_explicito, cli_opts.format);
+
+        return run_once_mode(collectors, formato);
     }
 
     // =========================================================================
@@ -370,9 +412,8 @@ int main(int argc, char* argv[]) {
     log.info("Puerto: "        + std::to_string(cfg.servidor.puerto));
     log.info("Base de datos: " + cfg.storage.ruta_db);
 
-    // Abrir base de datos e inicializar esquema
-    pulso::storage::Storage storage(cfg.storage.ruta_db);
-    pulso::storage::inicializarEsquema(storage);
+    // Abrir el almacenamiento (el constructor inicializa el esquema)
+    chuspapulse::storage::Storage storage(cfg.storage.ruta_db);
 
 
     // Gestor de alertas con umbrales leídos desde pulso.toml
@@ -381,18 +422,18 @@ int main(int argc, char* argv[]) {
         cfg.storage.ruta_db,
         SQLite::OPEN_READWRITE | SQLite::OPEN_CREATE,
         5000);  // espera hasta 5 s si el sampler está escribiendo
-    pulso::storage::inicializarEsquema(alertasDb);
-    pulso::alertas::GestorAlertas gestorAlertas(alertasDb);
-    gestorAlertas.addAlerta(pulso::alertas::AlertaUmbral(
+    chuspapulse::storage::inicializarEsquema(alertasDb);
+    chuspapulse::alertas::GestorAlertas gestorAlertas(alertasDb);
+    gestorAlertas.addAlerta(chuspapulse::alertas::AlertaUmbral(
         "cpu", static_cast<float>(cfg.umbrales.cpu_max), '>'));
-    gestorAlertas.addAlerta(pulso::alertas::AlertaUmbral(
+    gestorAlertas.addAlerta(chuspapulse::alertas::AlertaUmbral(
         "ram", static_cast<float>(cfg.umbrales.ram_max), '>'));
-    gestorAlertas.addAlerta(pulso::alertas::AlertaUmbral(
+    gestorAlertas.addAlerta(chuspapulse::alertas::AlertaUmbral(
         "disk", static_cast<float>(cfg.umbrales.disco_max), '>'));
 
     // Cuando una alerta se dispara, queda registrada en el log
     gestorAlertas.setCallback([](const std::string& mensaje) {
-        pulso::utils::logging::Logger::instancia().warn(mensaje);
+        chuspapulse::utils::logging::Logger::instancia().warn(mensaje);
     });
 
     log.info("GestorAlertas activo -> Umbrales: CPU=" +
@@ -402,14 +443,14 @@ int main(int argc, char* argv[]) {
 
     // Sampler (bucle de colección); en cada ciclo evalúa las alertas.
     // --interval prevalece sobre sampler.intervalo_segundos.
-    const int intervalo_ms = pulso::cli::resolver_intervalo_ms(cli_opts, cfg);
+    const int intervalo_ms = chuspapulse::cli::resolver_intervalo_ms(cli_opts, cfg);
     log.info("Intervalo de muestreo: " + std::to_string(intervalo_ms) + " ms");
 
-    pulso::sampler::Sampler sampler(
+    chuspapulse::sampler::Sampler sampler(
         collectors,
         storage,
         intervalo_ms,
-        [&gestorAlertas](const pulso::core::Snapshot& snap) {
+        [&gestorAlertas](const chuspapulse::core::Snapshot& snap) {
             gestorAlertas.evaluar(construirMetricSnapshot(snap));
         }
     );
@@ -421,7 +462,7 @@ int main(int argc, char* argv[]) {
 
     // Servidor HTTP + handlers
     httplib::Server server;
-    pulso::formatters::FormatterJSON formatterJson;
+    chuspapulse::formatters::FormatterJSON formatterJson;
 
     auto start_time = std::chrono::steady_clock::now();
 
@@ -431,7 +472,7 @@ int main(int argc, char* argv[]) {
         httplib::Response& res)
     {
         res.set_content(
-            pulso::http::handleHealth(start_time),
+            chuspapulse::http::handleHealth(start_time),
             "application/json"
         );
     });
@@ -441,7 +482,7 @@ int main(int argc, char* argv[]) {
         const httplib::Request&,
         httplib::Response& res)
     {
-        const auto resultado = pulso::http::handleReadiness({
+        const auto resultado = chuspapulse::http::handleReadiness({
             {"storage", [&storage]() { storage.total(); return true; }},
             {"sampler", [&sampler]() { return sampler.corriendo(); }},
         });
@@ -451,45 +492,73 @@ int main(int argc, char* argv[]) {
     });
 
     // GET /version
+    // - 200: JSON con la version (application/json), generado por handleVersion().
+    // - 400: JSON {"error":"parametros no soportados"} si la peticion incluye
+    //        parametros o query string.
+    // - 500: JSON {"error":"error interno"} si falla la generacion de la respuesta.
 server.Get("/version", [](
-    const httplib::Request&,
+    const httplib::Request& req,
     httplib::Response& res)
 {
-    res.set_content(
-        pulso::http::handleVersion(),
-        "application/json"
-    );
+    if (!req.params.empty()) {
+        res.status = 400;
+        res.set_content(
+            R"({"error":"parametros no soportados"})",
+            "application/json"
+        );
+        return;
+    }
+
+    try {
+        res.set_content(
+            chuspapulse::http::handleVersion(),
+            "application/json"
+        );
+    } catch (...) {
+        res.status = 500;
+        res.set_content(
+            R"({"error":"error interno"})",
+            "application/json"
+        );
+    }
 });
-server.Get("/config", handle_config);
+server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
+    res.set_content(chuspapulse::http::handleConfig(cfg), "application/json");
+});
 
     // GET /alerts
     server.Get("/alerts", [&storage, &gestorAlertas](
-        const httplib::Request&,
+        const httplib::Request& req,
         httplib::Response& res)
     {
-        pulso::MetricSnapshot snap;  // en ceros si todavía no hay datos
-        if (auto ultimo = storage.last()) {
-            snap = construirMetricSnapshot(*ultimo);
-        }
+        const auto respuesta = chuspapulse::http::responderAlertas(
+            !req.params.empty(),
+            [&storage, &gestorAlertas]() {
+                chuspapulse::MetricSnapshot snap;  // en ceros si todavía no hay datos
+                if (auto ultimo = storage.last()) {
+                    snap = construirMetricSnapshot(*ultimo);
+                }
+                return chuspapulse::http::handleAlerts(gestorAlertas, snap);
+            });
 
-        res.status = 200;
-        res.set_content(
-            pulso::http::handleAlerts(gestorAlertas, snap),
-            "application/json"
-        );
+        res.status = respuesta.status;
+        res.set_content(respuesta.cuerpo, "application/json");
     });
 
 
     // GET /metrics — último snapshot de Storage en formato Prometheus
-    pulso::http::HandleMetrics(server, storage);
+    chuspapulse::http::HandleMetrics(server, storage);
 
     // GET /history
-    pulso::http::registrarHistory(server, storage, formatterJson);
+    chuspapulse::http::registrarHistory(server, storage, formatterJson);
 
     // GET /metrics/prometheus
-    pulso::http::registrarPrometheus(server, storage);
+    chuspapulse::http::registrarPrometheus(server, storage);
     // GET /alerts/history
-    pulso::http::registrarAlertsHistory(server, gestorAlertas);
+    chuspapulse::http::registrarAlertsHistory(server, gestorAlertas);
+
+    // GET /processes/top
+    chuspapulse::http::registrarProcessesTop(server);
 
 
     // Arrancar servidor HTTP en thread separado.
@@ -513,11 +582,11 @@ server.Get("/config", handle_config);
         if (consume_reload_request()) {
             log.info("SIGHUP recibido: recargando configuracion desde " + config_path);
 
-            pulso::config::Config recargada = cfg;
+            chuspapulse::config::Config recargada = cfg;
             std::string error;
 
-            if (pulso::config::recargar(config_path, recargada, error)) {
-                const auto campos = pulso::config::camposModificados(cfg, recargada);
+            if (chuspapulse::config::recargar(config_path, recargada, error)) {
+                const auto campos = chuspapulse::config::camposModificados(cfg, recargada);
 
                 if (campos.empty()) {
                     log.info("Configuracion recargada y valida: sin cambios.");
@@ -546,7 +615,9 @@ server.Get("/config", handle_config);
     server.stop();
     if (http_thread.joinable()) http_thread.join();
     sampler.detener();
-    log.info("pulso detenido correctamente.");
+    log.info("chuspapulse detenido correctamente.");
 
     return 0;
 }
+
+#endif // CHUSPAPULSE_PROCESSES_TEST

@@ -1,7 +1,15 @@
-enable_testing()
 message(STATUS "Tests are enabled (CHUSPAPULSE_BUILD_TESTS=ON)")
-find_package(GTest REQUIRED)
 include(GoogleTest)
+
+# En Windows no se enlazan pthread ni dl: la CRT provee el soporte de hilos y
+# no existe libdl. En Linux/macOS se mantiene el enlace de siempre.
+if(NOT WIN32)
+    set(CHUSPAPULSE_THREAD_LIBS Threads::Threads)
+    set(CHUSPAPULSE_DL_LIBS ${CMAKE_DL_LIBS})
+else()
+    set(CHUSPAPULSE_THREAD_LIBS "")
+    set(CHUSPAPULSE_DL_LIBS "")
+endif()
 
 # Apply AddressSanitizer flags if BUILD_WITH_ASAN is enabled
 if(BUILD_WITH_ASAN)
@@ -38,11 +46,13 @@ gtest_discover_tests(test_arg_parser)
 
 add_executable(test_config
     test_config.cpp
+    ${PROJECT_SOURCE_DIR}/src/config/config.cpp
 )
 target_include_directories(test_config PRIVATE
     ${PROJECT_SOURCE_DIR}/src
 )
 target_link_libraries(test_config PRIVATE
+    tomlplusplus::tomlplusplus
     GTest::gtest
     GTest::gtest_main
 )
@@ -76,8 +86,8 @@ target_link_libraries(test_storage PRIVATE
     GTest::gtest_main
     SQLiteCpp
     sqlite3
-    pthread
-    dl
+    ${CHUSPAPULSE_THREAD_LIBS}
+    ${CHUSPAPULSE_DL_LIBS}
 )
 gtest_discover_tests(test_storage)
 add_executable(test_disk_usage
@@ -138,7 +148,7 @@ target_link_libraries(test_config_integration PRIVATE
     sqlite3
     GTest::gtest
     GTest::gtest_main
-    Threads::Threads
+    ${CHUSPAPULSE_THREAD_LIBS}
 )
 gtest_discover_tests(test_config_integration
     TEST_FILTER "-IntegrationConfigTest.GetConfigReturns200"
@@ -186,7 +196,7 @@ target_link_libraries(test_alerts_integration PRIVATE
     GTest::gtest_main
     httplib
     nlohmann_json::nlohmann_json
-    Threads::Threads
+    ${CHUSPAPULSE_THREAD_LIBS}
     SQLiteCpp
     sqlite3
 )
@@ -229,6 +239,20 @@ target_link_libraries(test_formatter_text PRIVATE
 )
 gtest_discover_tests(test_formatter_text)
 
+add_executable(test_formatter_json
+    formatters/test_formatter_json.cpp
+    ${PROJECT_SOURCE_DIR}/src/formatters/formatter_json.cpp
+)
+target_include_directories(test_formatter_json PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_formatter_json PRIVATE
+    nlohmann_json::nlohmann_json
+    GTest::gtest
+    GTest::gtest_main
+)
+gtest_discover_tests(test_formatter_json)
+
 add_executable(test_metrics_integration
     automatizados/integration/test_metrics.cpp
     ${PROJECT_SOURCE_DIR}/src/http/handler_metrics.cpp
@@ -247,7 +271,7 @@ target_link_libraries(test_metrics_integration PRIVATE
     sqlite3
     GTest::gtest
     GTest::gtest_main
-    Threads::Threads
+    ${CHUSPAPULSE_THREAD_LIBS}
 )
 gtest_discover_tests(test_metrics_integration)
 
@@ -262,6 +286,61 @@ target_link_libraries(test_health_integration PRIVATE
     httplib
     GTest::gtest
     GTest::gtest_main
-    Threads::Threads
+    ${CHUSPAPULSE_THREAD_LIBS}
 )
 gtest_discover_tests(test_health_integration)
+
+add_executable(test_bateria_collector
+    automatizados/unit/test_bateria_collector.cpp
+    ${PROJECT_SOURCE_DIR}/src/collectors/bateria/bateria_collector.cpp
+)
+target_include_directories(test_bateria_collector PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_bateria_collector PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+)
+gtest_discover_tests(test_bateria_collector)
+
+add_executable(test_ram_usage_unit
+    automatizados/unit/test_ram_usage.cpp
+    ${PROJECT_SOURCE_DIR}/src/collectors/memory/ram_usage.cpp
+)
+target_include_directories(test_ram_usage_unit PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_ram_usage_unit PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+)
+gtest_discover_tests(test_ram_usage_unit TEST_PREFIX "unit_")
+add_executable(test_net_usage
+    automatizados/unit/test_net_usage.cpp
+    ${PROJECT_SOURCE_DIR}/src/utils/logging/logger.cpp
+)
+target_include_directories(test_net_usage PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_net_usage PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+)
+gtest_discover_tests(test_net_usage)
+# test_cpu_usage compila el colector de CPU de Linux (lee /proc/stat), por lo
+# que no forma parte del build de Windows.
+if(NOT WIN32)
+    add_executable(test_cpu_usage
+        automatizados/unit/test_cpu_usage.cpp
+        ${PROJECT_SOURCE_DIR}/src/collectors/cpu/cpu_usage.cpp
+        ${PROJECT_SOURCE_DIR}/src/platform/linux/collector_cpu.cpp
+    )
+    target_include_directories(test_cpu_usage PRIVATE
+        ${PROJECT_SOURCE_DIR}/src
+    )
+    target_link_libraries(test_cpu_usage PRIVATE
+        GTest::gtest
+        GTest::gtest_main
+    )
+    gtest_discover_tests(test_cpu_usage)
+endif()

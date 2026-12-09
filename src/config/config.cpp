@@ -1,54 +1,72 @@
 #include "config.hpp"
 
 // toml++ = header-only, incluir una sola vez en la TU que lo necesite.
+#ifndef TOML_EXCEPTIONS
 #define TOML_EXCEPTIONS 1
+#endif
 #include <toml++/toml.hpp>
 
 #include <filesystem>
-#include <format>
 #include <string>
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include <cstdint>
 #include <cstdlib>
 
 namespace chuspapulse::config {
 
 namespace {
 
-/// Lee un valor escalar del nodo TOML; si no existe devuelve `porDefecto`.
 template <typename T>
-T leer(const toml::table& tabla,
-       std::string_view seccion,
-       std::string_view clave,
-       T porDefecto)
+T leer(toml::node_view<const toml::node> nodo, T porDefecto)
 {
-    if (auto* sec = tabla[seccion].as_table()) {
-        if (auto nodo = (*sec)[clave]) {
-            if (auto val = nodo.value<T>()) {
-                return *val;
-            }
-        }
-    }
-
-    return porDefecto;
+    return nodo.value<T>().value_or(porDefecto);
 }
 
-/// Sobrecarga sin sección (claves en la raíz del documento).
-template <typename T>
-T leer(const toml::table& tabla,
-       std::string_view clave,
-       T porDefecto)
+toml::node_view<const toml::node> preferir(
+    toml::node_view<const toml::node> nuevo,
+    toml::node_view<const toml::node> anterior)
 {
-    if (auto nodo = tabla[clave]) {
-        if (auto val = nodo.value<T>()) {
-            return *val;
-        }
-    }
-
-    return porDefecto;
+    return nuevo ? nuevo : anterior;
 }
 
+
+/// Convierte el intervalo de entorno validando antes de convertir.
+/// Rechaza "30s", "abc", "0", negativos y valores que desbordan.
+long long parsearIntervaloEnv(const std::string& texto)
+{
+    const bool soloDigitos =
+        !texto.empty() &&
+        texto.find_first_not_of("0123456789") == std::string::npos;
+
+    if (!soloDigitos) {
+        throw std::invalid_argument(
+            "Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '" +
+            texto + "' (debe ser un entero positivo de segundos)"
+        );
+    }
+
+    long long valor = 0;
+    try {
+        valor = std::stoll(texto);
+    }
+    catch (const std::out_of_range&) {
+        throw std::invalid_argument(
+            "Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '" +
+            texto + "' (fuera de rango)"
+        );
+    }
+
+    if (valor < 1) {
+        throw std::invalid_argument(
+            "Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '" +
+            texto + "' (debe ser mayor que 0)"
+        );
+    }
+
+    return valor;
+}
 
 /// Aplica variables de entorno con prioridad sobre TOML.
 void aplicarEnv(Config& cfg)
@@ -62,7 +80,7 @@ void aplicarEnv(Config& cfg)
     }
 
     if (const char* v = std::getenv("CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS")) {
-        cfg.sampler.intervalo_segundos = std::stoll(v);
+        cfg.sampler.intervalo_segundos = parsearIntervaloEnv(v);
     }
 
     if (const char* v = std::getenv("CHUSPAPULSE_STORAGE_RUTA_DB")) {
@@ -75,6 +93,21 @@ void aplicarEnv(Config& cfg)
 
     if (const char* v = std::getenv("CHUSPAPULSE_OUTPUT_FORMAT")) {
         cfg.output_format = v;
+    }
+}
+
+
+/// Valida que nivel_log sea uno de los niveles soportados.
+void validarNivelLog(const Config& cfg)
+{
+    if (cfg.nivel_log != "debug" &&
+        cfg.nivel_log != "info" &&
+        cfg.nivel_log != "warn" &&
+        cfg.nivel_log != "error") {
+
+        throw std::invalid_argument(
+            "Valor inválido para nivel_log: " + cfg.nivel_log
+        );
     }
 }
 
@@ -100,63 +133,60 @@ Config mapear(const toml::table& doc)
 {
     Config cfg;
 
-    // [servidor]
+    const auto http = doc["http"];
+    const auto servidor = doc["servidor"];
     cfg.servidor.host =
-        leer<std::string>(doc, "servidor", "host", cfg.servidor.host);
+        leer(preferir(http["host"], servidor["host"]), cfg.servidor.host);
 
     // El puerto se valida sobre el valor original del TOML, antes de
     // convertirlo a int (así 4294975376 no se trunca a 8080).
-    if (auto* sec = doc["servidor"].as_table()) {
-        if (auto nodo = (*sec)["puerto"]) {
-            auto valor = nodo.value_exact<int64_t>();
-            if (!valor) {
-                throw std::invalid_argument(
-                    "Valor inválido para puerto: debe ser un entero entre 1 y 65535"
-                );
-            }
-            if (*valor < 1 || *valor > 65535) {
-                throw std::invalid_argument(
-                    "Valor inválido para puerto: " + std::to_string(*valor) +
-                    " (debe estar entre 1 y 65535)"
-                );
-            }
-            cfg.servidor.puerto = static_cast<int>(*valor);
+    if (auto nodo = preferir(http["puerto"], servidor["puerto"])) {
+        auto valor = nodo.value_exact<std::int64_t>();
+        if (!valor) {
+            throw std::invalid_argument(
+                "Valor inválido para puerto: debe ser un entero entre 1 y 65535"
+            );
         }
+        if (*valor < 1 || *valor > 65535) {
+            throw std::invalid_argument(
+                "Valor inválido para puerto: " + std::to_string(*valor) +
+                " (debe estar entre 1 y 65535)"
+            );
+        }
+        cfg.servidor.puerto = static_cast<int>(*valor);
     }
 
 
     // [sampler]
     cfg.sampler.intervalo_segundos =
-        leer<int64_t>(doc, "sampler", "intervalo_segundos",
+        leer<std::int64_t>(doc["sampler"]["intervalo_segundos"],
                       cfg.sampler.intervalo_segundos);
 
 
     // [storage]
     cfg.storage.ruta_db =
-        leer<std::string>(doc, "storage", "ruta_db",
-                          cfg.storage.ruta_db);
+        leer(doc["storage"]["ruta_db"], cfg.storage.ruta_db);
 
-    // [umbrales]
+    const auto alertas = doc["alertas"];
+    const auto umbrales = doc["umbrales"];
     cfg.umbrales.cpu_max =
-        leer<double>(doc, "umbrales", "cpu_max", cfg.umbrales.cpu_max);
+        leer(preferir(alertas["cpu_max"], umbrales["cpu_max"]), cfg.umbrales.cpu_max);
 
     cfg.umbrales.ram_max =
-        leer<double>(doc, "umbrales", "ram_max", cfg.umbrales.ram_max);
+        leer(preferir(alertas["ram_max"], umbrales["ram_max"]), cfg.umbrales.ram_max);
 
     cfg.umbrales.disco_max =
-        leer<double>(doc, "umbrales", "disco_max", cfg.umbrales.disco_max);
+        leer(preferir(alertas["disco_max"], umbrales["disco_max"]), cfg.umbrales.disco_max);
 
 
 
-    // nivel_log (clave raíz)
+    const auto general = doc["general"];
     cfg.nivel_log =
-        leer<std::string>(doc, "nivel_log", cfg.nivel_log);
+        leer(preferir(general["nivel_log"], doc["nivel_log"]), cfg.nivel_log);
 
 
-    // output_format (clave raíz)
     cfg.output_format =
-        leer<std::string>(doc, "output_format",
-                          cfg.output_format);
+        leer(preferir(general["output_format"], doc["output_format"]), cfg.output_format);
 
 
     aplicarEnv(cfg);
@@ -172,10 +202,16 @@ Config cargar(const std::string& ruta)
     // Si el archivo no existe:
     // usar valores por defecto sin excepcion
     if (!std::filesystem::exists(ruta)) {
-        Config cfg = porDefecto();
-        aplicarEnv(cfg);
-        validarOutputFormat(cfg);
-        return cfg;
+        try {
+            Config cfg = porDefecto();
+            aplicarEnv(cfg);
+            validarNivelLog(cfg);
+            validarOutputFormat(cfg);
+            return cfg;
+        }
+        catch (const std::invalid_argument& e) {
+            throw ErrorConfig(e.what());
+        }
     }
 
 
@@ -186,15 +222,7 @@ Config cargar(const std::string& ruta)
 
 
         // Validar nivel_log
-        if (cfg.nivel_log != "debug" &&
-            cfg.nivel_log != "info" &&
-            cfg.nivel_log != "warn" &&
-            cfg.nivel_log != "error") {
-
-            throw std::invalid_argument(
-                "Valor inválido para nivel_log: " + cfg.nivel_log
-            );
-        }
+        validarNivelLog(cfg);
 
 
         // Validar output_format
@@ -253,9 +281,9 @@ Config cargar(const std::string& ruta)
         );
 
     }
-    catch (const std::invalid_argument&) {
+    catch (const std::invalid_argument& e) {
 
-        throw;
+        throw ErrorConfig(e.what());
 
     }
     catch (const std::exception& e) {
@@ -347,6 +375,14 @@ std::vector<std::string> camposModificados(const Config& antes,
         campos.push_back("output_format");
 
     return campos;
+}
+
+std::string resolverFormatoOnce(const Config& cfg,
+                                bool format_explicito,
+                                const std::string& format_cli)
+{
+    // --format tiene prioridad; si no se pasó, se usa output_format de la config.
+    return format_explicito ? format_cli : cfg.output_format;
 }
 
 } // namespace chuspapulse::config

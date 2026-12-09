@@ -1,23 +1,27 @@
 # Guía de Logging Estructurado en JSON
 
+> ⚠️ **Función prevista; no implementada.** La clave `log_formato` no se lee en la versión actual de ChuspaPulse: el agente no emite logs en JSON. Este documento describe el diseño previsto y los ejemplos de configuración no funcionan todavía. Estado: [roadmap](roadmap.md#funciones-previstas-no-implementadas).
+
 ## Descripción
 
-ChuspaPulse soporta un modo de logging estructurado en JSON como alternativa al texto plano. Este modo facilita la integración con agregadores de logs externos como **Loki** o **Filebeat**, ya que cada línea de log es un objeto JSON parseable.
+ChuspaPulse soportaría un modo de logging estructurado en JSON como alternativa al texto plano. Este modo facilitaría la integración con agregadores de logs externos como **Loki** o **Filebeat**, ya que cada línea de log sería un objeto JSON parseable.
 
 ---
 
-## Configuración en ChuspaPulse.toml
+## Configuración en ChuspaPulse.toml (prevista)
 
-Para activar el logging estructurado, agrega la opción `log_formato` en el archivo `ChuspaPulse.toml`:
+Para activar el logging estructurado, se agregaría la opción `log_formato` en el archivo `ChuspaPulse.toml`.
 
-```toml
+Ejemplo del diseño previsto (aún no funciona):
+
+```text
 [storage]
 ruta_db = "ChuspaPulse.db"
 nivel_log = "info"
 log_formato = "json"
 ```
 
-Los valores posibles para `log_formato` son:
+Los valores previstos para `log_formato` serían:
 
 | Valor | Descripción |
 |-------|-------------|
@@ -26,9 +30,9 @@ Los valores posibles para `log_formato` son:
 
 ---
 
-## Esquema del objeto JSON emitido
+## Esquema del objeto JSON (previsto)
 
-Cada línea de log en modo JSON tiene el siguiente esquema:
+Cada línea de log en modo JSON tendría el siguiente esquema:
 
 ```json
 {
@@ -54,7 +58,7 @@ Cada línea de log en modo JSON tiene el siguiente esquema:
 
 ---
 
-## Ejemplos de salida
+## Ejemplos de salida (ilustrativos)
 
 ### Nivel info — muestreo completado
 
@@ -76,7 +80,9 @@ Cada línea de log en modo JSON tiene el siguiente esquema:
 
 ---
 
-## Integración con agregadores de logs
+## Integración con agregadores de logs (prevista)
+
+Las siguientes configuraciones solo serían útiles cuando ChuspaPulse emita logs en JSON; con la versión actual no encontrarían ese formato.
 
 ### Loki (con Promtail)
 
@@ -126,6 +132,6 @@ output.elasticsearch:
 
 ## Notas
 
-- El log en modo JSON se escribe una línea por evento (NDJSON).
-- Si `log_formato` no está definido, ChuspaPulse usa texto plano por defecto.
-- El nivel de log se controla con `nivel_log` en `ChuspaPulse.toml`.
+- El log en modo JSON se escribiría una línea por evento (NDJSON).
+- Si `log_formato` no estuviera definido, ChuspaPulse usaría texto plano por defecto.
+- El nivel de log se controla con `nivel_log` en `ChuspaPulse.toml`.

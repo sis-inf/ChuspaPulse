@@ -1,12 +1,14 @@
 # Configuración HTTPS/TLS
 
-Este documento describe cómo generar un certificado autofirmado para pruebas locales, un ejemplo de configuración de HTTPS/TLS en `ChuspaPulse.toml` y recomendaciones para el uso de certificados en entornos de producción.
+> ⚠️ **Función prevista; no implementada.** Las claves `tls_cert_path` y `tls_key_path` no se leen en la versión actual de ChuspaPulse: el servidor atiende solo HTTP plano. Este documento describe la configuración prevista y los ejemplos de configuración no funcionan todavía. Estado: [roadmap](roadmap.md#funciones-previstas-no-implementadas).
+
+Este documento describe el diseño previsto: cómo generar un certificado autofirmado para pruebas locales, un ejemplo de configuración de HTTPS/TLS en `ChuspaPulse.toml` y recomendaciones para el uso de certificados en entornos de producción.
 
 ---
 
 ## 1. Generar un certificado autofirmado para pruebas locales
 
-Para realizar pruebas locales puede utilizar un certificado autofirmado generado con **OpenSSL**.
+Para realizar pruebas locales puede utilizar un certificado autofirmado generado con **OpenSSL**. Este paso es independiente de ChuspaPulse y aún no puede usarse con el agente.
 
 Ejecute el siguiente comando:
 
@@ -29,13 +31,13 @@ Este comando genera los siguientes archivos:
 
 ---
 
-## 2. Configurar HTTPS/TLS en `ChuspaPulse.toml`
+## 2. Configurar HTTPS/TLS en `ChuspaPulse.toml` (prevista)
 
-Una vez disponibles el certificado y la clave privada, configure las rutas correspondientes en el archivo `ChuspaPulse.toml`.
+Una vez implementada la función, se configurarían las rutas del certificado y la clave privada en el archivo `ChuspaPulse.toml`.
 
-Ejemplo de configuración:
+Ejemplo del diseño previsto (aún no funciona):
 
-```toml
+```text
 [servidor]
 host = "0.0.0.0"
 puerto = 8080
@@ -44,11 +46,13 @@ tls_cert_path = "/ruta/al/certificado/cert.pem"
 tls_key_path = "/ruta/a/la/clave/key.pem"
 ```
 
-> **Nota:** Sustituya las rutas de ejemplo por la ubicación real del certificado y la clave privada en su sistema.
+> **Nota:** Se sustituirían las rutas de ejemplo por la ubicación real del certificado y la clave privada en el sistema.
 
 ---
 
 ## 3. Recomendaciones para entornos de producción
+
+Mientras TLS no esté implementado en ChuspaPulse, la forma de cifrar el tráfico es terminar TLS en un proxy reverso colocado delante del agente.
 
 Para entornos de producción se recomienda utilizar certificados emitidos por una autoridad de certificación confiable.
 
