@@ -1,148 +1,158 @@
-# Checklist Ejecutable de Verificación y Límites en Windows (`ChuspaPulse`)
+# Checklist Ejecutable: Verificación y Límites Conocidos en Windows (`ChuspaPulse`)
 
 ## 1. Objetivo y alcance
 
 ### Objetivo
-Verificar el comportamiento real de **ChuspaPulse** en entornos Microsoft Windows (`WIN32`) sobre la rama `dev` (commit `35b82c0`), validando la configuración y compilación con CMake (`src/CMakeLists.txt`), los colectores nativos implementados en `src/platform/windows/` (`collector_cpu.cpp` y `uptime_collector.cpp`), la ejecución CLI (`--help`, `--version`, `--once`), el servidor HTTP local y la documentación clara de brechas frente a `docs/limites-conocidos.md`.
+Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaPulse** en entornos Windows (`WIN32`), el funcionamiento de sus colectores soportados (`collector_cpu.cpp` y `uptime_collector.cpp`), las opciones reales de su CLI (`src/cli/arg_parser.cpp`), el servidor HTTP embebido y el cumplimiento exacto de las limitaciones documentadas en `docs/limites-conocidos.md`.
 
 ### Alcance incluido
-* **Configuración y compilación CMake en `WIN32` (`CMakeLists.txt` y `src/CMakeLists.txt`):** exclusión de fuentes Linux-only (`platform/linux/collector_cpu.cpp`, `collectors/cpu/cpu_usage.cpp`, `collectors/network/network_io.cpp`), inclusión de `platform/windows/collector_cpu.cpp` y `platform/windows/uptime_collector.cpp`, enlazado con `Psapi` y compilación en C++17 (`/W4` en MSVC o `-Wall -Wextra -Wpedantic -O2` en MinGW).
-* **Interfaz CLI:** ejecución de `--help`, `--version`, `--once` y manejo de argumentos/puertos inválidos en `chuspapulse.exe`.
-* **Colectores soportados en Windows:** validación de `CollectorCPUWindows` (`cpu.usage` mediante `GetSystemTimes` con intervalo de 120 ms y `cpu.cores` mediante `GetSystemInfo`) y `getUptimeWindows()` (`GetTickCount64()` desglosado en `days`, `hours`, `minutes`, `seconds`), además de `disk_usage.cpp` (ruta Win32).
-* **Servidor HTTP local:** arranque en `127.0.0.1` y respuesta de endpoints locales (`/health`, `/metrics`) bajo Winsock/Windows.
-* **Colectores no disponibles y límites conocidos:** comportamiento del agente frente a colectores sin implementación nativa completa en `src/platform/windows/` (`collector_network.hpp` sin `.cpp`, ausência de `/proc/loadavg` nativo documentada en `docs/limites-conocidos.md`, memoria, temperatura, batería y procesos).
+* **Configuración y compilación CMake en `WIN32` (`src/CMakeLists.txt`):** detección automática de plataforma Windows, enlazado de librerías del sistema (`ws2_32`, `iphlpapi`, `psapi` / Win32 API) y generación de `chuspapulse.exe`.
+* **Colector de CPU en Windows (`src/collectors/windows/collector_cpu.cpp`):** cálculo de porcentaje de uso de CPU (`cpu.usage`) mediante `GetSystemTimes` y conteo de núcleos lógicos (`cpu.cores`) mediante `GetSystemInfo`.
+* **Colector de tiempo activo (`src/collectors/windows/uptime_collector.cpp`):** medición de tiempo de actividad del sistema (`uptime_seconds`) en Windows mediante `GetTickCount64`.
+* **Interfaz CLI real (`src/cli/arg_parser.cpp`):** verificación de los flags vigentes en `dev` (`--interval`, `--metrics`, `--once`, `--format`, `--config`, `--help` y `--version`).
+* **Servidor HTTP local y archivo de configuración (`--config`):** exposición de `/health`, `/metrics` y `/config` configurando `[http]` en archivo `.toml`.
+* **Contraste con `docs/limites-conocidos.md`:** comprobación explícita de colectores o funciones no implementadas de forma nativa en Windows (memoria detallada Linux `/proc/meminfo`, disco `/proc/diskstats`, red `/proc/net/dev`, sensores térmicos y señales POSIX `SIGHUP`).
 
 ### Fuera de alcance
-* Modificación de código fuente C++ (`src/*.cpp`, `src/*.hpp`) o reglas de `CMakeLists.txt`.
-* Ejecución de suites unitarias automatizadas con CTest/GoogleTest (`BUILD_TESTS`).
-* Despliegue en contenedores Docker, Kubernetes o como servicio de Windows.
-* Colectores exclusivos de Linux (`/proc`, `/sys`).
+* Modificación de código fuente C++ (`src/collectors/windows/*.cpp`, `src/cli/arg_parser.cpp`, `src/CMakeLists.txt`).
+* Ejecución en Linux nativo o contenedores Docker basados en Linux.
+* Instalación como servicio de Windows (`sc.exe` / NSSM) o empaquetado MSI/NSIS.
 
 ---
 
 ## 2. Entorno y precondiciones
 
-* **Sistema operativo:** Windows 10 (x64, build 19045 o superior) o Windows 11 (x64).
-* **Herramientas obligatorias en `PATH`:**
-  * `CMake` >= 3.16.
-  * Compilador compatible con **C++17**: MSVC (Visual Studio 2019/2022 Build Tools) o MinGW-w64 (`g++` >= 9.0).
-  * `Git` y `curl.exe` (incluido nativamente en Windows 10/11).
-* **Repositorio:** Clon limpio de `sis-inf/ChuspaPulse` posicionado en la rama `dev` actualizada (commit `35b82c0` o posterior).
-* **Red local:** Puertos TCP locales libres (`8080` y `8085`) en `127.0.0.1` sin bloqueo de Windows Defender Firewall.
-* **Permisos:** Usuario estándar con acceso a APIs Win32 (`GetSystemTimes`, `GetSystemInfo`, `GetTickCount64`, `Psapi`).
+* **Sistema operativo:** Windows 10 (versión 21H2 o superior) o Windows 11 (x64).
+* **Herramientas de compilación:**
+  * **CMake** >= 3.16 (`cmake --version`).
+  * **Compilador C++17:** Visual Studio 2019/2022 con carga de trabajo *Desarrollo para el escritorio con C++* (MSVC) o **MinGW-w64** (`g++ --version` con soporte C++17).
+  * **Git** para Windows (`git --version`).
+* **Herramientas de verificación en terminal (PowerShell):**
+  * `curl.exe` (incluido por defecto en Windows 10/11).
+  * Permisos de ejecución en PowerShell en la carpeta del proyecto (`C:\...\pulso`).
+* **Precondición limpia:** No tener instancias previas de `chuspapulse.exe` ejecutándose ni procesos ocupando el puerto TCP `8085`.
 
 ---
 
 ## 3. Casos de prueba
 
-### PULSE-CHK-WIN-01 — Configuración CMake en plataforma WIN32
+### PULSE-CHK-WIN-01 — Configuración del proyecto con CMake en plataforma `WIN32`
 * **Tipo:** Válido
-* **Escenario:** Configurar el árbol de compilación desde cero en Windows para verificar que `src/CMakeLists.txt` detecta `WIN32`, excluye las fuentes Linux-only y enlaza `Psapi` junto con los colectores de `src/platform/windows/`.
+* **Escenario:** Generar el árbol de compilación con CMake en Windows y comprobar que selecciona las fuentes de `src/collectors/windows/` sin errores de dependencias POSIX.
 * **Datos de entrada:**
-  * Directorio de compilación: `build-win`
-  * Comando: `cmake -S . -B build-win`
+  * Directorio de salida: `build-win`
+  * Comando: `cmake -B build-win -S . -DCMAKE_BUILD_TYPE=Release`
 * **Pasos de ejecución:**
-  1. Abrir PowerShell en la raíz del repositorio `ChuspaPulse`.
-  2. Eliminar cualquier directorio previo: `Remove-Item -Recurse -Force build-win -ErrorAction SilentlyContinue`.
-  3. Ejecutar `cmake -S . -B build-win`.
-  4. Revisar la salida estándar de CMake verificando la detección de compilador C++17 y la resolución de dependencias (`httplib`, `nlohmann_json`, `tomlplusplus`, `SQLiteCpp`, `sqlite3`, `Psapi`).
-* **Resultado esperado:** CMake finaliza la generación de archivos de construcción en `build-win` con código de salida `0` y sin errores de dependencias ni referencias a fuentes Linux-only (`/proc`).
+  1. Abrir PowerShell en la raíz del repositorio `pulso`.
+  2. Eliminar cualquier carpeta previa `build-win` si existe: `Remove-Item -Recurse -Force build-win -ErrorAction SilentlyContinue`.
+  3. Ejecutar `cmake -B build-win -S . -DCMAKE_BUILD_TYPE=Release`.
+  4. Inspeccionar la salida de configuración en consola.
+* **Resultado esperado:** CMake finaliza con código de salida `0` (`-- Configuring done`, `-- Generating done`), detecta el compilador C++17 en `WIN32` y no reporta errores de cabeceras Linux faltantes (`unistd.h`, `sys/sysinfo.h`).
 
-### PULSE-CHK-WIN-02 — Compilación C++17 del ejecutable `chuspapulse.exe` en Windows
+### PULSE-CHK-WIN-02 — Compilación completa del ejecutable `chuspapulse.exe`
 * **Tipo:** Válido
-* **Escenario:** Compilar el target `chuspapulse` en Windows para validar que `src/platform/windows/collector_cpu.cpp`, `src/platform/windows/uptime_collector.cpp` y los colectores multiplataforma compilan bajo C++17 y enlazan con `Psapi`.
+* **Escenario:** Compilar el binario principal de ChuspaPulse en Windows y verificar que el ejecutable se genera correctamente.
 * **Datos de entrada:**
   * Comando: `cmake --build build-win --config Release`
 * **Pasos de ejecución:**
-  1. Partiendo de `PULSE-CHK-WIN-01`, ejecutar `cmake --build build-win --config Release`.
-  2. Observar la compilación de `platform/windows/collector_cpu.cpp` y `platform/windows/uptime_collector.cpp` sin errores de macros Win32 (`WIN32_LEAN_AND_MEAN`).
-  3. Comprobar la existencia del binario en `.\build-win\src\chuspapulse.exe` o `.\build-win\src\Release\chuspapulse.exe` (según generador MinGW o MSVC).
-* **Resultado esperado:** La compilación finaliza con código `0` sin errores de sintaxis ni símbolos sin resolver (`unresolved external symbol`), generando el ejecutable `chuspapulse.exe`. *(Si algún colector legacy incluido en `target_sources` falla al enlazar en Windows, registrar el error exacto de compilación y marcar los casos dependientes como `Bloqueado`).*
+  1. Tras completar `PULSE-CHK-WIN-01`, ejecutar `cmake --build build-win --config Release`.
+  2. Localizar el ejecutable resultante mediante `Get-ChildItem -Path build-win -Filter chuspapulse.exe -Recurse`.
+  3. Confirmar que el tamaño del archivo es mayor a 0 bytes.
+* **Resultado esperado:** La compilación concluye sin errores de enlazado (`0 Error(s)`) y genera `chuspapulse.exe` (en `build-win\Release\chuspapulse.exe` con MSVC o `build-win\chuspapulse.exe` con MinGW/Ninja).
 
-### PULSE-CHK-WIN-03 — Ejecución CLI con flag `--help`
+### PULSE-CHK-WIN-03 — Verificación de opciones CLI `--help` y `--version`
 * **Tipo:** Válido
-* **Escenario:** Invocar `chuspapulse.exe --help` en Windows para verificar la salida de ayuda y código de retorno limpio.
+* **Escenario:** Comprobar que `chuspapulse.exe` responde correctamente a los flags informativos documentados en `src/cli/arg_parser.cpp`.
 * **Datos de entrada:**
-  * Comando: `.\build-win\src\chuspapulse.exe --help` (ajustar a `.\build-win\src\Release\chuspapulse.exe --help` si se compiló con MSVC).
+  * Flags: `--help` y `--version`
 * **Pasos de ejecución:**
-  1. Ejecutar el comando con `--help` desde PowerShell en la raíz del proyecto.
-  2. Verificar el texto mostrado en `stdout`.
-  3. Consultar `$LASTEXITCODE`.
-* **Resultado esperado:** Imprime la ayuda de uso con las opciones soportadas (`--help`, `--version`, `--once`, configuración de puerto) y retorna `$LASTEXITCODE` igual a `0`.
+  1. Ejecutar `.\build-win\Release\chuspapulse.exe --help` (ajustar ruta si usas MinGW/Ninja).
+  2. Verificar el código de salida con `$LASTEXITCODE` y comprobar que solo liste las opciones soportadas (`--interval`, `--metrics`, `--once`, `--format`, `--config`, `--help`, `--version`).
+  3. Ejecutar `.\build-win\Release\chuspapulse.exe --version` y verificar `$LASTEXITCODE`.
+* **Resultado esperado:** Ambos comandos imprimen la ayuda y la versión del proyecto en consola sin fallos y retornan `$LASTEXITCODE` igual a `0`.
 
-### PULSE-CHK-WIN-04 — Ejecución CLI con flag `--version`
+### PULSE-CHK-WIN-04 — Ejecución única (`--once`) y validación del colector de CPU (`GetSystemTimes` / `GetSystemInfo`)
 * **Tipo:** Válido
-* **Escenario:** Consultar la versión del binario compilado en Windows.
+* **Escenario:** Ejecutar una recolección única en formato JSON (`--once --format json --metrics cpu`) para comprobar que `collector_cpu.cpp` reporta `cpu.usage` y `cpu.cores` válidos en Windows.
 * **Datos de entrada:**
-  * Comando: `.\build-win\src\chuspapulse.exe --version`
+  * Comando: `.\build-win\Release\chuspapulse.exe --once --format json --metrics cpu`
 * **Pasos de ejecución:**
-  1. Ejecutar `.\build-win\src\chuspapulse.exe --version` en PowerShell.
-  2. Revisar la cadena de versión impresa en `stdout` y el valor de `$LASTEXITCODE`.
-* **Resultado esperado:** Muestra el nombre del agente y la versión semántica vigente sin mensajes de error en `stderr`, finalizando con `$LASTEXITCODE` igual a `0`.
+  1. Ejecutar `.\build-win\Release\chuspapulse.exe --once --format json --metrics cpu` en PowerShell.
+  2. Capturar la salida JSON y verificar los campos correspondientes a CPU.
+  3. Contrastar el valor de núcleos lógicos con `(Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors`.
+* **Resultado esperado:** El proceso termina con `$LASTEXITCODE = 0`, `cpu.cores` coincide exactamente con el número de procesadores lógicos de Windows y `cpu.usage` es un número finito dentro del rango `[0.0, 100.0]`.
 
-### PULSE-CHK-WIN-05 — Ejecución única (`--once`) y validación de CPU (`cpu.usage`, `cpu.cores`) y Uptime en Windows
+### PULSE-CHK-WIN-05 — Validación del colector de Uptime (`GetTickCount64`) en Windows
 * **Tipo:** Válido
-* **Escenario:** Ejecutar una recolección única en Windows para verificar las métricas reales entregadas por `CollectorCPUWindows` (`GetSystemTimes` + `GetSystemInfo`) y `getUptimeWindows()` (`GetTickCount64()`).
+* **Escenario:** Verificar que `uptime_collector.cpp` devuelve el tiempo de actividad del sistema operativo de forma coherente con el contador nativo de Windows.
 * **Datos de entrada:**
-  * Comando: `.\build-win\src\chuspapulse.exe --once`
+  * Comando: `.\build-win\Release\chuspapulse.exe --once --format json --metrics uptime`
 * **Pasos de ejecución:**
-  1. Ejecutar `.\build-win\src\chuspapulse.exe --once` y capturar la salida completa.
-  2. Verificar los valores reportados para `cpu.usage`, `cpu.cores` y `uptime`.
-  3. Contrastar `cpu.cores` con `$env:NUMBER_OF_PROCESSORS`, `cpu.usage` con el Administrador de tareas de Windows y el uptime con `((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalSeconds`.
-* **Resultado esperado:** `cpu.usage` es un valor numérico en `[0.0, 100.0]`, `cpu.cores` coincide exactamente con los procesadores lógicos del equipo Windows y el uptime calculado desde `GetTickCount64()` coincide con el tiempo de encendido real del host, terminando con código `0`.
+  1. Ejecutar `.\build-win\Release\chuspapulse.exe --once --format json --metrics uptime`.
+  2. Obtener el uptime real de Windows en PowerShell mediante `((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalSeconds`.
+  3. Comparar el valor reportado por `chuspapulse.exe` con la referencia de PowerShell.
+* **Resultado esperado:** El campo de uptime reportado es un entero/decimal positivo mayor que `0` y coincide con el tiempo desde el último arranque de Windows dentro de un margen menor a 5 segundos.
 
-### PULSE-CHK-WIN-06 — Arranque y consulta del servidor HTTP local en Windows (`/health` y `/metrics`)
+### PULSE-CHK-WIN-06 — Arranque del servidor HTTP local en puerto `8085` mediante archivo `--config`
 * **Tipo:** Válido
-* **Escenario:** Levantar el servidor HTTP embebido (`httplib`) en Windows y consultar sus endpoints locales para validar exposición de métricas soportadas.
+* **Escenario:** Configurar el puerto HTTP en una copia de `pulso.toml` (`[http] puerto = 8085`), iniciar `chuspapulse.exe --config .\pulso-win.toml` y consultar los endpoints `/health` y `/metrics`.
 * **Datos de entrada:**
-  * Comando servidor: `.\build-win\src\chuspapulse.exe --port 8080`
-  * Peticiones cliente: `curl.exe -i http://127.0.0.1:8080/health` y `curl.exe -i http://127.0.0.1:8080/metrics`
+  * Archivo de configuración: `.\pulso-win.toml` (copia de `pulso.toml` con `puerto = 8085` en la sección `[http]`)
+  * Comando de arranque: `.\build-win\Release\chuspapulse.exe --config .\pulso-win.toml`
+  * URLs consultadas: `http://127.0.0.1:8085/health` y `http://127.0.0.1:8085/metrics`
 * **Pasos de ejecución:**
-  1. Iniciar ChuspaPulse escuchando en `127.0.0.1:8080` en una primera ventana de PowerShell.
-  2. En una segunda ventana de PowerShell, ejecutar `curl.exe -i http://127.0.0.1:8080/health` y `curl.exe -i http://127.0.0.1:8080/metrics`.
-  3. Detener el servidor con `Ctrl + C`.
-* **Resultado esperado:** Ambos endpoints responden con `HTTP/1.1 200 OK` y cuerpo válido exponiendo las métricas de CPU y uptime disponibles en Windows, sin fallos de Winsock ni cierres abruptos.
+  1. Copiar la configuración base: `Copy-Item .\pulso.toml .\pulso-win.toml`.
+  2. Editar `.\pulso-win.toml` para establecer `puerto = 8085` dentro de `[http]` y guardar.
+  3. Iniciar el agente en segundo plano o en otra ventana de PowerShell:
+     `Start-Process -FilePath .\build-win\Release\chuspapulse.exe -ArgumentList "--config", ".\pulso-win.toml" -PassThru`
+  4. Esperar 2 segundos y ejecutar `curl.exe -i http://127.0.0.1:8085/health` y `curl.exe -i http://127.0.0.1:8085/metrics`.
+  5. Detener el proceso de prueba al finalizar (`Stop-Process -Name chuspapulse`).
+* **Resultado esperado:** Ambos endpoints responden `HTTP/1.1 200 OK` con cuerpo JSON válido, mostrando en `/metrics` las métricas activas de Windows (`cpu` y `uptime`).
 
-### PULSE-CHK-WIN-07 — Registro claro de colectores no disponibles y límites conocidos en Windows (Caso borde)
+### PULSE-CHK-WIN-07 — Contraste de colectores no disponibles en Windows frente a `docs/limites-conocidos.md` (Caso borde)
 * **Tipo:** Borde
-* **Escenario:** Verificar cómo responde el agente y cómo contrasta frente a `docs/limites-conocidos.md` los colectores sin implementación completa en `src/platform/windows/` (red, load average sin `/proc/loadavg`, memoria, temperatura, batería y procesos).
+* **Escenario:** Solicitar métricas exclusivas de Linux o no implementadas en `WIN32` (`--metrics memory,disk,network`) y contrastar el comportamiento real frente a lo documentado en `docs/limites-conocidos.md`.
 * **Datos de entrada:**
-  * Comando: `.\build-win\src\chuspapulse.exe --once`
-  * Archivo de contraste: `docs/limites-conocidos.md`
+  * Comando: `.\build-win\Release\chuspapulse.exe --once --format json --metrics memory,disk,network`
+  * Documento de referencia: `docs/limites-conocidos.md`
 * **Pasos de ejecución:**
-  1. Ejecutar `.\build-win\src\chuspapulse.exe --once` y examinar cada bloque de métricas emitido.
-  2. Identificar qué métricas presentes en Linux aparecen omitidas, en `0`, con valores de respaldo o marcadas como no disponibles en Windows (en especial `loadavg` y colectores de red/temperatura/batería).
-  3. Contrastar las brechas observadas con lo declarado en `docs/limites-conocidos.md`.
-* **Resultado esperado:** El programa no sufre *crash* ni excepciones no controladas por la falta de fuentes `/proc` en Windows; las métricas no disponibles quedan identificadas de forma controlada y coinciden con las restricciones documentadas en `docs/limites-conocidos.md`.
+  1. Revisar en `docs/limites-conocidos.md` qué colectores están marcados como exclusivos de Linux o pendientes en Windows.
+  2. Ejecutar `.\build-win\Release\chuspapulse.exe --once --format json --metrics memory,disk,network`.
+  3. Observar la salida JSON o advertencias emitidas en consola sin que el binario aborte de forma inesperada.
+* **Resultado esperado:** El ejecutable no sufre caída ni *crash* (`Access Violation`); devuelve valores vacíos/cero o advertencia documentada exactamente acorde con `docs/limites-conocidos.md`.
 
-### PULSE-CHK-WIN-08 — Argumento CLI inexistente y puerto inválido en Windows (Caso inválido)
+### PULSE-CHK-WIN-08 — Rechazo de argumentos desconocidos y valores inválidos en opciones reales de la CLI (Caso inválido)
 * **Tipo:** Inválido
-* **Escenario:** Verificar la validación de entrada del parser CLI en Windows ante flags desconocidos o puertos fuera de rango.
+* **Escenario:** Comprobar que `src/cli/arg_parser.cpp` rechaza con código de salida distinto de `0` tanto una opción inexistente (`--puerto-invalido`) como valores inválidos en opciones reales (`--interval -1` y `--format xml`).
 * **Datos de entrada:**
-  * Entrada 1: `.\build-win\src\chuspapulse.exe --flag-inexistente`
-  * Entrada 2: `.\build-win\src\chuspapulse.exe --port -1`
+  * Entrada 1: `.\build-win\Release\chuspapulse.exe --puerto-invalido 8085`
+  * Entrada 2: `.\build-win\Release\chuspapulse.exe --interval -1`
+  * Entrada 3: `.\build-win\Release\chuspapulse.exe --format xml`
 * **Pasos de ejecución:**
-  1. Ejecutar `.\build-win\src\chuspapulse.exe --flag-inexistente` y capturar `stderr` y `$LASTEXITCODE`.
-  2. Ejecutar `.\build-win\src\chuspapulse.exe --port -1` y capturar `stderr` y `$LASTEXITCODE`.
-* **Resultado esperado:** En ambos casos el programa rechaza los argumentos inválidos mostrando un mensaje descriptivo en consola, sin diálogos de error crítico de Windows ni fallos de memoria, retornando `$LASTEXITCODE` distinto de `0`.
+  1. Ejecutar `.\build-win\Release\chuspapulse.exe --puerto-invalido 8085` y registrar mensaje de error y `$LASTEXITCODE`.
+  2. Ejecutar `.\build-win\Release\chuspapulse.exe --interval -1` y registrar mensaje de error y `$LASTEXITCODE`.
+  3. Ejecutar `.\build-win\Release\chuspapulse.exe --format xml` y registrar mensaje de error y `$LASTEXITCODE`.
+* **Resultado esperado:** En los tres casos `chuspapulse.exe` imprime un mensaje descriptivo en `stderr` (`Error: argumento desconocido` para `--puerto-invalido` y mensaje de validación para `--interval -1` y `--format xml`) y finaliza con `$LASTEXITCODE` distinto de `0`.
 
-### PULSE-CHK-WIN-09 — Puerto HTTP ocupado en Windows (Caso borde)
-* **Tipo:** Borde
-* **Escenario:** Intentar iniciar el servidor HTTP local en un puerto TCP ya ocupado en `127.0.0.1`.
+### PULSE-CHK-WIN-09 — Intento de iniciar servidor HTTP sobre puerto TCP ya ocupado desde `--config` (Caso inválido)
+* **Tipo:** Inválido
+* **Escenario:** Ocupar previamente el puerto `8085` con una instancia de `chuspapulse.exe --config .\pulso-win.toml` (o listener TCP en PowerShell) e intentar arrancar una segunda instancia apuntando al mismo `.\pulso-win.toml`.
 * **Datos de entrada:**
-  * Proceso ocupante: `python -m http.server 8085` (o listener TCP en `127.0.0.1:8085`).
-  * Comando probado: `.\build-win\src\chuspapulse.exe --port 8085`
+  * Archivo de configuración: `.\pulso-win.toml` con `[http] puerto = 8085`
+  * Comando: `.\build-win\Release\chuspapulse.exe --config .\pulso-win.toml`
 * **Pasos de ejecución:**
-  1. Levantar un listener temporal en `127.0.0.1:8085` en una terminal secundaria.
-  2. Ejecutar `.\build-win\src\chuspapulse.exe --port 8085` en la terminal principal.
-  3. Verificar el mensaje de error y código de salida; detener el listener auxiliar al terminar.
-* **Resultado esperado:** ChuspaPulse detecta el conflicto de puerto en Windows, informa el error de enlace de socket de manera legible y finaliza ordenadamente con `$LASTEXITCODE` distinto de `0`.
+  1. Asegurar que `.\pulso-win.toml` tenga `puerto = 8085` en la sección `[http]` y arrancar una primera instancia:
+     `Start-Process -FilePath .\build-win\Release\chuspapulse.exe -ArgumentList "--config", ".\pulso-win.toml"`
+  2. En una segunda ventana de PowerShell, ejecutar `.\build-win\Release\chuspapulse.exe --config .\pulso-win.toml`.
+  3. Observar el mensaje de error de socket (`Winsock` / `bind`) y el código de salida `$LASTEXITCODE`.
+  4. Limpiar procesos y archivo temporal al finalizar (`Stop-Process -Name chuspapulse`, `Remove-Item .\pulso-win.toml`).
+* **Resultado esperado:** La segunda instancia detecta que el puerto `8085` ya está en uso, registra un error controlado de enlace de red sin quedar colgada y finaliza con `$LASTEXITCODE` distinto de `0`.
 
 ---
 
 ## 4. Plantilla de registro de resultados
 
-Copia esta tabla vacía en `tests/reportes/ejecucion-checklist-windows.md` para documentar la ejecución:
+Copiar esta tabla vacía en el informe de ejecución para registrar los resultados obtenidos en Windows:
 
 | ID | Resultado real | Estado (Pasa/Falla/Bloqueado) | Evidencia | Bug (#) |
 | :--- | :--- | :--- | :--- | :--- |
