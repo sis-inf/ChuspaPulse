@@ -16,12 +16,59 @@ Al terminar sabrás:
 **Requisitos previos**
 
 - ChuspaPulse compilado y funcionando (ver el [capítulo 1](../01-instalacion-linux-windows-docker/README.md) y el [capítulo 2](../02-primeros-pasos-y-modo-once/README.md)).
-- Una terminal en Linux, en WSL o dentro de Docker. La recarga con `SIGHUP` no existe en Windows nativo.
+- Docker instalado y en marcha (los ejemplos de este capítulo usan Docker) o, si prefieres no usarlo, ChuspaPulse compilado en Linux o WSL. La recarga con `SIGHUP` no existe en Windows nativo.
+- La imagen `chuspapulse:latest`, que se construye con el `Dockerfile` del repositorio.
 - Un editor de texto y `curl` instalado.
 
 > **Nota:** los valores de los ejemplos (puertos, horas, números de proceso) son de una prueba concreta. En tu equipo serán distintos.
 
 ## Explicación detallada paso a paso
+
+### Antes de empezar: cómo se ejecutan los ejemplos de este capítulo
+
+Todos los ejemplos y capturas usan un contenedor de Docker llamado `pulse-config`, que lee su configuración de un archivo `pulso.toml` guardado en una carpeta de tu equipo (`~/cfg-prueba` en los ejemplos).
+
+1. Crea la carpeta de trabajo y entra en ella:
+
+```bash
+mkdir -p ~/cfg-prueba
+cd ~/cfg-prueba
+```
+
+2. Crea el archivo `pulso.toml` (su contenido está en el paso 2).
+3. Arranca el contenedor. En Linux, macOS o WSL:
+
+```bash
+docker run -d --name pulse-config -p 8081:8081 -v "$(pwd):/etc/pulso" chuspapulse:latest --config /etc/pulso/pulso.toml
+```
+
+En Git Bash de Windows, usa este comando equivalente (evita que Git Bash cambie la ruta `/etc/pulso`):
+
+```bash
+MSYS_NO_PATHCONV=1 docker run -d --name pulse-config -p 8081:8081 -v "$(pwd -W):/etc/pulso" chuspapulse:latest --config /etc/pulso/pulso.toml
+```
+
+Qué significa cada parte:
+
+| Parte del comando | Para qué sirve |
+| :--- | :--- |
+| `-d` | Deja el contenedor funcionando en segundo plano |
+| `--name pulse-config` | Le da un nombre fácil de recordar |
+| `-p 8081:8081` | Hace accesible el puerto 8081 del agente desde tu equipo (`http://localhost:8081`) |
+| `-v ...:/etc/pulso` | Comparte tu carpeta con el contenedor. Se comparte la **carpeta** y no solo el archivo, para que el agente vea los cambios que hagas en `pulso.toml` |
+| `chuspapulse:latest` | La imagen del agente |
+| `--config /etc/pulso/pulso.toml` | Le indica al agente qué archivo leer (la ruta es la que ve el contenedor) |
+
+Comandos que se usan en todo el capítulo:
+
+| Para hacer esto | Comando |
+| :--- | :--- |
+| Ver lo que escribe el agente | `docker logs pulse-config` |
+| Enviar `SIGHUP` | `docker kill --signal=HUP pulse-config` |
+| Reiniciar el agente | `docker restart pulse-config` |
+| Borrar el contenedor al terminar | `docker rm -f pulse-config` |
+
+> **Si no usas Docker:** con ChuspaPulse compilado en Linux o WSL, ejecuta `./build/bin/chuspapulse --config pulso.toml` desde la carpeta de trabajo, envía `SIGHUP` con `pkill -HUP chuspapulse` y reinicia con `Ctrl+C` y volviendo a arrancarlo. Lo demás es igual.
 
 ### Paso 1. Dónde busca ChuspaPulse el archivo de configuración
 
@@ -164,28 +211,25 @@ curl -s http://localhost:8081/config
 
 ### Paso 5. Recargar la configuración con SIGHUP
 
-`SIGHUP` es un aviso que se le envía al programa mientras corre. Con ChuspaPulse sirve para que **vuelva a leer el archivo de configuración y compruebe que es válido**, sin detenerse. El comando `kill -HUP` **no** cierra el programa: solo envía el aviso.
+`SIGHUP` es un aviso que se le envía al programa mientras corre. Con ChuspaPulse sirve para que **vuelva a leer el archivo de configuración y compruebe que es válido**, sin detenerse. Enviar `SIGHUP` **no** cierra el programa: solo le manda el aviso.
 
 **Cómo enviarlo**
 
-```bash
-pkill -HUP chuspapulse
-```
-
-Si prefieres indicar el número de proceso, primero búscalo y luego úsalo:
-
-```bash
-pgrep chuspapulse
-kill -HUP 12345
-```
-
-Reemplaza `12345` por el número que mostró `pgrep`. Si el agente corre en Docker:
+Si el agente corre en Docker, como en los ejemplos de este capítulo:
 
 ```bash
 docker kill --signal=HUP pulse-config
 ```
 
-`pulse-config` es el nombre del contenedor del ejemplo; consulta el tuyo con `docker ps`. En Docker, este comando solo envía el aviso y no detiene el contenedor.
+Aunque el comando se llama `kill`, aquí solo envía el aviso y no detiene el contenedor. Docker responde escribiendo el nombre del contenedor (`pulse-config`). Consulta el nombre del tuyo con `docker ps`.
+
+Si el agente corre directamente en Linux o WSL:
+
+```bash
+pkill -HUP chuspapulse
+```
+
+También puedes indicar el número de proceso: primero búscalo con `pgrep chuspapulse` y luego usa `kill -HUP 12345`, reemplazando `12345` por el número que mostró `pgrep`.
 
 **Qué responde el agente.** Escribe en el log una de estas tres respuestas:
 
@@ -195,7 +239,13 @@ docker kill --signal=HUP pulse-config
 | El archivo es válido y cambiaron datos | `[WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: ...` (con la lista de campos) |
 | El archivo tiene un error | `[ERROR] No se pudo recargar la configuracion: ... Se conserva la configuracion activa.` |
 
-En todos los casos aparece antes la línea `[INFO] SIGHUP recibido: recargando configuracion desde pulso.toml`.
+En todos los casos aparece antes la línea `[INFO] SIGHUP recibido: recargando configuracion desde ...` con la ruta del archivo (en los ejemplos con Docker, `/etc/pulso/pulso.toml`).
+
+Un ejemplo de la tercera respuesta, con `cpu_max = 150.0` en el archivo:
+
+```text
+[ERROR] No se pudo recargar la configuracion: Valor inválido para cpu_max: 150.000000 (debe estar entre 0.0 y 100.0). Se conserva la configuracion activa.
+```
 
 **Qué campos requieren reinicio.** En esta versión, **todos**. `SIGHUP` valida el archivo, pero el servidor HTTP, la base de datos, el intervalo de muestreo, el nivel de log y los umbrales siguen con los valores con los que arrancó el agente hasta que lo reinicies:
 
@@ -215,73 +265,104 @@ Entonces, `SIGHUP` es útil para **comprobar que tu archivo editado es correcto 
 
 Dos detalles importantes:
 
-- Después de un `SIGHUP` válido, la ruta `/config` ya muestra los valores nuevos, **aunque el agente todavía no los esté usando**. Para saber qué está aplicando de verdad, fíjate en el log: el ritmo de las mediciones no cambia hasta reiniciar.
+- Después de un `SIGHUP` válido, la ruta `/config` ya muestra los valores nuevos, **aunque el agente todavía no los esté usando**. Para saber qué está aplicando de verdad, fíjate en el log de arranque después de reiniciar (paso 6).
 - Las variables de entorno del proceso siguen mandando: si un dato está fijado por una variable `CHUSPAPULSE_*`, cambiarlo en el archivo no tiene efecto, ni al recargar ni al reiniciar (salvo que cambies o quites la variable).
 
-![Terminal con el envío de SIGHUP a ChuspaPulse, el log con la lista de campos modificados y la respuesta de /config con los valores nuevos](./captura-03-log-sighup.png)
+En la demostración de este capítulo se cambian dos datos del archivo: el intervalo pasa de `5` a `20` segundos y el umbral de CPU pasa de `70.0` a `60.0`.
+
+![Terminal con el cambio del archivo pulso.toml, el envío de SIGHUP a ChuspaPulse, las líneas del log con los campos modificados y la respuesta de /config con interval_ms 20000](./captura-03-log-sighup.png)
 
 **Qué ves en la captura 3:**
 
-- Primero se edita el archivo (no se muestra) y se ejecuta `docker kill --signal=HUP pulse-config`. Docker responde escribiendo el nombre del contenedor, `pulse-config`. Luego `sleep 2` espera dos segundos y `docker logs --tail 6 pulse-config` muestra las últimas líneas del log.
-- La línea `[INFO] SIGHUP recibido: recargando configuracion desde /etc/pulso/pulso.toml` confirma que el agente recibió el aviso y qué archivo leyó dentro del contenedor.
-- La línea `[WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: sampler.intervalo_segundos, umbrales.cpu_max, nivel_log` indica que el archivo es correcto y que se cambiaron tres datos: el intervalo, el umbral de CPU y el nivel de log.
-- Las líneas `[WARN] temp_collector` siguen apareciendo cada 5 segundos (03:23:52, 03:23:57): el muestreo **no cambió** aunque el archivo ahora diga 20 segundos.
-- Al final, `curl -s http://localhost:8081/config` devuelve `"interval_ms":20000` y `"log_level":"warn"`, los valores nuevos leídos del archivo (ver el segundo detalle de arriba).
+- Primero, el comando `sed` que edita `pulso.toml`, y `grep` muestra las dos líneas ya cambiadas: `intervalo_segundos = 20` y `cpu_max = 60.0`.
+- Después, `docker kill --signal=HUP pulse-config`. Docker responde con el nombre del contenedor, `pulse-config`. Luego `sleep 2` espera dos segundos.
+- A continuación, `docker logs --since 1m pulse-config 2>&1 | grep -E "SIGHUP|Configuracion"` muestra solo las líneas del log relacionadas con la recarga:
+  - `[INFO] SIGHUP recibido: recargando configuracion desde /etc/pulso/pulso.toml` confirma que el agente recibió el aviso y qué archivo leyó dentro del contenedor.
+  - `[WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: sampler.intervalo_segundos, umbrales.cpu_max` indica que el archivo es correcto y que cambiaron dos datos: el intervalo y el umbral de CPU.
+- Al final, `curl -s http://localhost:8081/config` devuelve `"interval_ms":20000`, el valor nuevo leído del archivo. Recuerda que el agente todavía **no** lo está usando: eso solo ocurre tras reiniciar.
 
 ### Paso 6. Aplicar los cambios: reiniciar el agente
 
 Para que los cambios se apliquen, detén el agente y vuelve a arrancarlo:
 
+- Si usas Docker: `docker restart pulse-config`. El contenedor vuelve a leer el archivo `pulso.toml` de tu carpeta.
 - Si lo ejecutas en una terminal: pulsa `Ctrl+C` y arráncalo de nuevo.
-- Si usas Docker: `docker restart pulse-config`.
 
-Después, comprueba el log de arranque y `/config` como en el paso 4.
+Después, comprueba el log de arranque y `/config` como en el paso 4. Con el ejemplo de la captura 3, el comando es:
+
+```bash
+docker restart pulse-config
+sleep 4
+docker logs --since 15s pulse-config 2>&1 | grep -E "Intervalo|Umbrales|escuchando"
+curl -s http://localhost:8081/config
+```
+
+![Terminal con el reinicio del contenedor, el log de arranque con intervalo de 20000 ms y umbral de CPU de 60, y la respuesta de /config](./captura-04-reinicio-aplica-cambios.png)
+
+**Qué ves en la captura 4:**
+
+- El comando `docker restart pulse-config`, que reinicia el agente, y `sleep 4`, que espera cuatro segundos a que arranque.
+- Las líneas del log de arranque ya con los valores nuevos: `GestorAlertas activo -> Umbrales: CPU=60.000000%, RAM=80.000000%, Disco=90.000000%` (antes era `CPU=70.000000%`), `Intervalo de muestreo: 20000 ms` (antes `5000 ms`) y `Servidor HTTP escuchando en 0.0.0.0:8081`.
+- La respuesta de `/config`, con `"interval_ms":20000`.
+
+Esto demuestra la diferencia entre los dos pasos: `SIGHUP` solo comprueba que el archivo es válido, y el **reinicio** es lo que aplica los cambios.
+
+> **Por qué en esta demostración no se cambia `nivel_log`:** si lo pones en `warn` o `error`, el agente deja de escribir las líneas informativas de arranque (`Puerto`, `Intervalo`, `Umbrales`) y no podrías comprobar en el log que el reinicio aplicó los cambios. En ese caso, solo podrías verificarlo con `/config`.
 
 ## Ejemplos completos de principio a fin
+
+Los tres ejemplos usan Docker, como se explica en [Antes de empezar](#antes-de-empezar-cómo-se-ejecutan-los-ejemplos-de-este-capítulo). Si tu agente corre sin Docker, usa los comandos equivalentes de esa sección.
 
 ### Ejemplo 1. Arrancar ChuspaPulse con tu propio `pulso.toml`
 
 **Datos de entrada:** puerto `8081`, intervalo de `5` segundos y umbrales de `70`, `80` y `90` por ciento.
 
-1. Crea una carpeta de prueba y entra en ella: `mkdir cfg-prueba && cd cfg-prueba`.
-2. Crea el archivo `pulso.toml` con el contenido del ejemplo del paso 2.
-3. Arranca el agente desde esa carpeta (ajusta la ruta del programa a la de tu equipo): `/ruta/a/build/bin/chuspapulse`.
-4. Lee las primeras líneas del log.
-5. En otra terminal, ejecuta `curl -s http://localhost:8081/config`.
+1. Entra en la carpeta de trabajo: `cd ~/cfg-prueba`.
+2. Crea el archivo `pulso.toml` con el contenido del paso 2.
+3. Arranca el contenedor con el comando de la sección [Antes de empezar](#antes-de-empezar-cómo-se-ejecutan-los-ejemplos-de-este-capítulo).
+4. Espera unos segundos y lee el log: `docker logs pulse-config`.
+5. Consulta la configuración: `curl -s http://localhost:8081/config`.
 
 **Resultado obtenido:**
 
 ```text
-[2026-12-09 20:38:12] [INFO] chuspapulse v0.1.0 iniciando
-[2026-12-09 20:38:12] [INFO] Puerto: 8081
-[2026-12-09 20:38:12] [INFO] Base de datos: chuspapulse.db
-[2026-12-09 20:38:12] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=80.000000%, Disco=90.000000%
-[2026-12-09 20:38:12] [INFO] Intervalo de muestreo: 5000 ms
-[2026-12-09 20:38:12] [INFO] Servidor HTTP escuchando en 0.0.0.0:8081
+[2026-12-10 11:26:08] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-10 11:26:08] [INFO] Puerto: 8081
+[2026-12-10 11:26:08] [INFO] Base de datos: chuspapulse.db
+[2026-12-10 11:26:08] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=80.000000%, Disco=90.000000%
+[2026-12-10 11:26:08] [INFO] Intervalo de muestreo: 5000 ms
+[2026-12-10 11:26:08] [INFO] Servidor HTTP escuchando en 0.0.0.0:8081
 ```
 
 ```text
 {"interval_ms":5000,"http_port":8081,"log_level":"info","output_format":"json","version":"0.1.0"}
 ```
 
-El agente usó los valores del archivo: puerto 8081, muestreo cada 5000 ms (5 segundos) y los tres umbrales. En el log pueden aparecer además avisos sobre batería y temperatura si tu equipo no tiene esos sensores.
+El agente usó los valores del archivo: puerto 8081, muestreo cada 5000 ms (5 segundos) y los tres umbrales. Entre estas líneas aparecen además avisos sobre batería y temperatura, que son normales en un contenedor (ver la captura 2).
 
 ### Ejemplo 2. Una variable de entorno que gana al archivo
 
-**Datos de entrada:** el mismo `pulso.toml` del ejemplo 1 (puerto `8081`, intervalo de `5` segundos), pero quieres arrancar una vez en el puerto `8090`, con mediciones cada `30` segundos y más detalle en el log.
+**Datos de entrada:** el mismo `pulso.toml` del ejemplo 1 (puerto `8081`, intervalo de `5` segundos), pero quieres arrancar un contenedor en el puerto `8090`, con mediciones cada `30` segundos y más detalle en el log.
 
-1. Detén el agente del ejemplo 1 con `Ctrl+C`.
-2. Arráncalo con tres variables delante del comando:
-   `CHUSPAPULSE_SERVIDOR_PUERTO=8090 CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=30 CHUSPAPULSE_NIVEL_LOG=debug /ruta/a/build/bin/chuspapulse`
-3. Lee las líneas `Puerto`, `Intervalo de muestreo` y `Servidor HTTP escuchando`.
-4. En otra terminal, ejecuta `curl -s http://localhost:8090/config`.
+1. Detén el contenedor del ejemplo 1: `docker rm -f pulse-config`.
+2. Arranca uno nuevo con tres variables (`-e`). En Git Bash de Windows:
+
+```bash
+MSYS_NO_PATHCONV=1 docker run -d --name pulse-env -p 8090:8090 -e CHUSPAPULSE_SERVIDOR_PUERTO=8090 -e CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=30 -e CHUSPAPULSE_NIVEL_LOG=debug -v "$(pwd -W):/etc/pulso" chuspapulse:latest --config /etc/pulso/pulso.toml
+```
+
+   (En Linux, macOS o WSL, cambia `$(pwd -W)` por `$(pwd)` y quita `MSYS_NO_PATHCONV=1`.)
+
+3. Espera unos segundos y lee las líneas clave: `docker logs pulse-env 2>&1 | grep -E "Puerto|Intervalo|escuchando"`.
+4. Consulta la configuración: `curl -s http://localhost:8090/config`.
+5. Borra el contenedor: `docker rm -f pulse-env`.
 
 **Resultado obtenido:**
 
 ```text
-[2026-12-09 20:38:28] [INFO] Puerto: 8090
-[2026-12-09 20:38:28] [INFO] Intervalo de muestreo: 30000 ms
-[2026-12-09 20:38:28] [INFO] Servidor HTTP escuchando en 0.0.0.0:8090
+[2026-12-10 11:43:36] [INFO] Puerto: 8090
+[2026-12-10 11:43:36] [INFO] Intervalo de muestreo: 30000 ms
+[2026-12-10 11:43:36] [INFO] Servidor HTTP escuchando en 0.0.0.0:8090
 ```
 
 ```text
@@ -290,31 +371,62 @@ El agente usó los valores del archivo: puerto 8081, muestreo cada 5000 ms (5 se
 
 Las variables ganaron al archivo en los tres datos (puerto 8090 en vez de 8081, 30 segundos en vez de 5 y nivel `debug` en vez de `info`). El archivo `pulso.toml` no se modificó: al arrancar de nuevo sin variables, vuelven los valores del archivo.
 
-### Ejemplo 3. Comprobar un cambio con SIGHUP antes de reiniciar
+### Ejemplo 3. Comprobar un cambio con SIGHUP y aplicarlo reiniciando
 
-**Datos de entrada:** el agente del ejemplo 1 está corriendo. Quieres pasar el intervalo a `20` segundos, bajar el umbral de CPU a `60` y poner el nivel de log en `warn`.
+**Datos de entrada:** el contenedor `pulse-config` del ejemplo 1 está corriendo, con intervalo de `5` segundos y umbral de CPU de `70.0`. Quieres pasar el intervalo a `20` segundos y bajar el umbral de CPU a `60.0`.
 
-1. Edita `pulso.toml`: `intervalo_segundos = 20`, `cpu_max = 60.0` y `nivel_log = "warn"`.
-2. Envía el aviso: `pkill -HUP chuspapulse`.
-3. Lee las últimas líneas del log del agente.
-4. Para probar un error, cambia `cpu_max = 60.0` por `cpu_max = 150.0` y envía el aviso otra vez.
-5. Corrige el valor a `60.0`, envía el aviso otra vez y reinicia el agente para aplicar los cambios.
+1. Edita el archivo (el comando `sed` cambia las dos líneas; también puedes hacerlo con un editor de texto):
 
-**Resultado obtenido en el paso 3** (archivo válido, con cambios):
-
-```text
-[2026-12-09 20:38:16] [INFO] SIGHUP recibido: recargando configuracion desde pulso.toml
-[2026-12-09 20:38:16] [WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: sampler.intervalo_segundos, umbrales.cpu_max, nivel_log
+```bash
+sed -i 's/intervalo_segundos = 5/intervalo_segundos = 20/; s/cpu_max = 70.0/cpu_max = 60.0/' pulso.toml
+grep -E "intervalo_segundos|cpu_max" pulso.toml
 ```
 
-**Resultado obtenido en el paso 4** (valor fuera de rango):
+2. Envía el aviso y espera dos segundos:
 
-```text
-[2026-12-09 20:38:17] [INFO] SIGHUP recibido: recargando configuracion desde pulso.toml
-[2026-12-09 20:38:17] [ERROR] No se pudo recargar la configuracion: Valor inválido para cpu_max: 150.000000 (debe estar entre 0.0 y 100.0). Se conserva la configuracion activa.
+```bash
+docker kill --signal=HUP pulse-config
+sleep 2
 ```
 
-El agente no se detuvo en ninguno de los dos casos. La primera respuesta confirma que el archivo es correcto y lista exactamente qué cambió; la segunda avisa del error y conserva la configuración anterior, de modo que puedes corregir el archivo antes de reiniciar.
+3. Lee las líneas del log sobre la recarga y consulta `/config`:
+
+```bash
+docker logs --since 1m pulse-config 2>&1 | grep -E "SIGHUP|Configuracion"
+curl -s http://localhost:8081/config
+```
+
+4. Reinicia el agente para aplicar los cambios y comprueba el arranque:
+
+```bash
+docker restart pulse-config
+sleep 4
+docker logs --since 15s pulse-config 2>&1 | grep -E "Intervalo|Umbrales|escuchando"
+curl -s http://localhost:8081/config
+```
+
+**Resultado obtenido en los pasos 1 a 3** (captura 3):
+
+```text
+intervalo_segundos = 20
+cpu_max = 60.0
+pulse-config
+[2026-12-10 11:33:29] [INFO] SIGHUP recibido: recargando configuracion desde /etc/pulso/pulso.toml
+[2026-12-10 11:33:29] [WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: sampler.intervalo_segundos, umbrales.cpu_max
+{"interval_ms":20000,"http_port":8081,"log_level":"info","output_format":"json","version":"0.1.0"}
+```
+
+**Resultado obtenido en el paso 4** (captura 4):
+
+```text
+pulse-config
+[2026-12-10 11:36:11] [INFO] GestorAlertas activo -> Umbrales: CPU=60.000000%, RAM=80.000000%, Disco=90.000000%
+[2026-12-10 11:36:11] [INFO] Intervalo de muestreo: 20000 ms
+[2026-12-10 11:36:11] [INFO] Servidor HTTP escuchando en 0.0.0.0:8081
+{"interval_ms":20000,"http_port":8081,"log_level":"info","output_format":"json","version":"0.1.0"}
+```
+
+El agente no se detuvo con `SIGHUP`: confirmó que el archivo era válido y listó exactamente qué cambió (`sampler.intervalo_segundos` y `umbrales.cpu_max`). Los valores nuevos solo se aplicaron tras `docker restart`: el log de arranque pasó de `5000 ms` y `CPU=70` a `20000 ms` y `CPU=60`. Al terminar, borra el contenedor con `docker rm -f pulse-config`.
 
 ## Errores frecuentes y consejos prácticos
 
@@ -332,7 +444,9 @@ El agente no se detuvo en ninguno de los dos casos. La primera respuesta confirm
 | `Error: el archivo de configuracion no existe: no-existe.toml` | La ruta de `--config` es incorrecta | Revisa el nombre y la carpeta, y pasa la ruta completa si hace falta |
 | Cambié el archivo, pero un dato no cambia | Hay una variable `CHUSPAPULSE_*` que lo fija y gana al archivo | Quita la variable o cámbiala (paso 4) |
 | Tras `SIGHUP`, `/config` muestra valores nuevos pero las mediciones siguen al ritmo anterior | `/config` muestra lo último que leyó del archivo, no lo que el agente está aplicando | Es lo esperado: reinicia el agente para aplicar los cambios |
-| `kill -HUP` dice que no encuentra el proceso | El número de proceso es incorrecto o el agente no está corriendo | Usa `pkill -HUP chuspapulse` o consulta el número con `pgrep chuspapulse` |
+| `kill -HUP` dice que no encuentra el proceso | El número de proceso es incorrecto o el agente no está corriendo | Usa `pkill -HUP chuspapulse` o consulta el número con `pgrep chuspapulse`. Con Docker, usa `docker kill --signal=HUP pulse-config` |
+| Docker responde `failed to connect to the docker API` | Docker Desktop no está en marcha | Abre Docker Desktop, espera a que diga **Engine running** y repite el comando |
+| Cambié `pulso.toml` pero el contenedor no ve el cambio | Compartiste solo el archivo y no la carpeta, o el editor reemplazó el archivo | Comparte la carpeta completa con `-v` (ver [Antes de empezar](#antes-de-empezar-cómo-se-ejecutan-los-ejemplos-de-este-capítulo)) |
 
 **Consejos prácticos**
 
