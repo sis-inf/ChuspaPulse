@@ -8,7 +8,6 @@ target_sources(chuspapulse PRIVATE
     collectors/disk/disk_usage.cpp
     collectors/memory/ram_usage.cpp
     collectors/network/net_usage.cpp
-    collectors/uptime/uptime_collector.cpp
     collectors/loadavg/loadavg_collector.cpp
     collectors/procesos/proc_collector.cpp
     collectors/procesos/top_procesos.cpp
@@ -50,6 +49,7 @@ target_sources(chuspapulse PRIVATE
 if(NOT WIN32)
     target_sources(chuspapulse PRIVATE
         platform/linux/collector_cpu.cpp
+        collectors/uptime/uptime_collector.cpp
         collectors/cpu/cpu_usage.cpp
         collectors/network/network_io.cpp
     )
