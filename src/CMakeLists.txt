@@ -45,13 +45,11 @@ target_sources(chuspapulse PRIVATE
 )
 
 # Fuentes Linux-only: no se compilan en plataforma WIN32.
-# Incluyen el colector de CPU (lee /proc/stat) y los lectores legacy de /proc
-# usados por SystemMonitor, que no forma parte del target de Windows.
+# Incluyen el colector de CPU (lee /proc/stat) y su lector de uso de CPU.
 if(NOT WIN32)
     target_sources(chuspapulse PRIVATE
         platform/linux/collector_cpu.cpp
         collectors/cpu/cpu_usage.cpp
-        collectors/network/network_io.cpp
     )
 endif()
 
