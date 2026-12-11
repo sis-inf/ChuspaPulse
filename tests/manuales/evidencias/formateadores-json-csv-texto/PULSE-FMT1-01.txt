@@ -1,0 +1,121 @@
+===== PULSE-FMT1-01 =====
+[2026-12-11 10:37:44] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:37:44] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:37:44] [INFO] Modo once: completado. Saliendo con codigo 0.
+Codigo CLI: 0
+{
+  "metricas": [
+    {
+      "nombre": "cpu.usage",
+      "timestamp": 1796999864,
+      "unidad": "porcentaje",
+      "valor": 0.0
+    },
+    {
+      "nombre": "cpu.cores",
+      "timestamp": 1796999864,
+      "unidad": "cantidad",
+      "valor": 8.0
+    },
+    {
+      "nombre": "memory.total",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 8204664832.0
+    },
+    {
+      "nombre": "memory.used",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 5016256512.0
+    },
+    {
+      "nombre": "memory.available",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 3188408320.0
+    },
+    {
+      "nombre": "disk.total",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 369615785984.0
+    },
+    {
+      "nombre": "disk.used",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 38826864640.0
+    },
+    {
+      "nombre": "disk.free",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 330788921344.0
+    },
+    {
+      "nombre": "network.rx_bytes",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 566017153.0
+    },
+    {
+      "nombre": "network.tx_bytes",
+      "timestamp": 1796999864,
+      "unidad": "bytes",
+      "valor": 36967204.0
+    },
+    {
+      "nombre": "procesos.running",
+      "timestamp": 1796999864,
+      "unidad": "cantidad",
+      "valor": 2.0
+    },
+    {
+      "nombre": "procesos.blocked",
+      "timestamp": 1796999864,
+      "unidad": "cantidad",
+      "valor": 0.0
+    },
+    {
+      "nombre": "procesos.total",
+      "timestamp": 1796999864,
+      "unidad": "cantidad",
+      "valor": 1293.0
+    },
+    {
+      "nombre": "loadavg.1",
+      "timestamp": 1796999864,
+      "unidad": "carga",
+      "valor": 0.5400000214576721
+    },
+    {
+      "nombre": "loadavg.5",
+      "timestamp": 1796999864,
+      "unidad": "carga",
+      "valor": 0.5199999809265137
+    },
+    {
+      "nombre": "loadavg.15",
+      "timestamp": 1796999864,
+      "unidad": "carga",
+      "valor": 0.5099999904632568
+    },
+    {
+      "nombre": "uptime.seconds",
+      "timestamp": 1796999864,
+      "unidad": "segundos",
+      "valor": 5709.0
+    },
+    {
+      "nombre": "temperatura.cpu",
+      "timestamp": 1796999864,
+      "unidad": "celsius",
+      "valor": 27.799999237060547
+    }
+  ],
+  "timestamp": 1796999864
+}
+jq=0
+json.tool=0

@@ -1,0 +1,20 @@
+===== PULSE-FMT1-06 =====
+[2026-12-11 10:42:49] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:49] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:49] [INFO] Modo once: completado. Saliendo con codigo 0.
+[2026-12-11 10:42:49] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:49] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:49] [INFO] Modo once: completado. Saliendo con codigo 0.
+[2026-12-11 10:42:49] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:49] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:49] [INFO] Modo once: completado. Saliendo con codigo 0.
+Timestamp JSON: 1797000169
+Timestamp CSV: 1797000169
+Timestamp texto: 2026-12-11T14:42:49Z
+JSON UTC: 2026-12-11T14:42:49Z
+CSV UTC: 2026-12-11T14:42:49Z
+Diferencia maxima: 0 segundos
+Cumple tolerancia: True

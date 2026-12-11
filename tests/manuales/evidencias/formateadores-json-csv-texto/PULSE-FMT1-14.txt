@@ -1,0 +1,15 @@
+===== PULSE-FMT1-14 =====
+===== CONFIGURACION REGIONAL =====
+es_ES.utf8
+Separador decimal regional: ,
+[2026-12-11 10:44:11] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:44:11] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:44:11] [INFO] Modo once: completado. Saliendo con codigo 0.
+Codigo CLI: 0
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1797000251,0.00,4885.37,7824.58,36.16,344.23,553202.64,37005.80
+1: 8 columnas
+2: 8 columnas
+1797000251,0.00,4885.37,7824.58,36.16,344.23,553202.64,37005.80
+Codigo grep: 0

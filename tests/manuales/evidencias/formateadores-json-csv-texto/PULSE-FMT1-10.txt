@@ -1,0 +1,255 @@
+===== PULSE-FMT1-10 =====
+===== PRUEBAS DE FORMATEADORES =====
+tests/formatters/test_formatter_json.cpp:43:TEST(TestFormatterJSON, Test_SnapshotVacio) {
+tests/formatters/test_formatter_json.cpp:76:TEST(TestFormatterJSON, Test_HistorialVacio) {
+tests/formatters/test_formatter_json.cpp:223:TEST(TestFormatterJSON, Test_NombreYUnidadVacios) {
+tests/formatters/test_formatter_json.cpp:250:    chuspapulse::core::Snapshot vacio;
+tests/formatters/test_formatter_json.cpp:251:    vacio.timestamp = 10;
+tests/formatters/test_formatter_json.cpp:253:    std::vector<chuspapulse::core::Snapshot> historial = {vacio, crearSnapshot(20)};
+tests/formatters/test_formatter_csv.cpp:78:TEST(TestFormatterCSV, Test_SnapshotVacioUsaCeros) {
+tests/formatters/test_formatter_csv.cpp:104:TEST(TestFormatterCSV, Test_HistorialVacioSoloCabecera) {
+tests/formatters/test_formatter_text.cpp:82:TEST(TestFormatterText, Test_SnapshotVacioUsaCeros) {
+tests/formatters/test_formatter_text.cpp:111:TEST(TestFormatterText, Test_HistorialVacioDevuelveStringVacio) {
+tests/formatters/test_formatter_text.cpp:131:    chuspapulse::core::Snapshot vacio;
+tests/formatters/test_formatter_text.cpp:132:    vacio.timestamp = 0;
+tests/formatters/test_formatter_text.cpp:133:    chuspapulse::core::Snapshot snapshot = vacio;
+tests/formatters/test_formatter_text.cpp:136:    EXPECT_EQ(formatter.formatear(snapshot), formatter.formatear(vacio));
+tests/formatters/test_formatter_text.cpp:139:TEST(TestFormatterText, Test_NombreVacioSeIgnora) {
+tests/formatters/test_formatter_text.cpp:142:    chuspapulse::core::Snapshot vacio;
+tests/formatters/test_formatter_text.cpp:143:    vacio.timestamp = 0;
+tests/formatters/test_formatter_text.cpp:144:    chuspapulse::core::Snapshot snapshot = vacio;
+tests/formatters/test_formatter_text.cpp:147:    EXPECT_EQ(formatter.formatear(snapshot), formatter.formatear(vacio));
+===== REVISION DE IMPLEMENTACION =====
+src/formatters/formatter_json.cpp:38:std::string FormatterJSON::formatearHistorial(
+src/formatters/formatter_json.cpp-39-    const std::vector<chuspapulse::core::Snapshot>& snapshots
+src/formatters/formatter_json.cpp-40-) const {
+src/formatters/formatter_json.cpp-41-
+src/formatters/formatter_json.cpp-42-    json resultado;
+src/formatters/formatter_json.cpp-43-
+src/formatters/formatter_json.cpp-44-    resultado["total"] = snapshots.size();
+src/formatters/formatter_json.cpp-45-    resultado["snapshots"] = json::array();
+src/formatters/formatter_json.cpp-46-
+src/formatters/formatter_json.cpp-47-    for (const auto& snapshot : snapshots) {
+src/formatters/formatter_json.cpp-48-
+src/formatters/formatter_json.cpp-49-        json item;
+src/formatters/formatter_json.cpp-50-
+src/formatters/formatter_json.cpp-51-        item["timestamp"] = snapshot.timestamp;
+src/formatters/formatter_json.cpp-52-        item["metricas"] = json::array();
+src/formatters/formatter_json.cpp-53-
+src/formatters/formatter_json.cpp-54-        for (const auto& metrica : snapshot.metricas) {
+src/formatters/formatter_json.cpp-55-            item["metricas"].push_back({
+src/formatters/formatter_json.cpp-56-                {"nombre", metrica.nombre},
+--
+src/formatters/formatter_csv.cpp:86:std::string FormatterCSV::formatearHistorial(
+src/formatters/formatter_csv.cpp-87-    const std::vector<chuspapulse::core::Snapshot>& snapshots) const {
+src/formatters/formatter_csv.cpp-88-
+src/formatters/formatter_csv.cpp-89-    std::string resultado = cabecera();
+src/formatters/formatter_csv.cpp-90-
+src/formatters/formatter_csv.cpp-91-    for (const auto& snapshot : snapshots) {
+src/formatters/formatter_csv.cpp-92-        resultado += filaDeSnapshot(snapshot);
+src/formatters/formatter_csv.cpp-93-    }
+src/formatters/formatter_csv.cpp-94-
+src/formatters/formatter_csv.cpp-95-    return resultado;
+src/formatters/formatter_csv.cpp-96-}
+src/formatters/formatter_csv.cpp-97-
+src/formatters/formatter_csv.cpp-98-} // namespace chuspapulse::formatters
+--
+src/formatters/formatter_text.cpp:90:std::string FormatterText::formatearHistorial(
+src/formatters/formatter_text.cpp-91-    const std::vector<chuspapulse::core::Snapshot>& snapshots
+src/formatters/formatter_text.cpp-92-) const {
+src/formatters/formatter_text.cpp-93-    std::ostringstream oss;
+src/formatters/formatter_text.cpp-94-
+src/formatters/formatter_text.cpp-95-    for (const auto& snapshot : snapshots) {
+src/formatters/formatter_text.cpp-96-        oss << formatear(snapshot) << "\n";
+src/formatters/formatter_text.cpp-97-    }
+src/formatters/formatter_text.cpp-98-
+src/formatters/formatter_text.cpp-99-    return oss.str();
+src/formatters/formatter_text.cpp-100-}
+src/formatters/formatter_text.cpp-101-
+src/formatters/formatter_text.cpp-102-} // namespace chuspapulse::formatters
+===== EJECUCION CTEST =====
+        Start 155: TestFormatterPrometheus.Test_FormatoYContentType
+155/450 Test #155: TestFormatterPrometheus.Test_FormatoYContentType ...............................   Passed    0.00 sec
+        Start 156: TestFormatterPrometheus.Test_TransformacionDeNombres
+156/450 Test #156: TestFormatterPrometheus.Test_TransformacionDeNombres ...........................   Passed    0.00 sec
+        Start 157: TestFormatterPrometheus.Test_EstructuraDeLineas
+157/450 Test #157: TestFormatterPrometheus.Test_EstructuraDeLineas ................................   Passed    0.00 sec
+        Start 158: TestFormatterPrometheus.Test_TipoGaugeParaUsoYCapacidad
+158/450 Test #158: TestFormatterPrometheus.Test_TipoGaugeParaUsoYCapacidad ........................   Passed    0.00 sec
+        Start 159: TestFormatterPrometheus.Test_RedAcumuladaSeExportaComoCounter
+159/450 Test #159: TestFormatterPrometheus.Test_RedAcumuladaSeExportaComoCounter ..................   Passed    0.00 sec
+        Start 160: TestFormatterPrometheus.Test_HelpEsEspecificoPorMetrica
+160/450 Test #160: TestFormatterPrometheus.Test_HelpEsEspecificoPorMetrica ........................   Passed    0.00 sec
+        Start 161: TestFormatterPrometheus.Test_HelpDesconocidoIncluyeElNombre
+161/450 Test #161: TestFormatterPrometheus.Test_HelpDesconocidoIncluyeElNombre ....................   Passed    0.00 sec
+        Start 162: TestFormatterPrometheus.Test_RedConEtiquetasConservaElTipoCounter
+162/450 Test #162: TestFormatterPrometheus.Test_RedConEtiquetasConservaElTipoCounter ..............   Passed    0.00 sec
+        Start 163: TestFormatterPrometheus.Test_SnapshotVacio
+163/450 Test #163: TestFormatterPrometheus.Test_SnapshotVacio .....................................   Passed    0.00 sec
+        Start 164: TestFormatterPrometheus.Test_HistorialVacioDevuelveStringVacio
+164/450 Test #164: TestFormatterPrometheus.Test_HistorialVacioDevuelveStringVacio .................   Passed    0.00 sec
+        Start 165: TestFormatterPrometheus.Test_HistorialConSnapshots_DevuelveSoloElUltimo
+165/450 Test #165: TestFormatterPrometheus.Test_HistorialConSnapshots_DevuelveSoloElUltimo ........   Passed    0.00 sec
+        Start 166: TestFormatterPrometheus.Test_VariasInstanciasMismaMetrica_UnSoloHelpYType
+166/450 Test #166: TestFormatterPrometheus.Test_VariasInstanciasMismaMetrica_UnSoloHelpYType ......   Passed    0.00 sec
+        Start 167: TestFormatterPrometheus.Test_MetricasIntercaladas_SeAgrupanPorNombre
+167/450 Test #167: TestFormatterPrometheus.Test_MetricasIntercaladas_SeAgrupanPorNombre ...........   Passed    0.00 sec
+        Start 168: TestFormatterPrometheus.Test_Normalizar_Puntos
+168/450 Test #168: TestFormatterPrometheus.Test_Normalizar_Puntos .................................   Passed    0.00 sec
+        Start 169: TestFormatterPrometheus.Test_Normalizar_Guiones
+169/450 Test #169: TestFormatterPrometheus.Test_Normalizar_Guiones ................................   Passed    0.00 sec
+        Start 170: TestFormatterPrometheus.Test_Normalizar_Espacios
+170/450 Test #170: TestFormatterPrometheus.Test_Normalizar_Espacios ...............................   Passed    0.00 sec
+        Start 171: TestFormatterPrometheus.Test_Normalizar_NombreValidoNoCambia
+171/450 Test #171: TestFormatterPrometheus.Test_Normalizar_NombreValidoNoCambia ...................   Passed    0.00 sec
+        Start 172: TestFormatterPrometheus.Test_Normalizar_OtrosCaracteresYDosPuntos
+172/450 Test #172: TestFormatterPrometheus.Test_Normalizar_OtrosCaracteresYDosPuntos ..............   Passed    0.00 sec
+        Start 173: TestFormatterPrometheus.Test_Normalizar_EsDeterminista
+173/450 Test #173: TestFormatterPrometheus.Test_Normalizar_EsDeterminista .........................   Passed    0.00 sec
+        Start 174: TestFormatterPrometheus.Test_NombresExportadosCumplenSintaxis
+174/450 Test #174: TestFormatterPrometheus.Test_NombresExportadosCumplenSintaxis ..................   Passed    0.00 sec
+        Start 175: TestFormatterPrometheus.Test_ColisionNoSeFusionaEnSilencio
+175/450 Test #175: TestFormatterPrometheus.Test_ColisionNoSeFusionaEnSilencio .....................   Passed    0.00 sec
+        Start 176: TestFormatterPrometheus.Test_ColisionEscapaElNombreOriginalEnHelp
+176/450 Test #176: TestFormatterPrometheus.Test_ColisionEscapaElNombreOriginalEnHelp ..............   Passed    0.00 sec
+        Start 177: TestFormatterPrometheus.Test_ColisionEsDeterministaSinImportarElOrden
+177/450 Test #177: TestFormatterPrometheus.Test_ColisionEsDeterministaSinImportarElOrden ..........   Passed    0.00 sec
+        Start 178: TestFormatterPrometheus.Test_Normalizar_NombreVacio
+178/450 Test #178: TestFormatterPrometheus.Test_Normalizar_NombreVacio ............................   Passed    0.00 sec
+        Start 179: TestFormatterPrometheus.Test_Normalizar_BytesNoAscii_UnGuionBajoPorByte
+179/450 Test #179: TestFormatterPrometheus.Test_Normalizar_BytesNoAscii_UnGuionBajoPorByte ........   Passed    0.00 sec
+        Start 180: TestFormatterPrometheus.Test_Normalizar_EmpiezaConDigito_QuedaValido
+180/450 Test #180: TestFormatterPrometheus.Test_Normalizar_EmpiezaConDigito_QuedaValido ...........   Passed    0.00 sec
+        Start 181: TestFormatterPrometheus.Test_Normalizar_SaltoDeLineaYTabulador
+181/450 Test #181: TestFormatterPrometheus.Test_Normalizar_SaltoDeLineaYTabulador .................   Passed    0.00 sec
+        Start 182: TestFormatterPrometheus.Test_Normalizar_NombreMuyLargo
+182/450 Test #182: TestFormatterPrometheus.Test_Normalizar_NombreMuyLargo .........................   Passed    0.00 sec
+        Start 183: TestFormatterPrometheus.Test_SnapshotVacio_DevuelveCadenaVacia
+183/450 Test #183: TestFormatterPrometheus.Test_SnapshotVacio_DevuelveCadenaVacia .................   Passed    0.00 sec
+        Start 184: TestFormatterPrometheus.Test_SalidaExacta_UnaMetrica
+184/450 Test #184: TestFormatterPrometheus.Test_SalidaExacta_UnaMetrica ...........................   Passed    0.00 sec
+        Start 185: TestFormatterPrometheus.Test_SalidaExacta_UnaLineaEnBlancoEntreFamilias
+185/450 Test #185: TestFormatterPrometheus.Test_SalidaExacta_UnaLineaEnBlancoEntreFamilias ........   Passed    0.00 sec
+        Start 186: TestFormatterPrometheus.Test_NombreVacio_UsaSoloElPrefijo
+186/450 Test #186: TestFormatterPrometheus.Test_NombreVacio_UsaSoloElPrefijo ......................   Passed    0.00 sec
+        Start 187: TestFormatterPrometheus.Test_NombreConSaltoDeLinea_NoRompeLaSalida
+187/450 Test #187: TestFormatterPrometheus.Test_NombreConSaltoDeLinea_NoRompeLaSalida .............   Passed    0.00 sec
+        Start 188: TestFormatterPrometheus.Test_Formatear_EsIdempotente
+188/450 Test #188: TestFormatterPrometheus.Test_Formatear_EsIdempotente ...........................   Passed    0.00 sec
+        Start 189: TestFormatterPrometheus.Test_TimestampYUnidadNoAparecenEnLaSalida
+189/450 Test #189: TestFormatterPrometheus.Test_TimestampYUnidadNoAparecenEnLaSalida ..............   Passed    0.00 sec
+        Start 190: TestFormatterPrometheus.Test_Valores_CeroNegativoYDecimal
+190/450 Test #190: TestFormatterPrometheus.Test_Valores_CeroNegativoYDecimal ......................   Passed    0.00 sec
+        Start 191: TestFormatterPrometheus.Test_Valores_PrecisionDe15Digitos
+191/450 Test #191: TestFormatterPrometheus.Test_Valores_PrecisionDe15Digitos ......................   Passed    0.00 sec
+        Start 192: TestFormatterPrometheus.Test_Valores_MuyGrandeUsaNotacionCientifica
+192/450 Test #192: TestFormatterPrometheus.Test_Valores_MuyGrandeUsaNotacionCientifica ............   Passed    0.00 sec
+        Start 193: TestFormatterPrometheus.Test_Valores_NaNEInfinito_NoLanzanYConservanElNombre
+193/450 Test #193: TestFormatterPrometheus.Test_Valores_NaNEInfinito_NoLanzanYConservanElNombre ...   Passed    0.00 sec
+        Start 194: TestFormatterPrometheus.Test_MuchasMetricas_UnaFamiliaPorNombre
+194/450 Test #194: TestFormatterPrometheus.Test_MuchasMetricas_UnaFamiliaPorNombre ................   Passed    0.01 sec
+        Start 195: TestFormatterPrometheus.Test_Historial_UnSoloSnapshot_IgualAFormatear
+195/450 Test #195: TestFormatterPrometheus.Test_Historial_UnSoloSnapshot_IgualAFormatear ..........   Passed    0.00 sec
+        Start 196: TestFormatterPrometheus.Test_Historial_UltimoSnapshotVacio_DevuelveVacio
+196/450 Test #196: TestFormatterPrometheus.Test_Historial_UltimoSnapshotVacio_DevuelveVacio .......   Passed    0.00 sec
+        Start 197: TestFormatterPrometheus.Test_Colision_SufijoEsHashDe8DigitosHex
+197/450 Test #197: TestFormatterPrometheus.Test_Colision_SufijoEsHashDe8DigitosHex ................   Passed    0.00 sec
+        Start 198: TestFormatterPrometheus.Test_Colision_TresNombresGeneranTresFamilias
+198/450 Test #198: TestFormatterPrometheus.Test_Colision_TresNombresGeneranTresFamilias ...........   Passed    0.00 sec
+        Start 199: TestFormatterPrometheus.Test_Colision_ConservaLasEtiquetas
+199/450 Test #199: TestFormatterPrometheus.Test_Colision_ConservaLasEtiquetas .....................   Passed    0.00 sec
+        Start 200: TestFormatterPrometheus.Test_Colision_SaltoDeLineaEnNombreOriginalSeEscapa
+200/450 Test #200: TestFormatterPrometheus.Test_Colision_SaltoDeLineaEnNombreOriginalSeEscapa .....   Passed    0.00 sec
+        Start 201: TestFormatterPrometheus.Test_NombreRepetido_NoEsColision
+201/450 Test #201: TestFormatterPrometheus.Test_NombreRepetido_NoEsColision .......................   Passed    0.00 sec
+        Start 310: TestFormatterCSV.Test_FormatoYContentType
+310/450 Test #310: TestFormatterCSV.Test_FormatoYContentType ......................................   Passed    0.00 sec
+        Start 311: TestFormatterCSV.Test_PrimeraLlamadaIncluyeCabeceraYFila
+311/450 Test #311: TestFormatterCSV.Test_PrimeraLlamadaIncluyeCabeceraYFila .......................   Passed    0.00 sec
+        Start 312: TestFormatterCSV.Test_SegundaLlamadaSoloEmiteFila
+312/450 Test #312: TestFormatterCSV.Test_SegundaLlamadaSoloEmiteFila ..............................   Passed    0.00 sec
+        Start 313: TestFormatterCSV.Test_SnapshotVacioUsaCeros
+313/450 Test #313: TestFormatterCSV.Test_SnapshotVacioUsaCeros ....................................   Passed    0.00 sec
+        Start 314: TestFormatterCSV.Test_AliasNetRxNetTx
+314/450 Test #314: TestFormatterCSV.Test_AliasNetRxNetTx ..........................................   Passed    0.00 sec
+        Start 315: TestFormatterCSV.Test_HistorialVacioSoloCabecera
+315/450 Test #315: TestFormatterCSV.Test_HistorialVacioSoloCabecera ...............................   Passed    0.00 sec
+        Start 316: TestFormatterCSV.Test_HistorialConDosSnapshots
+316/450 Test #316: TestFormatterCSV.Test_HistorialConDosSnapshots .................................   Passed    0.00 sec
+        Start 317: TestFormatterCSV.Test_MetricasDesconocidasSeIgnoran
+317/450 Test #317: TestFormatterCSV.Test_MetricasDesconocidasSeIgnoran ............................   Passed    0.00 sec
+        Start 318: TestFormatterCSV.Test_ValoresNegativosNoSeValidan
+318/450 Test #318: TestFormatterCSV.Test_ValoresNegativosNoSeValidan ..............................   Passed    0.00 sec
+        Start 319: TestFormatterCSV.Test_CpuSuperiorACienSeEmiteSinRecortar
+319/450 Test #319: TestFormatterCSV.Test_CpuSuperiorACienSeEmiteSinRecortar .......................   Passed    0.00 sec
+        Start 320: TestFormatterCSV.Test_MetricaDuplicadaPrevaleceLaUltima
+320/450 Test #320: TestFormatterCSV.Test_MetricaDuplicadaPrevaleceLaUltima ........................   Passed    0.00 sec
+        Start 321: TestFormatterCSV.Test_RedondeoADosDecimales
+321/450 Test #321: TestFormatterCSV.Test_RedondeoADosDecimales ....................................   Passed    0.00 sec
+        Start 322: TestFormatterCSV.Test_ValoresNoFinitosGeneranFilaSinFallar
+322/450 Test #322: TestFormatterCSV.Test_ValoresNoFinitosGeneranFilaSinFallar .....................   Passed    0.00 sec
+        Start 323: TestFormatterCSV.Test_TimestampNegativoYMaximo
+323/450 Test #323: TestFormatterCSV.Test_TimestampNegativoYMaximo .................................   Passed    0.00 sec
+        Start 324: TestFormatterCSV.Test_HistorialNoAlteraElEstadoDeLaCabecera
+324/450 Test #324: TestFormatterCSV.Test_HistorialNoAlteraElEstadoDeLaCabecera ....................   Passed    0.00 sec
+        Start 325: TestFormatterText.Test_FormatoYContentType
+325/450 Test #325: TestFormatterText.Test_FormatoYContentType .....................................   Passed    0.00 sec
+        Start 326: TestFormatterText.Test_SnapshotConMetricasConocidas
+326/450 Test #326: TestFormatterText.Test_SnapshotConMetricasConocidas ............................   Passed    0.00 sec
+        Start 327: TestFormatterText.Test_SnapshotVacioUsaCeros
+327/450 Test #327: TestFormatterText.Test_SnapshotVacioUsaCeros ...................................   Passed    0.00 sec
+        Start 328: TestFormatterText.Test_AliasNetRxNetTx
+328/450 Test #328: TestFormatterText.Test_AliasNetRxNetTx .........................................   Passed    0.00 sec
+        Start 329: TestFormatterText.Test_HistorialVacioDevuelveStringVacio
+329/450 Test #329: TestFormatterText.Test_HistorialVacioDevuelveStringVacio .......................   Passed    0.00 sec
+        Start 330: TestFormatterText.Test_HistorialSeparaCadaSnapshot
+330/450 Test #330: TestFormatterText.Test_HistorialSeparaCadaSnapshot .............................   Passed    0.00 sec
+        Start 331: TestFormatterText.Test_MetricaDesconocidaSeIgnora
+331/450 Test #331: TestFormatterText.Test_MetricaDesconocidaSeIgnora ..............................   Passed    0.00 sec
+        Start 332: TestFormatterText.Test_NombreVacioSeIgnora
+332/450 Test #332: TestFormatterText.Test_NombreVacioSeIgnora .....................................   Passed    0.00 sec
+        Start 333: TestFormatterText.Test_CpuNegativaSeMuestraSinCambios
+333/450 Test #333: TestFormatterText.Test_CpuNegativaSeMuestraSinCambios ..........................   Passed    0.00 sec
+        Start 334: TestFormatterText.Test_AliasCpu
+334/450 Test #334: TestFormatterText.Test_AliasCpu ................................................   Passed    0.00 sec
+        Start 335: TestFormatterText.Test_MetricaRepetidaUsaLaUltima
+335/450 Test #335: TestFormatterText.Test_MetricaRepetidaUsaLaUltima ..............................   Passed    0.00 sec
+        Start 336: TestFormatterText.Test_FaltaRamTotalUsaCero
+336/450 Test #336: TestFormatterText.Test_FaltaRamTotalUsaCero ....................................   Passed    0.00 sec
+        Start 337: TestFormatterJSON.Test_FormatoYContentType
+337/450 Test #337: TestFormatterJSON.Test_FormatoYContentType .....................................   Passed    0.00 sec
+        Start 338: TestFormatterJSON.Test_SnapshotVacio
+338/450 Test #338: TestFormatterJSON.Test_SnapshotVacio ...........................................   Passed    0.00 sec
+        Start 339: TestFormatterJSON.Test_SnapshotConMetricas
+339/450 Test #339: TestFormatterJSON.Test_SnapshotConMetricas .....................................   Passed    0.00 sec
+        Start 340: TestFormatterJSON.Test_HistorialVacio
+340/450 Test #340: TestFormatterJSON.Test_HistorialVacio ..........................................   Passed    0.00 sec
+        Start 341: TestFormatterJSON.Test_HistorialConSnapshots
+341/450 Test #341: TestFormatterJSON.Test_HistorialConSnapshots ...................................   Passed    0.00 sec
+        Start 342: TestFormatterJSON.Test_OutputEsParseable
+342/450 Test #342: TestFormatterJSON.Test_OutputEsParseable .......................................   Passed    0.00 sec
+        Start 343: TestFormatterJSON.Test_CamposDeMetricaSeSerializan
+343/450 Test #343: TestFormatterJSON.Test_CamposDeMetricaSeSerializan .............................   Passed    0.00 sec
+        Start 344: TestFormatterJSON.Test_ValoresNoFinitosSeSerializanComoNull
+344/450 Test #344: TestFormatterJSON.Test_ValoresNoFinitosSeSerializanComoNull ....................   Passed    0.00 sec
+        Start 345: TestFormatterJSON.Test_ValoresLimiteDeValor
+345/450 Test #345: TestFormatterJSON.Test_ValoresLimiteDeValor ....................................   Passed    0.00 sec
+        Start 346: TestFormatterJSON.Test_TimestampsLimite
+346/450 Test #346: TestFormatterJSON.Test_TimestampsLimite ........................................   Passed    0.00 sec
+        Start 347: TestFormatterJSON.Test_CaracteresEspecialesSeEscapan
+347/450 Test #347: TestFormatterJSON.Test_CaracteresEspecialesSeEscapan ...........................   Passed    0.00 sec
+        Start 348: TestFormatterJSON.Test_NombreYUnidadVacios
+348/450 Test #348: TestFormatterJSON.Test_NombreYUnidadVacios .....................................   Passed    0.00 sec
+        Start 349: TestFormatterJSON.Test_Utf8InvalidoLanzaExcepcion
+349/450 Test #349: TestFormatterJSON.Test_Utf8InvalidoLanzaExcepcion ..............................   Passed    0.00 sec
+        Start 350: TestFormatterJSON.Test_HistorialConSnapshotSinMetricas
+350/450 Test #350: TestFormatterJSON.Test_HistorialConSnapshotSinMetricas .........................   Passed    0.00 sec
+        Start 351: TestFormatterJSON.Test_HistorialConservaElOrden
+351/450 Test #351: TestFormatterJSON.Test_HistorialConservaElOrden ................................   Passed    0.00 sec
+        Start 352: TestFormatterJSON.Test_HistorialConValoresNoFinitos
+352/450 Test #352: TestFormatterJSON.Test_HistorialConValoresNoFinitos ............................   Passed    0.00 sec
+        Start 353: TestFormatterJSON.Test_HistorialGrande
+353/450 Test #353: TestFormatterJSON.Test_HistorialGrande .........................................   Passed    0.06 sec
+100% tests passed, 0 tests failed out of 450
+Total Test time (real) =   2.42 sec
+Codigo CTest: 0
