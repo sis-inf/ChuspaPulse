@@ -251,7 +251,7 @@ TEST(CollectorMemoryTest, NombreEsMemory) {
   EXPECT_EQ(collector.nombre(), "memory");
 }
 
-TEST(CollectorMemoryTest, RecolectarDevuelveMetricaMemoryUsed) {
+TEST(CollectorMemoryTest, RecolectarDevuelveTotalUsadaYDisponible) {
   if (!procMeminfoDisponible()) {
     GTEST_SKIP() << "/proc/meminfo no disponible en este sistema";
   }
@@ -259,11 +259,17 @@ TEST(CollectorMemoryTest, RecolectarDevuelveMetricaMemoryUsed) {
   CollectorMemory collector;
   auto metricas = collector.recolectar();
 
-  ASSERT_EQ(metricas.size(), 1u);
-  EXPECT_EQ(metricas[0].nombre, "memory.used");
-  EXPECT_EQ(metricas[0].unidad, "bytes");
-  EXPECT_GE(metricas[0].valor, 0.0);
-  EXPECT_GT(metricas[0].timestamp, 0);
+  ASSERT_EQ(metricas.size(), 3u);
+  EXPECT_EQ(metricas[0].nombre, "memory.total");
+  EXPECT_EQ(metricas[1].nombre, "memory.used");
+  EXPECT_EQ(metricas[2].nombre, "memory.available");
+  EXPECT_GT(metricas[0].valor, 0.0);
+  EXPECT_GE(metricas[1].valor, 0.0);
+  EXPECT_GT(metricas[2].valor, 0.0);
+  for (const auto& metrica : metricas) {
+    EXPECT_EQ(metrica.unidad, "bytes");
+    EXPECT_GT(metrica.timestamp, 0);
+  }
 }
 
 TEST(CollectorMemoryTest, ValorRecolectadoNoSuperaLaMemoriaTotal) {
@@ -275,6 +281,9 @@ TEST(CollectorMemoryTest, ValorRecolectadoNoSuperaLaMemoriaTotal) {
   auto metricas = collector.recolectar();
   RamInfo info = getRamUsage();
 
-  ASSERT_EQ(metricas.size(), 1u);
-  EXPECT_LE(metricas[0].valor, static_cast<double>(info.total));
+  ASSERT_EQ(metricas.size(), 3u);
+  for (const auto& metrica : metricas) {
+    EXPECT_LE(metrica.valor, static_cast<double>(info.total))
+        << metrica.nombre;
+  }
 }

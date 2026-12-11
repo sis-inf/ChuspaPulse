@@ -37,8 +37,8 @@ public:
     /// @return La cadena "network".
     std::string nombre() const override;
 
-    /// @brief Recolecta las métricas net.rx y net.tx (en bytes) leídas de
-    /// /proc/net/dev mediante getNetUsage.
+    /// @brief Recolecta las métricas network.rx_bytes y network.tx_bytes (en
+    /// bytes) leídas de /proc/net/dev mediante getNetUsage.
     /// @return Vector con las dos métricas.
     /// @throws chuspapulse::collectors::ErrorRecoleccion si falla la lectura de
     ///         las estadísticas de red. El recolector no captura la excepción,

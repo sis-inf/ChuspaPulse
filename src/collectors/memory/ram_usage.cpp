@@ -120,8 +120,20 @@ std::vector<chuspapulse::core::Metrica> CollectorMemory::recolectar() {
 
     return {
         {
+            "memory.total",
+            static_cast<double>(ram.total),
+            "bytes",
+            timestamp
+        },
+        {
             "memory.used",
             static_cast<double>(ram.used),
+            "bytes",
+            timestamp
+        },
+        {
+            "memory.available",
+            static_cast<double>(ram.available),
             "bytes",
             timestamp
         }

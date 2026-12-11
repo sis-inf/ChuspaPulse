@@ -157,8 +157,8 @@ std::vector<chuspapulse::core::Metrica> NetworkCollector::recolectar() {
     const std::int64_t ahora = static_cast<std::int64_t>(std::time(nullptr));
 
     return {
-        {"net.rx", static_cast<double>(uso.rx_bytes_total), "bytes", ahora},
-        {"net.tx", static_cast<double>(uso.tx_bytes_total), "bytes", ahora},
+        {"network.rx_bytes", static_cast<double>(uso.rx_bytes_total), "bytes", ahora},
+        {"network.tx_bytes", static_cast<double>(uso.tx_bytes_total), "bytes", ahora},
     };
 }
 

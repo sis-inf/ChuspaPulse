@@ -49,7 +49,8 @@ public:
 
     /**
      * @brief Ejecuta una medición de memoria y devuelve las métricas obtenidas.
-     * @return Vector con la métrica "memory.used" en bytes.
+     * @return Vector con las métricas "memory.total", "memory.used" y
+     *         "memory.available" en bytes.
      * @throws chuspapulse::collectors::ErrorRecoleccion si falla la lectura de
      *         /proc/meminfo (ver getRamUsage). El llamador debe capturarla para
      *         que el fallo no aborte el proceso.

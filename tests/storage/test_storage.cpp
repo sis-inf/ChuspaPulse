@@ -13,6 +13,12 @@
 #include "storage/storage.hpp"
 #include "storage/schema.hpp"
 
+// El target test_storage solo enlaza storage.cpp y schema.cpp, así que los
+// colectores se incluyen como fuente, igual que en test_net_usage.cpp.
+#include "collectors/memory/ram_usage.cpp"
+#include "collectors/network/net_usage.cpp"
+#include "utils/logging/logger.cpp"
+
 namespace fs = std::filesystem;
 
 static chuspapulse::core::Snapshot crearSnapshot(std::int64_t timestamp) {
@@ -658,4 +664,51 @@ TEST_F(StorageTest, Test_ExportarCSV_DosVecesAlMismoArchivoSobrescribe) {
 
     archivo.close();
     fs::remove(csvPath);
+}
+
+// 38. Lo que emite CollectorMemory se guarda con valores distintos de cero
+TEST_F(StorageTest, Test_SnapshotRecolectado_GuardaMemoria) {
+    if (!std::ifstream("/proc/meminfo").is_open()) {
+        GTEST_SKIP() << "/proc/meminfo no disponible en este sistema";
+    }
+
+    chuspapulse::collectors::memory::CollectorMemory colector;
+    chuspapulse::core::Snapshot snapshot;
+    snapshot.timestamp = 100;
+    snapshot.metricas = colector.recolectar();
+
+    chuspapulse::storage::Storage storage(dbPath_);
+    storage.save(snapshot);
+
+    const auto resultado = storage.last();
+    ASSERT_TRUE(resultado.has_value());
+    EXPECT_GT(valorDe(*resultado, "memory.total"), 0.0);
+    EXPECT_GT(valorDe(*resultado, "memory.used"), 0.0);
+    EXPECT_GT(valorDe(*resultado, "memory.available"), 0.0);
+}
+
+// 39. Lo que emite NetworkCollector se guarda en las columnas de red
+TEST_F(StorageTest, Test_SnapshotRecolectado_GuardaRed) {
+    const std::string rutaRed = dbPath_ + ".net_dev";
+    {
+        std::ofstream archivo(rutaRed);
+        ASSERT_TRUE(archivo.is_open());
+        archivo << "Inter-| Receive | Transmit\n"
+                << " face |bytes packets|bytes packets\n"
+                << "eth0: 1500 10 0 0 0 0 0 0 2500 20 0 0 0 0 0 0\n";
+    }
+
+    chuspapulse::collectors::network::NetworkCollector colector(rutaRed);
+    chuspapulse::core::Snapshot snapshot;
+    snapshot.timestamp = 100;
+    snapshot.metricas = colector.recolectar();
+    fs::remove(rutaRed);
+
+    chuspapulse::storage::Storage storage(dbPath_);
+    storage.save(snapshot);
+
+    const auto resultado = storage.last();
+    ASSERT_TRUE(resultado.has_value());
+    EXPECT_DOUBLE_EQ(valorDe(*resultado, "network.rx_bytes"), 1500.0);
+    EXPECT_DOUBLE_EQ(valorDe(*resultado, "network.tx_bytes"), 2500.0);
 }
