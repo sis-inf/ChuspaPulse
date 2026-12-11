@@ -1,0 +1,3 @@
+===== PULSE-FMT1-12 =====
+Error: falta valor para --format
+Codigo CLI: 1

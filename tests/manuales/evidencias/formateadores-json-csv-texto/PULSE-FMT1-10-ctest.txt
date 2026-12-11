@@ -1,0 +1,909 @@
+Internal ctest changing into directory: /home/thaim567/ChuspaPulse/build
+Test project /home/thaim567/ChuspaPulse/build
+        Start   1: IntegrationProcessesTest.LimitPorDefectoEsDiez
+  1/450 Test   #1: IntegrationProcessesTest.LimitPorDefectoEsDiez .................................   Passed    0.01 sec
+        Start   2: IntegrationProcessesTest.LimitValidoSePropagaYAcotaLaLista
+  2/450 Test   #2: IntegrationProcessesTest.LimitValidoSePropagaYAcotaLaLista .....................   Passed    0.00 sec
+        Start   3: IntegrationProcessesTest.DevuelveLaFormaDocumentadaEnElOpenApi
+  3/450 Test   #3: IntegrationProcessesTest.DevuelveLaFormaDocumentadaEnElOpenApi .................   Passed    0.00 sec
+        Start   4: IntegrationProcessesTest.AceptaLimiteMinimoYMaximo
+  4/450 Test   #4: IntegrationProcessesTest.AceptaLimiteMinimoYMaximo .............................   Passed    0.01 sec
+        Start   5: IntegrationProcessesTest.LimitesInvalidosDevuelven400
+  5/450 Test   #5: IntegrationProcessesTest.LimitesInvalidosDevuelven400 ..........................   Passed    0.01 sec
+        Start   6: IntegrationProcessesTest.ParametroNoSoportadoDevuelve400
+  6/450 Test   #6: IntegrationProcessesTest.ParametroNoSoportadoDevuelve400 .......................   Passed    0.00 sec
+        Start   7: IntegrationProcessesTest.ListaVaciaDevuelveArregloVacio
+  7/450 Test   #7: IntegrationProcessesTest.ListaVaciaDevuelveArregloVacio ........................   Passed    0.00 sec
+        Start   8: IntegrationProcessesTest.ErrorDelRecolectorDevuelve500
+  8/450 Test   #8: IntegrationProcessesTest.ErrorDelRecolectorDevuelve500 .........................   Passed    0.00 sec
+        Start   9: TestConstruccionMetrica.ValoresExplicitos
+  9/450 Test   #9: TestConstruccionMetrica.ValoresExplicitos ......................................   Passed    0.00 sec
+        Start  10: TestConstruccionSnapshot.SnapshotConMetricas
+ 10/450 Test  #10: TestConstruccionSnapshot.SnapshotConMetricas ...................................   Passed    0.00 sec
+        Start  11: TestSnapshotVacio.SinMetricas
+ 11/450 Test  #11: TestSnapshotVacio.SinMetricas ..................................................   Passed    0.00 sec
+        Start  12: TestAgregarMetricasASnapshot.IncrementoCorrecto
+ 12/450 Test  #12: TestAgregarMetricasASnapshot.IncrementoCorrecto ................................   Passed    0.00 sec
+        Start  13: TestCopiaDeSnapshot.CopiaIndependiente
+ 13/450 Test  #13: TestCopiaDeSnapshot.CopiaIndependiente .........................................   Passed    0.00 sec
+        Start  14: TestTimestampCero.MetricaConTimestampCero
+ 14/450 Test  #14: TestTimestampCero.MetricaConTimestampCero ......................................   Passed    0.00 sec
+        Start  15: TestTimestampCero.SnapshotConTimestampCero
+ 15/450 Test  #15: TestTimestampCero.SnapshotConTimestampCero .....................................   Passed    0.00 sec
+        Start  16: TestBusquedaMetricas.RecuperarMetricaPorNombre
+ 16/450 Test  #16: TestBusquedaMetricas.RecuperarMetricaPorNombre .................................   Passed    0.00 sec
+        Start  17: TestValoresLimite.ValorNegativoSeAlmacenaSinCambios
+ 17/450 Test  #17: TestValoresLimite.ValorNegativoSeAlmacenaSinCambios ............................   Passed    0.00 sec
+        Start  18: TestValoresLimite.ValorCeroSeAlmacenaSinCambios
+ 18/450 Test  #18: TestValoresLimite.ValorCeroSeAlmacenaSinCambios ................................   Passed    0.00 sec
+        Start  19: TestValoresLimite.ValorNaNSeConservaComoNaN
+ 19/450 Test  #19: TestValoresLimite.ValorNaNSeConservaComoNaN ....................................   Passed    0.00 sec
+        Start  20: TestValoresLimite.ValorInfinitoSeConservaComoInfinito
+ 20/450 Test  #20: TestValoresLimite.ValorInfinitoSeConservaComoInfinito ..........................   Passed    0.00 sec
+        Start  21: TestCamposVacios.NombreYUnidadVacios
+ 21/450 Test  #21: TestCamposVacios.NombreYUnidadVacios ...........................................   Passed    0.00 sec
+        Start  22: TestTimestampsLimite.TimestampNegativo
+ 22/450 Test  #22: TestTimestampsLimite.TimestampNegativo .........................................   Passed    0.00 sec
+        Start  23: TestTimestampsLimite.TimestampMaximo
+ 23/450 Test  #23: TestTimestampsLimite.TimestampMaximo ...........................................   Passed    0.00 sec
+        Start  24: TestMetricasDuplicadas.NombresRepetidosSeConservan
+ 24/450 Test  #24: TestMetricasDuplicadas.NombresRepetidosSeConservan .............................   Passed    0.00 sec
+        Start  25: ArgParserTest.SinConfigConservaRutaPredeterminada
+ 25/450 Test  #25: ArgParserTest.SinConfigConservaRutaPredeterminada ..............................   Passed    0.00 sec
+        Start  26: ArgParserTest.ConfigSinValorFalla
+ 26/450 Test  #26: ArgParserTest.ConfigSinValorFalla ..............................................   Passed    0.00 sec
+        Start  27: ArgParserTest.ConfigSeguidoDeOtraOpcionFalla
+ 27/450 Test  #27: ArgParserTest.ConfigSeguidoDeOtraOpcionFalla ...................................   Passed    0.00 sec
+        Start  28: ArgParserTest.ConfigConRutaInexistenteFalla
+ 28/450 Test  #28: ArgParserTest.ConfigConRutaInexistenteFalla ....................................   Passed    0.00 sec
+        Start  29: ArgParserTest.ConfigConArchivoNoLegibleFalla
+ 29/450 Test  #29: ArgParserTest.ConfigConArchivoNoLegibleFalla ...................................   Passed    0.00 sec
+        Start  30: ArgParserTest.ConfigConRutaValidaSeGuarda
+ 30/450 Test  #30: ArgParserTest.ConfigConRutaValidaSeGuarda ......................................   Passed    0.00 sec
+        Start  31: ArgParserTest.MetricsConNombreValidoSeAplica
+ 31/450 Test  #31: ArgParserTest.MetricsConNombreValidoSeAplica ...................................   Passed    0.00 sec
+        Start  32: ArgParserTest.MetricsConVariosNombresValidosSeAplican
+ 32/450 Test  #32: ArgParserTest.MetricsConVariosNombresValidosSeAplican ..........................   Passed    0.00 sec
+        Start  33: ArgParserTest.MetricsConNombreDesconocidoFalla
+ 33/450 Test  #33: ArgParserTest.MetricsConNombreDesconocidoFalla .................................   Passed    0.00 sec
+        Start  34: ArgParserTest.MetricsMezcladasReportaDesconocidasSinModificarConfig
+ 34/450 Test  #34: ArgParserTest.MetricsMezcladasReportaDesconocidasSinModificarConfig ............   Passed    0.00 sec
+        Start  35: ArgParserTest.MetricsConListaVaciaFalla
+ 35/450 Test  #35: ArgParserTest.MetricsConListaVaciaFalla ........................................   Passed    0.00 sec
+        Start  36: ArgParserTest.MetricsConElementoVacioFalla
+ 36/450 Test  #36: ArgParserTest.MetricsConElementoVacioFalla .....................................   Passed    0.00 sec
+        Start  37: ArgParserTest.IntervalValidoSeAplica
+ 37/450 Test  #37: ArgParserTest.IntervalValidoSeAplica ...........................................   Passed    0.00 sec
+        Start  38: ArgParserTest.IntervalEnLosLimitesSeAcepta
+ 38/450 Test  #38: ArgParserTest.IntervalEnLosLimitesSeAcepta .....................................   Passed    0.00 sec
+        Start  39: ArgParserTest.IntervalNoNumericoFallaSinExcepcion
+ 39/450 Test  #39: ArgParserTest.IntervalNoNumericoFallaSinExcepcion ..............................   Passed    0.00 sec
+        Start  40: ArgParserTest.IntervalFueraDeRangoFalla
+ 40/450 Test  #40: ArgParserTest.IntervalFueraDeRangoFalla ........................................   Passed    0.00 sec
+        Start  41: ArgParserTest.IntervalSinValorFalla
+ 41/450 Test  #41: ArgParserTest.IntervalSinValorFalla ............................................   Passed    0.00 sec
+        Start  42: ArgParserTest.HelpMuestraAyudaYNoEsError
+ 42/450 Test  #42: ArgParserTest.HelpMuestraAyudaYNoEsError .......................................   Passed    0.00 sec
+        Start  43: ArgParserTest.ArgumentoInvalidoDevuelveError
+ 43/450 Test  #43: ArgParserTest.ArgumentoInvalidoDevuelveError ...................................   Passed    0.00 sec
+        Start  44: ArgParserTest.HelpTerminaConCodigoDeSalida0
+ 44/450 Test  #44: ArgParserTest.HelpTerminaConCodigoDeSalida0 ....................................   Passed    0.01 sec
+        Start  45: ArgParserTest.ArgumentoInvalidoTerminaConCodigoDeSalida1
+ 45/450 Test  #45: ArgParserTest.ArgumentoInvalidoTerminaConCodigoDeSalida1 .......................   Passed    0.01 sec
+        Start  46: ConfigSamplerTest.DefaultValues
+ 46/450 Test  #46: ConfigSamplerTest.DefaultValues ................................................   Passed    0.00 sec
+        Start  47: ConfigSamplerTest.IntervalKeepsSixtyFourBitRange
+ 47/450 Test  #47: ConfigSamplerTest.IntervalKeepsSixtyFourBitRange ...............................   Passed    0.00 sec
+        Start  48: UmbralesConfigTest.DefaultValues
+ 48/450 Test  #48: UmbralesConfigTest.DefaultValues ...............................................   Passed    0.00 sec
+        Start  49: MonitorConfigTest.DefaultValues
+ 49/450 Test  #49: MonitorConfigTest.DefaultValues ................................................   Passed    0.00 sec
+        Start  50: MonitorConfigTest.FlagsCanBeDisabledIndependently
+ 50/450 Test  #50: MonitorConfigTest.FlagsCanBeDisabledIndependently ..............................   Passed    0.00 sec
+        Start  51: ErrorConfigTest.WhatPreservesMessage
+ 51/450 Test  #51: ErrorConfigTest.WhatPreservesMessage ...........................................   Passed    0.00 sec
+        Start  52: ErrorConfigTest.EmptyMessageIsPreserved
+ 52/450 Test  #52: ErrorConfigTest.EmptyMessageIsPreserved ........................................   Passed    0.00 sec
+        Start  53: ErrorConfigTest.LongMessageIsPreserved
+ 53/450 Test  #53: ErrorConfigTest.LongMessageIsPreserved .........................................   Passed    0.00 sec
+        Start  54: ErrorConfigTest.SpecialCharactersArePreserved
+ 54/450 Test  #54: ErrorConfigTest.SpecialCharactersArePreserved ..................................   Passed    0.00 sec
+        Start  55: ErrorConfigTest.CopyPreservesMessage
+ 55/450 Test  #55: ErrorConfigTest.CopyPreservesMessage ...........................................   Passed    0.00 sec
+        Start  56: ErrorConfigTest.IsCatchableAsRuntimeError
+ 56/450 Test  #56: ErrorConfigTest.IsCatchableAsRuntimeError ......................................   Passed    0.00 sec
+        Start  57: ErrorConfigTest.IsCatchableAsStdException
+ 57/450 Test  #57: ErrorConfigTest.IsCatchableAsStdException ......................................   Passed    0.00 sec
+        Start  58: ErrorConfigTest.IsNotAnInvalidArgument
+ 58/450 Test  #58: ErrorConfigTest.IsNotAnInvalidArgument .........................................   Passed    0.00 sec
+        Start  59: ErrorConfigTest.ConstructorIsExplicit
+ 59/450 Test  #59: ErrorConfigTest.ConstructorIsExplicit ..........................................   Passed    0.00 sec
+        Start  60: ConfigTest.DefaultOutputFormatIsJson
+ 60/450 Test  #60: ConfigTest.DefaultOutputFormatIsJson ...........................................   Passed    0.00 sec
+        Start  61: ConfigTest.DefaultThresholdsMatchUmbralesConfig
+ 61/450 Test  #61: ConfigTest.DefaultThresholdsMatchUmbralesConfig ................................   Passed    0.00 sec
+        Start  62: ConfigTest.DefaultsSatisfyValidationRules
+ 62/450 Test  #62: ConfigTest.DefaultsSatisfyValidationRules ......................................   Passed    0.00 sec
+        Start  63: ConfigTest.CopyIsIndependentFromOriginal
+ 63/450 Test  #63: ConfigTest.CopyIsIndependentFromOriginal .......................................   Passed    0.00 sec
+        Start  64: ConfigTest.PortBoundariesAreStored
+ 64/450 Test  #64: ConfigTest.PortBoundariesAreStored .............................................   Passed    0.00 sec
+        Start  65: ResolverFormatoOnceTest.SinFormatExplicitoUsaOutputFormatDeLaConfig
+ 65/450 Test  #65: ResolverFormatoOnceTest.SinFormatExplicitoUsaOutputFormatDeLaConfig ............   Passed    0.00 sec
+        Start  66: ResolverFormatoOnceTest.FormatExplicitoTienePrioridadSobreLaConfig
+ 66/450 Test  #66: ResolverFormatoOnceTest.FormatExplicitoTienePrioridadSobreLaConfig .............   Passed    0.00 sec
+        Start  67: ResolverFormatoOnceTest.FormatExplicitoJsonNoSeSustituyePorLaConfig
+ 67/450 Test  #67: ResolverFormatoOnceTest.FormatExplicitoJsonNoSeSustituyePorLaConfig ............   Passed    0.00 sec
+        Start  68: ResolverFormatoOnceTest.ConfigPorDefectoDevuelveJson
+ 68/450 Test  #68: ResolverFormatoOnceTest.ConfigPorDefectoDevuelveJson ...........................   Passed    0.00 sec
+        Start  69: ConfigCompletoTest.ValoresPorDefecto
+ 69/450 Test  #69: ConfigCompletoTest.ValoresPorDefecto ...........................................   Passed    0.00 sec
+        Start  70: ConfigCompletoTest.CargaArchivoValido
+ 70/450 Test  #70: ConfigCompletoTest.CargaArchivoValido ..........................................   Passed    0.00 sec
+        Start  71: ConfigCompletoTest.CargaTodasLasSeccionesDocumentadas
+ 71/450 Test  #71: ConfigCompletoTest.CargaTodasLasSeccionesDocumentadas ..........................   Passed    0.00 sec
+        Start  72: ConfigCompletoTest.UsaValoresAnterioresCuandoFaltanClavesNuevas
+ 72/450 Test  #72: ConfigCompletoTest.UsaValoresAnterioresCuandoFaltanClavesNuevas ................   Passed    0.00 sec
+        Start  73: ConfigCompletoTest.FormatoNuevoPrioritarioPorClave
+ 73/450 Test  #73: ConfigCompletoTest.FormatoNuevoPrioritarioPorClave .............................   Passed    0.00 sec
+        Start  74: ConfigCompletoTest.PuertoNuevoInvalidoSeRechaza
+ 74/450 Test  #74: ConfigCompletoTest.PuertoNuevoInvalidoSeRechaza ................................   Passed    0.00 sec
+        Start  75: ConfigCompletoTest.IntervaloInvalidoLanzaExcepcion
+ 75/450 Test  #75: ConfigCompletoTest.IntervaloInvalidoLanzaExcepcion .............................   Passed    0.00 sec
+        Start  76: ConfigCompletoTest.CampoDesconocidoSeIgnora
+ 76/450 Test  #76: ConfigCompletoTest.CampoDesconocidoSeIgnora ....................................   Passed    0.00 sec
+        Start  77: ConfigCompletoTest.NivelLogNoDefaultSeRespeta
+ 77/450 Test  #77: ConfigCompletoTest.NivelLogNoDefaultSeRespeta ..................................   Passed    0.00 sec
+        Start  78: ConfigCompletoTest.PuertoTomlEnLimitesSeAcepta
+ 78/450 Test  #78: ConfigCompletoTest.PuertoTomlEnLimitesSeAcepta .................................   Passed    0.00 sec
+        Start  79: ConfigCompletoTest.PuertoTomlInvalidoLanzaExcepcion
+ 79/450 Test  #79: ConfigCompletoTest.PuertoTomlInvalidoLanzaExcepcion ............................   Passed    0.00 sec
+        Start  80: ConfigCompletoTest.PuertoEnvInvalidoLanzaExcepcion
+ 80/450 Test  #80: ConfigCompletoTest.PuertoEnvInvalidoLanzaExcepcion .............................   Passed    0.00 sec
+        Start  81: ConfigCompletoTest.IntervaloEnvInvalidoLanzaErrorConfig
+ 81/450 Test  #81: ConfigCompletoTest.IntervaloEnvInvalidoLanzaErrorConfig ........................   Passed    0.00 sec
+        Start  82: ConfigCompletoTest.IntervaloEnvValidoSeAcepta
+ 82/450 Test  #82: ConfigCompletoTest.IntervaloEnvValidoSeAcepta ..................................   Passed    0.00 sec
+        Start  83: ConfigCompletoTest.IntervaloEnvInvalidoConArchivoValidoLanzaErrorConfig
+ 83/450 Test  #83: ConfigCompletoTest.IntervaloEnvInvalidoConArchivoValidoLanzaErrorConfig ........   Passed    0.00 sec
+        Start  84: ConfigCompletoTest.OutputFormatTextSeAcepta
+ 84/450 Test  #84: ConfigCompletoTest.OutputFormatTextSeAcepta ....................................   Passed    0.00 sec
+        Start  85: ConfigCompletoTest.OutputFormatsSoportadosSeAceptan
+ 85/450 Test  #85: ConfigCompletoTest.OutputFormatsSoportadosSeAceptan ............................   Passed    0.00 sec
+        Start  86: ConfigCompletoTest.OutputFormatInvalidoLanzaExcepcion
+ 86/450 Test  #86: ConfigCompletoTest.OutputFormatInvalidoLanzaExcepcion ..........................   Passed    0.00 sec
+        Start  87: ConfigCompletoTest.OutputFormatInvalidoPorEnvSinArchivoLanzaExcepcion
+ 87/450 Test  #87: ConfigCompletoTest.OutputFormatInvalidoPorEnvSinArchivoLanzaExcepcion ..........   Passed    0.00 sec
+        Start  88: ConfigCompletoTest.SinIntervalCliSeUsaIntervaloPorDefecto
+ 88/450 Test  #88: ConfigCompletoTest.SinIntervalCliSeUsaIntervaloPorDefecto ......................   Passed    0.00 sec
+        Start  89: ConfigCompletoTest.SinIntervalCliSeUsaIntervaloDelArchivo
+ 89/450 Test  #89: ConfigCompletoTest.SinIntervalCliSeUsaIntervaloDelArchivo ......................   Passed    0.00 sec
+        Start  90: ConfigCompletoTest.IntervalCliPrevaleceSobreArchivo
+ 90/450 Test  #90: ConfigCompletoTest.IntervalCliPrevaleceSobreArchivo ............................   Passed    0.00 sec
+        Start  91: ConfigCompletoTest.IntervalCliPrevaleceSobreVariableDeEntorno
+ 91/450 Test  #91: ConfigCompletoTest.IntervalCliPrevaleceSobreVariableDeEntorno ..................   Passed    0.00 sec
+        Start  92: ConfigCompletoTest.IntervalCliFueraDeRangoSeRechaza
+ 92/450 Test  #92: ConfigCompletoTest.IntervalCliFueraDeRangoSeRechaza ............................   Passed    0.00 sec
+        Start  93: ConfigCompletoTest.UmbralesEnLimitesSeAceptan
+ 93/450 Test  #93: ConfigCompletoTest.UmbralesEnLimitesSeAceptan ..................................   Passed    0.00 sec
+        Start  94: ConfigCompletoTest.UmbralesFueraDeRangoLanzanExcepcion
+ 94/450 Test  #94: ConfigCompletoTest.UmbralesFueraDeRangoLanzanExcepcion .........................   Passed    0.00 sec
+        Start  95: ConfigCompletoTest.IntervaloCeroEnTomlLanzaExcepcion
+ 95/450 Test  #95: ConfigCompletoTest.IntervaloCeroEnTomlLanzaExcepcion ...........................   Passed    0.00 sec
+        Start  96: ConfigCompletoTest.ArchivoTomlInvalidoLanzaExcepcion
+ 96/450 Test  #96: ConfigCompletoTest.ArchivoTomlInvalidoLanzaExcepcion ...........................   Passed    0.00 sec
+        Start  97: ParsearPuertoTest.AceptaLimites
+ 97/450 Test  #97: ParsearPuertoTest.AceptaLimites ................................................   Passed    0.00 sec
+        Start  98: ParsearPuertoTest.RechazaInvalidos
+ 98/450 Test  #98: ParsearPuertoTest.RechazaInvalidos .............................................   Passed    0.00 sec
+        Start  99: StorageTest.Test_BaseVacia_UltimoDevuelveNullopt
+ 99/450 Test  #99: StorageTest.Test_BaseVacia_UltimoDevuelveNullopt ...............................   Passed    0.03 sec
+        Start 100: StorageTest.Test_BaseVacia_HistorialDevuelveVectorVacio
+100/450 Test #100: StorageTest.Test_BaseVacia_HistorialDevuelveVectorVacio ........................   Passed    0.02 sec
+        Start 101: StorageTest.Test_GuardarYLeerUltimo
+101/450 Test #101: StorageTest.Test_GuardarYLeerUltimo ............................................   Passed    0.02 sec
+        Start 102: StorageTest.Test_GuardarVarios_UltimoDevuelveElMasReciente
+102/450 Test #102: StorageTest.Test_GuardarVarios_UltimoDevuelveElMasReciente .....................   Passed    0.03 sec
+        Start 103: StorageTest.Test_HistorialFiltraPorRango
+103/450 Test #103: StorageTest.Test_HistorialFiltraPorRango .......................................   Passed    0.03 sec
+        Start 104: StorageTest.Test_HistorialRespetalimite
+104/450 Test #104: StorageTest.Test_HistorialRespetalimite ........................................   Passed    0.28 sec
+        Start 105: StorageTest.Test_TotalCuentaCorrectamente
+105/450 Test #105: StorageTest.Test_TotalCuentaCorrectamente ......................................   Passed    0.04 sec
+        Start 106: StorageTest.Test_PersistenciaTrasReabrir
+106/450 Test #106: StorageTest.Test_PersistenciaTrasReabrir .......................................   Passed    0.02 sec
+        Start 107: StorageTest.Test_SetMaxEntries_DescartaAntiguosFIFO
+107/450 Test #107: StorageTest.Test_SetMaxEntries_DescartaAntiguosFIFO ............................   Passed    0.03 sec
+        Start 108: StorageTest.Test_Esquema_CreaColumnasDeSnapshots
+108/450 Test #108: StorageTest.Test_Esquema_CreaColumnasDeSnapshots ...............................   Passed    0.02 sec
+        Start 109: StorageTest.Test_Esquema_CreaTablaAlertasEIndices
+109/450 Test #109: StorageTest.Test_Esquema_CreaTablaAlertasEIndices ..............................   Passed    0.02 sec
+        Start 110: StorageTest.Test_Esquema_EsIdempotente
+110/450 Test #110: StorageTest.Test_Esquema_EsIdempotente .........................................   Passed    0.03 sec
+        Start 111: StorageTest.Test_GuardarYLeer_ConservaTodasLasMetricas
+111/450 Test #111: StorageTest.Test_GuardarYLeer_ConservaTodasLasMetricas .........................   Passed    0.02 sec
+        Start 112: StorageTest.Test_ExportarCSV_UnaFilaPorSnapshot
+112/450 Test #112: StorageTest.Test_ExportarCSV_UnaFilaPorSnapshot ................................   Passed    0.02 sec
+        Start 113: StorageTest.Test_ExportarCSV_RutaInvalidaLanzaError
+113/450 Test #113: StorageTest.Test_ExportarCSV_RutaInvalidaLanzaError ............................   Passed    0.02 sec
+        Start 114: StorageTest.Test_ExportarCSV_FalloDeConsultaNoDejaCSVParcial
+114/450 Test #114: StorageTest.Test_ExportarCSV_FalloDeConsultaNoDejaCSVParcial ...................   Passed    0.02 sec
+        Start 115: StorageTest.Test_ExportarCSV_FalloAlMoverAlDestinoLanzaError
+115/450 Test #115: StorageTest.Test_ExportarCSV_FalloAlMoverAlDestinoLanzaError ...................   Passed    0.02 sec
+        Start 116: StorageTest.Test_Historial_RangoInvertidoDevuelveVacio
+116/450 Test #116: StorageTest.Test_Historial_RangoInvertidoDevuelveVacio .........................   Passed    0.02 sec
+        Start 117: StorageTest.Test_Historial_ExtremosInclusivos
+117/450 Test #117: StorageTest.Test_Historial_ExtremosInclusivos ..................................   Passed    0.02 sec
+        Start 118: StorageTest.Test_Historial_LimiteCeroDevuelveVacio
+118/450 Test #118: StorageTest.Test_Historial_LimiteCeroDevuelveVacio .............................   Passed    0.02 sec
+        Start 119: StorageTest.Test_Historial_UntilCeroSinLimiteSuperior
+119/450 Test #119: StorageTest.Test_Historial_UntilCeroSinLimiteSuperior ..........................   Passed    0.02 sec
+        Start 120: StorageTest.Test_TimestampsNegativos_SeGuardanYFiltran
+120/450 Test #120: StorageTest.Test_TimestampsNegativos_SeGuardanYFiltran .........................   Passed    0.02 sec
+        Start 121: StorageTest.Test_TimestampMaximoInt64_SeConserva
+121/450 Test #121: StorageTest.Test_TimestampMaximoInt64_SeConserva ...............................   Passed    0.02 sec
+        Start 122: StorageTest.Test_TimestampsDuplicados_SeConservanTodos
+122/450 Test #122: StorageTest.Test_TimestampsDuplicados_SeConservanTodos .........................   Passed    0.02 sec
+        Start 123: StorageTest.Test_SnapshotSinMetricas_GuardaCeros
+123/450 Test #123: StorageTest.Test_SnapshotSinMetricas_GuardaCeros ...............................   Passed    0.02 sec
+        Start 124: StorageTest.Test_SnapshotParcial_FaltantesQuedanEnCero
+124/450 Test #124: StorageTest.Test_SnapshotParcial_FaltantesQuedanEnCero .........................   Passed    0.02 sec
+        Start 125: StorageTest.Test_ValoresDecimales_SeTruncanEnColumnasEnteras
+125/450 Test #125: StorageTest.Test_ValoresDecimales_SeTruncanEnColumnasEnteras ...................   Passed    0.02 sec
+        Start 126: StorageTest.Test_ValorNaN_LanzaErrorYNoGuarda
+126/450 Test #126: StorageTest.Test_ValorNaN_LanzaErrorYNoGuarda ..................................   Passed    0.02 sec
+        Start 127: StorageTest.Test_SetMaxEntriesCero_VaciaLaBase
+127/450 Test #127: StorageTest.Test_SetMaxEntriesCero_VaciaLaBase .................................   Passed    0.03 sec
+        Start 128: StorageTest.Test_SetMaxEntries_ReducirPodaDatosExistentes
+128/450 Test #128: StorageTest.Test_SetMaxEntries_ReducirPodaDatosExistentes ......................   Passed    0.03 sec
+        Start 129: StorageTest.Test_SetMaxEntries_PodaPorTimestampNoPorInsercion
+129/450 Test #129: StorageTest.Test_SetMaxEntries_PodaPorTimestampNoPorInsercion ..................   Passed    0.03 sec
+        Start 130: StorageTest.Test_Constructor_RutaInvalidaLanzaError
+130/450 Test #130: StorageTest.Test_Constructor_RutaInvalidaLanzaError ............................   Passed    0.00 sec
+        Start 131: StorageTest.Test_ExportarCSV_BaseVaciaSoloCabecera
+131/450 Test #131: StorageTest.Test_ExportarCSV_BaseVaciaSoloCabecera .............................   Passed    0.02 sec
+        Start 132: StorageTest.Test_ExportarCSV_OrdenaPorTimestamp
+132/450 Test #132: StorageTest.Test_ExportarCSV_OrdenaPorTimestamp ................................   Passed    0.02 sec
+        Start 133: StorageTest.Test_Promedio_SinDatosDevuelveCeros
+133/450 Test #133: StorageTest.Test_Promedio_SinDatosDevuelveCeros ................................   Passed    0.02 sec
+        Start 134: StorageTest.Test_Promedio_IgnoraSnapshotsFueraDeVentana
+134/450 Test #134: StorageTest.Test_Promedio_IgnoraSnapshotsFueraDeVentana ........................   Passed    0.02 sec
+        Start 135: StorageTest.Test_ExportarCSV_DosVecesAlMismoArchivoSobrescribe
+135/450 Test #135: StorageTest.Test_ExportarCSV_DosVecesAlMismoArchivoSobrescribe .................   Passed    0.02 sec
+        Start 136: StorageTest.Test_SnapshotRecolectado_GuardaMemoria
+136/450 Test #136: StorageTest.Test_SnapshotRecolectado_GuardaMemoria .............................   Passed    0.02 sec
+        Start 137: StorageTest.Test_SnapshotRecolectado_GuardaRed
+137/450 Test #137: StorageTest.Test_SnapshotRecolectado_GuardaRed .................................   Passed    0.02 sec
+        Start 138: DiskUsageTest.TotalEsMayorACero
+138/450 Test #138: DiskUsageTest.TotalEsMayorACero ................................................   Passed    0.00 sec
+        Start 139: DiskUsageTest.LibreNoEsNegativo
+139/450 Test #139: DiskUsageTest.LibreNoEsNegativo ................................................   Passed    0.00 sec
+        Start 140: DiskUsageTest.UsadoNoEsNegativo
+140/450 Test #140: DiskUsageTest.UsadoNoEsNegativo ................................................   Passed    0.00 sec
+        Start 141: DiskUsageTest.ConsistenciaUsadoMasLibre
+141/450 Test #141: DiskUsageTest.ConsistenciaUsadoMasLibre ........................................   Passed    0.00 sec
+        Start 142: DiskUsageTest.PorcentajesDelRecolectorRealEstanEntreCeroYCien
+142/450 Test #142: DiskUsageTest.PorcentajesDelRecolectorRealEstanEntreCeroYCien ..................   Passed    0.00 sec
+        Start 143: DiskUsageTest.PorcentajesDelRecolectorRealSumanCien
+143/450 Test #143: DiskUsageTest.PorcentajesDelRecolectorRealSumanCien ............................   Passed    0.00 sec
+        Start 144: DiskUsageTest.RecolectorRealCalculaUsadoComoTotalMenosLibre
+144/450 Test #144: DiskUsageTest.RecolectorRealCalculaUsadoComoTotalMenosLibre ....................   Passed    0.00 sec
+        Start 145: DiskUsageTest.RutaInexistenteLanzaRuntimeError
+145/450 Test #145: DiskUsageTest.RutaInexistenteLanzaRuntimeError .................................   Passed    0.00 sec
+        Start 146: DiskUsageTest.RutaVaciaLanzaRuntimeError
+146/450 Test #146: DiskUsageTest.RutaVaciaLanzaRuntimeError .......................................   Passed    0.00 sec
+        Start 147: DiskUsageTest.RutaAnidadaInexistenteLanzaRuntimeError
+147/450 Test #147: DiskUsageTest.RutaAnidadaInexistenteLanzaRuntimeError ..........................   Passed    0.00 sec
+        Start 148: DiskUsageTest.EspacioLibreNoSuperaTotal
+148/450 Test #148: DiskUsageTest.EspacioLibreNoSuperaTotal ........................................   Passed    0.00 sec
+        Start 149: DiskCollectorTest.NombreDelRecolectorEsDisk
+149/450 Test #149: DiskCollectorTest.NombreDelRecolectorEsDisk ....................................   Passed    0.00 sec
+        Start 150: DiskCollectorTest.EntregaExactamenteTresMetricas
+150/450 Test #150: DiskCollectorTest.EntregaExactamenteTresMetricas ...............................   Passed    0.00 sec
+        Start 151: DiskCollectorTest.EntregaLasMetricasDelSistemaDeArchivosRaiz
+151/450 Test #151: DiskCollectorTest.EntregaLasMetricasDelSistemaDeArchivosRaiz ...................   Passed    0.00 sec
+        Start 152: DiskCollectorTest.NoEntregaMetricasDeMontajesVirtuales
+152/450 Test #152: DiskCollectorTest.NoEntregaMetricasDeMontajesVirtuales .........................   Passed    0.00 sec
+        Start 153: DiskCollectorTest.LosValoresCoincidenConLaLecturaDelDisco
+153/450 Test #153: DiskCollectorTest.LosValoresCoincidenConLaLecturaDelDisco ......................   Passed    0.00 sec
+        Start 154: DiskCollectorTest.MetricasSonFinitasYNoNegativas
+154/450 Test #154: DiskCollectorTest.MetricasSonFinitasYNoNegativas ...............................   Passed    0.00 sec
+        Start 155: TestFormatterPrometheus.Test_FormatoYContentType
+155/450 Test #155: TestFormatterPrometheus.Test_FormatoYContentType ...............................   Passed    0.00 sec
+        Start 156: TestFormatterPrometheus.Test_TransformacionDeNombres
+156/450 Test #156: TestFormatterPrometheus.Test_TransformacionDeNombres ...........................   Passed    0.00 sec
+        Start 157: TestFormatterPrometheus.Test_EstructuraDeLineas
+157/450 Test #157: TestFormatterPrometheus.Test_EstructuraDeLineas ................................   Passed    0.00 sec
+        Start 158: TestFormatterPrometheus.Test_TipoGaugeParaUsoYCapacidad
+158/450 Test #158: TestFormatterPrometheus.Test_TipoGaugeParaUsoYCapacidad ........................   Passed    0.00 sec
+        Start 159: TestFormatterPrometheus.Test_RedAcumuladaSeExportaComoCounter
+159/450 Test #159: TestFormatterPrometheus.Test_RedAcumuladaSeExportaComoCounter ..................   Passed    0.00 sec
+        Start 160: TestFormatterPrometheus.Test_HelpEsEspecificoPorMetrica
+160/450 Test #160: TestFormatterPrometheus.Test_HelpEsEspecificoPorMetrica ........................   Passed    0.00 sec
+        Start 161: TestFormatterPrometheus.Test_HelpDesconocidoIncluyeElNombre
+161/450 Test #161: TestFormatterPrometheus.Test_HelpDesconocidoIncluyeElNombre ....................   Passed    0.00 sec
+        Start 162: TestFormatterPrometheus.Test_RedConEtiquetasConservaElTipoCounter
+162/450 Test #162: TestFormatterPrometheus.Test_RedConEtiquetasConservaElTipoCounter ..............   Passed    0.00 sec
+        Start 163: TestFormatterPrometheus.Test_SnapshotVacio
+163/450 Test #163: TestFormatterPrometheus.Test_SnapshotVacio .....................................   Passed    0.00 sec
+        Start 164: TestFormatterPrometheus.Test_HistorialVacioDevuelveStringVacio
+164/450 Test #164: TestFormatterPrometheus.Test_HistorialVacioDevuelveStringVacio .................   Passed    0.00 sec
+        Start 165: TestFormatterPrometheus.Test_HistorialConSnapshots_DevuelveSoloElUltimo
+165/450 Test #165: TestFormatterPrometheus.Test_HistorialConSnapshots_DevuelveSoloElUltimo ........   Passed    0.00 sec
+        Start 166: TestFormatterPrometheus.Test_VariasInstanciasMismaMetrica_UnSoloHelpYType
+166/450 Test #166: TestFormatterPrometheus.Test_VariasInstanciasMismaMetrica_UnSoloHelpYType ......   Passed    0.00 sec
+        Start 167: TestFormatterPrometheus.Test_MetricasIntercaladas_SeAgrupanPorNombre
+167/450 Test #167: TestFormatterPrometheus.Test_MetricasIntercaladas_SeAgrupanPorNombre ...........   Passed    0.00 sec
+        Start 168: TestFormatterPrometheus.Test_Normalizar_Puntos
+168/450 Test #168: TestFormatterPrometheus.Test_Normalizar_Puntos .................................   Passed    0.00 sec
+        Start 169: TestFormatterPrometheus.Test_Normalizar_Guiones
+169/450 Test #169: TestFormatterPrometheus.Test_Normalizar_Guiones ................................   Passed    0.00 sec
+        Start 170: TestFormatterPrometheus.Test_Normalizar_Espacios
+170/450 Test #170: TestFormatterPrometheus.Test_Normalizar_Espacios ...............................   Passed    0.00 sec
+        Start 171: TestFormatterPrometheus.Test_Normalizar_NombreValidoNoCambia
+171/450 Test #171: TestFormatterPrometheus.Test_Normalizar_NombreValidoNoCambia ...................   Passed    0.00 sec
+        Start 172: TestFormatterPrometheus.Test_Normalizar_OtrosCaracteresYDosPuntos
+172/450 Test #172: TestFormatterPrometheus.Test_Normalizar_OtrosCaracteresYDosPuntos ..............   Passed    0.00 sec
+        Start 173: TestFormatterPrometheus.Test_Normalizar_EsDeterminista
+173/450 Test #173: TestFormatterPrometheus.Test_Normalizar_EsDeterminista .........................   Passed    0.00 sec
+        Start 174: TestFormatterPrometheus.Test_NombresExportadosCumplenSintaxis
+174/450 Test #174: TestFormatterPrometheus.Test_NombresExportadosCumplenSintaxis ..................   Passed    0.00 sec
+        Start 175: TestFormatterPrometheus.Test_ColisionNoSeFusionaEnSilencio
+175/450 Test #175: TestFormatterPrometheus.Test_ColisionNoSeFusionaEnSilencio .....................   Passed    0.00 sec
+        Start 176: TestFormatterPrometheus.Test_ColisionEscapaElNombreOriginalEnHelp
+176/450 Test #176: TestFormatterPrometheus.Test_ColisionEscapaElNombreOriginalEnHelp ..............   Passed    0.00 sec
+        Start 177: TestFormatterPrometheus.Test_ColisionEsDeterministaSinImportarElOrden
+177/450 Test #177: TestFormatterPrometheus.Test_ColisionEsDeterministaSinImportarElOrden ..........   Passed    0.00 sec
+        Start 178: TestFormatterPrometheus.Test_Normalizar_NombreVacio
+178/450 Test #178: TestFormatterPrometheus.Test_Normalizar_NombreVacio ............................   Passed    0.00 sec
+        Start 179: TestFormatterPrometheus.Test_Normalizar_BytesNoAscii_UnGuionBajoPorByte
+179/450 Test #179: TestFormatterPrometheus.Test_Normalizar_BytesNoAscii_UnGuionBajoPorByte ........   Passed    0.00 sec
+        Start 180: TestFormatterPrometheus.Test_Normalizar_EmpiezaConDigito_QuedaValido
+180/450 Test #180: TestFormatterPrometheus.Test_Normalizar_EmpiezaConDigito_QuedaValido ...........   Passed    0.00 sec
+        Start 181: TestFormatterPrometheus.Test_Normalizar_SaltoDeLineaYTabulador
+181/450 Test #181: TestFormatterPrometheus.Test_Normalizar_SaltoDeLineaYTabulador .................   Passed    0.00 sec
+        Start 182: TestFormatterPrometheus.Test_Normalizar_NombreMuyLargo
+182/450 Test #182: TestFormatterPrometheus.Test_Normalizar_NombreMuyLargo .........................   Passed    0.00 sec
+        Start 183: TestFormatterPrometheus.Test_SnapshotVacio_DevuelveCadenaVacia
+183/450 Test #183: TestFormatterPrometheus.Test_SnapshotVacio_DevuelveCadenaVacia .................   Passed    0.00 sec
+        Start 184: TestFormatterPrometheus.Test_SalidaExacta_UnaMetrica
+184/450 Test #184: TestFormatterPrometheus.Test_SalidaExacta_UnaMetrica ...........................   Passed    0.00 sec
+        Start 185: TestFormatterPrometheus.Test_SalidaExacta_UnaLineaEnBlancoEntreFamilias
+185/450 Test #185: TestFormatterPrometheus.Test_SalidaExacta_UnaLineaEnBlancoEntreFamilias ........   Passed    0.00 sec
+        Start 186: TestFormatterPrometheus.Test_NombreVacio_UsaSoloElPrefijo
+186/450 Test #186: TestFormatterPrometheus.Test_NombreVacio_UsaSoloElPrefijo ......................   Passed    0.00 sec
+        Start 187: TestFormatterPrometheus.Test_NombreConSaltoDeLinea_NoRompeLaSalida
+187/450 Test #187: TestFormatterPrometheus.Test_NombreConSaltoDeLinea_NoRompeLaSalida .............   Passed    0.00 sec
+        Start 188: TestFormatterPrometheus.Test_Formatear_EsIdempotente
+188/450 Test #188: TestFormatterPrometheus.Test_Formatear_EsIdempotente ...........................   Passed    0.00 sec
+        Start 189: TestFormatterPrometheus.Test_TimestampYUnidadNoAparecenEnLaSalida
+189/450 Test #189: TestFormatterPrometheus.Test_TimestampYUnidadNoAparecenEnLaSalida ..............   Passed    0.00 sec
+        Start 190: TestFormatterPrometheus.Test_Valores_CeroNegativoYDecimal
+190/450 Test #190: TestFormatterPrometheus.Test_Valores_CeroNegativoYDecimal ......................   Passed    0.00 sec
+        Start 191: TestFormatterPrometheus.Test_Valores_PrecisionDe15Digitos
+191/450 Test #191: TestFormatterPrometheus.Test_Valores_PrecisionDe15Digitos ......................   Passed    0.00 sec
+        Start 192: TestFormatterPrometheus.Test_Valores_MuyGrandeUsaNotacionCientifica
+192/450 Test #192: TestFormatterPrometheus.Test_Valores_MuyGrandeUsaNotacionCientifica ............   Passed    0.00 sec
+        Start 193: TestFormatterPrometheus.Test_Valores_NaNEInfinito_NoLanzanYConservanElNombre
+193/450 Test #193: TestFormatterPrometheus.Test_Valores_NaNEInfinito_NoLanzanYConservanElNombre ...   Passed    0.00 sec
+        Start 194: TestFormatterPrometheus.Test_MuchasMetricas_UnaFamiliaPorNombre
+194/450 Test #194: TestFormatterPrometheus.Test_MuchasMetricas_UnaFamiliaPorNombre ................   Passed    0.01 sec
+        Start 195: TestFormatterPrometheus.Test_Historial_UnSoloSnapshot_IgualAFormatear
+195/450 Test #195: TestFormatterPrometheus.Test_Historial_UnSoloSnapshot_IgualAFormatear ..........   Passed    0.00 sec
+        Start 196: TestFormatterPrometheus.Test_Historial_UltimoSnapshotVacio_DevuelveVacio
+196/450 Test #196: TestFormatterPrometheus.Test_Historial_UltimoSnapshotVacio_DevuelveVacio .......   Passed    0.00 sec
+        Start 197: TestFormatterPrometheus.Test_Colision_SufijoEsHashDe8DigitosHex
+197/450 Test #197: TestFormatterPrometheus.Test_Colision_SufijoEsHashDe8DigitosHex ................   Passed    0.00 sec
+        Start 198: TestFormatterPrometheus.Test_Colision_TresNombresGeneranTresFamilias
+198/450 Test #198: TestFormatterPrometheus.Test_Colision_TresNombresGeneranTresFamilias ...........   Passed    0.00 sec
+        Start 199: TestFormatterPrometheus.Test_Colision_ConservaLasEtiquetas
+199/450 Test #199: TestFormatterPrometheus.Test_Colision_ConservaLasEtiquetas .....................   Passed    0.00 sec
+        Start 200: TestFormatterPrometheus.Test_Colision_SaltoDeLineaEnNombreOriginalSeEscapa
+200/450 Test #200: TestFormatterPrometheus.Test_Colision_SaltoDeLineaEnNombreOriginalSeEscapa .....   Passed    0.00 sec
+        Start 201: TestFormatterPrometheus.Test_NombreRepetido_NoEsColision
+201/450 Test #201: TestFormatterPrometheus.Test_NombreRepetido_NoEsColision .......................   Passed    0.00 sec
+        Start 202: RamUsageTest.RetornaBytesCorrectedParaEntradaConocida
+202/450 Test #202: RamUsageTest.RetornaBytesCorrectedParaEntradaConocida ..........................   Passed    0.00 sec
+        Start 203: RamUsageTest.LanzaRuntimeErrorParaRutaInexistente
+203/450 Test #203: RamUsageTest.LanzaRuntimeErrorParaRutaInexistente ..............................   Passed    0.00 sec
+        Start 204: RamUsageTest.MemoriaTotalEnCeroLanzaError
+204/450 Test #204: RamUsageTest.MemoriaTotalEnCeroLanzaError ......................................   Passed    0.00 sec
+        Start 205: RamUsageTest.MemoriaDisponibleEnCeroLanzaError
+205/450 Test #205: RamUsageTest.MemoriaDisponibleEnCeroLanzaError .................................   Passed    0.00 sec
+        Start 206: RamUsageTest.ArchivoVacioLanzaError
+206/450 Test #206: RamUsageTest.ArchivoVacioLanzaError ............................................   Passed    0.00 sec
+        Start 207: RamUsageTest.FaltaMemAvailableLanzaError
+207/450 Test #207: RamUsageTest.FaltaMemAvailableLanzaError .......................................   Passed    0.00 sec
+        Start 208: RamUsageTest.MemoriaTotalIgualDisponible
+208/450 Test #208: RamUsageTest.MemoriaTotalIgualDisponible .......................................   Passed    0.00 sec
+        Start 209: IntegrationCargaConfigTest.RutaInexistenteCargaValoresPorDefecto
+209/450 Test #209: IntegrationCargaConfigTest.RutaInexistenteCargaValoresPorDefecto ...............   Passed    0.00 sec
+        Start 210: IntegrationCargaConfigTest.RutaInexistenteAplicaVariablesDeEntorno
+210/450 Test #210: IntegrationCargaConfigTest.RutaInexistenteAplicaVariablesDeEntorno .............   Passed    0.00 sec
+        Start 211: IntegrationCargaConfigTest.ArchivoValidoCargaValoresDelToml
+211/450 Test #211: IntegrationCargaConfigTest.ArchivoValidoCargaValoresDelToml ....................   Passed    0.00 sec
+        Start 212: IntegrationCargaConfigTest.ClavesAusentesUsanValoresPorDefecto
+212/450 Test #212: IntegrationCargaConfigTest.ClavesAusentesUsanValoresPorDefecto .................   Passed    0.00 sec
+        Start 213: IntegrationCargaConfigTest.VariablesDeEntornoSobrescribenElToml
+213/450 Test #213: IntegrationCargaConfigTest.VariablesDeEntornoSobrescribenElToml ................   Passed    0.00 sec
+        Start 214: IntegrationCargaConfigTest.TomlMalFormadoLanzaErrorConfig
+214/450 Test #214: IntegrationCargaConfigTest.TomlMalFormadoLanzaErrorConfig ......................   Passed    0.00 sec
+        Start 215: IntegrationCargaConfigTest.NivelLogNoPermitidoLanzaInvalidArgument
+215/450 Test #215: IntegrationCargaConfigTest.NivelLogNoPermitidoLanzaInvalidArgument .............   Passed    0.00 sec
+        Start 216: IntegrationCargaConfigTest.UmbralesNegativosLanzanInvalidArgument
+216/450 Test #216: IntegrationCargaConfigTest.UmbralesNegativosLanzanInvalidArgument ..............   Passed    0.00 sec
+        Start 217: IntegrationCargaConfigTest.UmbralesMayoresA100LanzanInvalidArgument
+217/450 Test #217: IntegrationCargaConfigTest.UmbralesMayoresA100LanzanInvalidArgument ............   Passed    0.00 sec
+        Start 218: IntegrationCargaConfigTest.UmbralesEnLimiteInferiorSeAceptan
+218/450 Test #218: IntegrationCargaConfigTest.UmbralesEnLimiteInferiorSeAceptan ...................   Passed    0.00 sec
+        Start 219: IntegrationCargaConfigTest.UmbralesEnLimiteSuperiorSeAceptan
+219/450 Test #219: IntegrationCargaConfigTest.UmbralesEnLimiteSuperiorSeAceptan ...................   Passed    0.00 sec
+        Start 220: IntegrationCargaConfigTest.IntervaloCeroLanzaInvalidArgument
+220/450 Test #220: IntegrationCargaConfigTest.IntervaloCeroLanzaInvalidArgument ...................   Passed    0.00 sec
+        Start 221: IntegrationCargaConfigTest.IntervaloNegativoLanzaInvalidArgument
+221/450 Test #221: IntegrationCargaConfigTest.IntervaloNegativoLanzaInvalidArgument ...............   Passed    0.00 sec
+        Start 222: IntegrationCargaConfigTest.PuertoCeroLanzaInvalidArgument
+222/450 Test #222: IntegrationCargaConfigTest.PuertoCeroLanzaInvalidArgument ......................   Passed    0.00 sec
+        Start 223: IntegrationCargaConfigTest.PuertoMayorA65535LanzaInvalidArgument
+223/450 Test #223: IntegrationCargaConfigTest.PuertoMayorA65535LanzaInvalidArgument ...............   Passed    0.00 sec
+        Start 224: IntegrationCargaConfigTest.PuertoEnLimiteInferiorSeAcepta
+224/450 Test #224: IntegrationCargaConfigTest.PuertoEnLimiteInferiorSeAcepta ......................   Passed    0.00 sec
+        Start 225: IntegrationCargaConfigTest.PuertoEnLimiteSuperiorSeAcepta
+225/450 Test #225: IntegrationCargaConfigTest.PuertoEnLimiteSuperiorSeAcepta ......................   Passed    0.00 sec
+        Start 226: IntegrationCargaConfigTest.PuertoInvalidoEnVariableEntornoLanzaError
+226/450 Test #226: IntegrationCargaConfigTest.PuertoInvalidoEnVariableEntornoLanzaError ...........   Passed    0.00 sec
+        Start 227: IntegrationCargaConfigTest.IntervaloCeroEnVariableEntornoLanzaError
+227/450 Test #227: IntegrationCargaConfigTest.IntervaloCeroEnVariableEntornoLanzaError ............   Passed    0.00 sec
+        Start 228: IntegrationCargaConfigTest.IntervaloNegativoEnVariableEntornoLanzaError
+228/450 Test #228: IntegrationCargaConfigTest.IntervaloNegativoEnVariableEntornoLanzaError ........   Passed    0.00 sec
+        Start 229: IntegrationCargaConfigTest.RecargarArchivoValidoActualizaLaConfiguracion
+229/450 Test #229: IntegrationCargaConfigTest.RecargarArchivoValidoActualizaLaConfiguracion .......   Passed    0.00 sec
+        Start 230: IntegrationCargaConfigTest.RecargarTomlMalFormadoConservaLaConfiguracion
+230/450 Test #230: IntegrationCargaConfigTest.RecargarTomlMalFormadoConservaLaConfiguracion .......   Passed    0.00 sec
+        Start 231: IntegrationCargaConfigTest.RecargarValorInvalidoConservaLaConfiguracion
+231/450 Test #231: IntegrationCargaConfigTest.RecargarValorInvalidoConservaLaConfiguracion ........   Passed    0.00 sec
+        Start 232: IntegrationCargaConfigTest.RecargarArchivoInexistenteConservaLaConfiguracion
+232/450 Test #232: IntegrationCargaConfigTest.RecargarArchivoInexistenteConservaLaConfiguracion ...   Passed    0.00 sec
+        Start 233: IntegrationCargaConfigTest.CamposModificadosIndicaLosCambios
+233/450 Test #233: IntegrationCargaConfigTest.CamposModificadosIndicaLosCambios ...................   Passed    0.00 sec
+        Start 234: SenalRecargaTest.SighupSolicitaRecargaSinTerminarElProceso
+234/450 Test #234: SenalRecargaTest.SighupSolicitaRecargaSinTerminarElProceso .....................   Passed    0.00 sec
+        Start 235: IntegrationAlertsHistoryErroresTest.ParametrosValidosDevuelven200
+235/450 Test #235: IntegrationAlertsHistoryErroresTest.ParametrosValidosDevuelven200 ..............   Passed    0.01 sec
+        Start 236: IntegrationAlertsHistoryErroresTest.LimiteNoNumericoDevuelve400
+236/450 Test #236: IntegrationAlertsHistoryErroresTest.LimiteNoNumericoDevuelve400 ................   Passed    0.01 sec
+        Start 237: IntegrationAlertsHistoryErroresTest.LimiteConCaracteresSobrantesDevuelve400
+237/450 Test #237: IntegrationAlertsHistoryErroresTest.LimiteConCaracteresSobrantesDevuelve400 ....   Passed    0.00 sec
+        Start 238: IntegrationAlertsHistoryErroresTest.LimiteFueraDeRangoDevuelve400
+238/450 Test #238: IntegrationAlertsHistoryErroresTest.LimiteFueraDeRangoDevuelve400 ..............   Passed    0.01 sec
+        Start 239: IntegrationAlertsHistoryErroresTest.OffsetInvalidoDevuelve400
+239/450 Test #239: IntegrationAlertsHistoryErroresTest.OffsetInvalidoDevuelve400 ..................   Passed    0.00 sec
+        Start 240: AlertaUmbralTest.OperadorMayorDisparaCuandoSuperaUmbral
+240/450 Test #240: AlertaUmbralTest.OperadorMayorDisparaCuandoSuperaUmbral ........................   Passed    0.00 sec
+        Start 241: AlertaUmbralTest.OperadorMayorNoDisparaSiEstaPorDebajo
+241/450 Test #241: AlertaUmbralTest.OperadorMayorNoDisparaSiEstaPorDebajo .........................   Passed    0.00 sec
+        Start 242: AlertaUmbralTest.OperadorMenorDisparaCuandoEsInferiorAlUmbral
+242/450 Test #242: AlertaUmbralTest.OperadorMenorDisparaCuandoEsInferiorAlUmbral ..................   Passed    0.00 sec
+        Start 243: AlertaUmbralTest.LanzaInvalidArgumentSiElOperadorEsInvalido
+243/450 Test #243: AlertaUmbralTest.LanzaInvalidArgumentSiElOperadorEsInvalido ....................   Passed    0.00 sec
+        Start 244: AlertaUmbralTest.MensajeRetornaStringNoVacio
+244/450 Test #244: AlertaUmbralTest.MensajeRetornaStringNoVacio ...................................   Passed    0.00 sec
+        Start 245: AlertaUmbralTest.ConstructorLanzaInvalidArgumentSiLaMetricaNoExiste
+245/450 Test #245: AlertaUmbralTest.ConstructorLanzaInvalidArgumentSiLaMetricaNoExiste ............   Passed    0.00 sec
+        Start 246: AlertaUmbralTest.ErrorDeMetricaIdentificaLaMetricaInvalida
+246/450 Test #246: AlertaUmbralTest.ErrorDeMetricaIdentificaLaMetricaInvalida .....................   Passed    0.00 sec
+        Start 247: AlertaUmbralTest.ConstructorLanzaInvalidArgumentSiLaMetricaEstaVacia
+247/450 Test #247: AlertaUmbralTest.ConstructorLanzaInvalidArgumentSiLaMetricaEstaVacia ...........   Passed    0.00 sec
+        Start 248: AlertaUmbralTest.ErrorDeOperadorIdentificaElOperadorInvalido
+248/450 Test #248: AlertaUmbralTest.ErrorDeOperadorIdentificaElOperadorInvalido ...................   Passed    0.00 sec
+        Start 249: AlertaUmbralTest.ConstructorAceptaTodasLasMetricasValidas
+249/450 Test #249: AlertaUmbralTest.ConstructorAceptaTodasLasMetricasValidas ......................   Passed    0.00 sec
+        Start 250: AlertaUmbralTest.ValorActualDevuelveElCampoDeLaMetrica
+250/450 Test #250: AlertaUmbralTest.ValorActualDevuelveElCampoDeLaMetrica .........................   Passed    0.00 sec
+        Start 251: AlertaUmbralTest.GettersRetornanLosDatosDeConstruccion
+251/450 Test #251: AlertaUmbralTest.GettersRetornanLosDatosDeConstruccion .........................   Passed    0.00 sec
+        Start 252: AlertaUmbralTest.OperadorMayorNoDisparaCuandoValorEsIgualAlUmbral
+252/450 Test #252: AlertaUmbralTest.OperadorMayorNoDisparaCuandoValorEsIgualAlUmbral ..............   Passed    0.00 sec
+        Start 253: AlertaUmbralTest.OperadorMenorNoDisparaCuandoValorEsIgualAlUmbral
+253/450 Test #253: AlertaUmbralTest.OperadorMenorNoDisparaCuandoValorEsIgualAlUmbral ..............   Passed    0.00 sec
+        Start 254: AlertaUmbralTest.EvaluarDiskDisparaCuandoSuperaUmbral
+254/450 Test #254: AlertaUmbralTest.EvaluarDiskDisparaCuandoSuperaUmbral ..........................   Passed    0.00 sec
+        Start 255: AlertaUmbralTest.EvaluarRxBytesDisparaCuandoSuperaUmbral
+255/450 Test #255: AlertaUmbralTest.EvaluarRxBytesDisparaCuandoSuperaUmbral .......................   Passed    0.00 sec
+        Start 256: AlertaUmbralTest.EvaluarTxBytesDisparaCuandoSuperaUmbral
+256/450 Test #256: AlertaUmbralTest.EvaluarTxBytesDisparaCuandoSuperaUmbral .......................   Passed    0.00 sec
+        Start 257: AlertaUmbralTest.AliasCpuEquivaleACpuUsagePct
+257/450 Test #257: AlertaUmbralTest.AliasCpuEquivaleACpuUsagePct ..................................   Passed    0.00 sec
+        Start 258: AlertaUmbralTest.MensajeContieneMetricaYOperador
+258/450 Test #258: AlertaUmbralTest.MensajeContieneMetricaYOperador ...............................   Passed    0.00 sec
+        Start 259: AlertaUmbralTest.ConstructorRechazaMetricaConMayusculas
+259/450 Test #259: AlertaUmbralTest.ConstructorRechazaMetricaConMayusculas ........................   Passed    0.00 sec
+        Start 260: AlertaUmbralTest.ConstructorRechazaMetricaConEspacios
+260/450 Test #260: AlertaUmbralTest.ConstructorRechazaMetricaConEspacios ..........................   Passed    0.00 sec
+        Start 261: AlertaUmbralTest.OperadorMayorDisparaJustoPorEncimaDelUmbral
+261/450 Test #261: AlertaUmbralTest.OperadorMayorDisparaJustoPorEncimaDelUmbral ...................   Passed    0.00 sec
+        Start 262: AlertaUmbralTest.OperadorMenorDisparaJustoPorDebajoDelUmbral
+262/450 Test #262: AlertaUmbralTest.OperadorMenorDisparaJustoPorDebajoDelUmbral ...................   Passed    0.00 sec
+        Start 263: GestorAlertasTest.CallbackSeLlamaCuandoAlertaSeDispara
+263/450 Test #263: GestorAlertasTest.CallbackSeLlamaCuandoAlertaSeDispara .........................   Passed    0.00 sec
+        Start 264: GestorAlertasTest.CallbackNoSeLlamaCuandoNoSeDisparaAlerta
+264/450 Test #264: GestorAlertasTest.CallbackNoSeLlamaCuandoNoSeDisparaAlerta .....................   Passed    0.00 sec
+        Start 265: GestorAlertasTest.DosAlertasActivasLlamanDosVeces
+265/450 Test #265: GestorAlertasTest.DosAlertasActivasLlamanDosVeces ..............................   Passed    0.00 sec
+        Start 266: GestorAlertasTest.EvaluarSinAlertasNoFalla
+266/450 Test #266: GestorAlertasTest.EvaluarSinAlertasNoFalla .....................................   Passed    0.00 sec
+        Start 267: GestorAlertasTest.ValorIgualAlUmbralNoDisparaConOperadorMayor
+267/450 Test #267: GestorAlertasTest.ValorIgualAlUmbralNoDisparaConOperadorMayor ..................   Passed    0.00 sec
+        Start 268: GestorAlertasTest.ValorIgualAlUmbralNoDisparaConOperadorMenor
+268/450 Test #268: GestorAlertasTest.ValorIgualAlUmbralNoDisparaConOperadorMenor ..................   Passed    0.00 sec
+        Start 269: GestorAlertasTest.ValorJustoPorEncimaDelUmbralDisparaConOperadorMayor
+269/450 Test #269: GestorAlertasTest.ValorJustoPorEncimaDelUmbralDisparaConOperadorMayor ..........   Passed    0.00 sec
+        Start 270: GestorAlertasTest.ValorJustoPorDebajoDelUmbralDisparaConOperadorMenor
+270/450 Test #270: GestorAlertasTest.ValorJustoPorDebajoDelUmbralDisparaConOperadorMenor ..........   Passed    0.00 sec
+        Start 271: GestorAlertasTest.AliasCpuUsagePctSeEvaluaComoCpu
+271/450 Test #271: GestorAlertasTest.AliasCpuUsagePctSeEvaluaComoCpu ..............................   Passed    0.00 sec
+        Start 272: GestorAlertasTest.MetricaDesconocidaLanzaInvalidArgumentYNoLlamaAlCallback
+272/450 Test #272: GestorAlertasTest.MetricaDesconocidaLanzaInvalidArgumentYNoLlamaAlCallback .....   Passed    0.00 sec
+        Start 273: GestorAlertasTest.SinCallbackNoEvaluaAlertasConMetricaDesconocida
+273/450 Test #273: GestorAlertasTest.SinCallbackNoEvaluaAlertasConMetricaDesconocida ..............   Passed    0.00 sec
+        Start 274: GestorAlertasTest.CallbackVacioNoFalla
+274/450 Test #274: GestorAlertasTest.CallbackVacioNoFalla .........................................   Passed    0.00 sec
+        Start 275: GestorAlertasTest.CallbackReemplazadoSoloNotificaAlUltimo
+275/450 Test #275: GestorAlertasTest.CallbackReemplazadoSoloNotificaAlUltimo ......................   Passed    0.00 sec
+        Start 276: GestorAlertasTest.CallbackQueLanzaExcepcionLaPropaga
+276/450 Test #276: GestorAlertasTest.CallbackQueLanzaExcepcionLaPropaga ...........................   Passed    0.00 sec
+        Start 277: GestorAlertasTest.OperadorInvalidoLanzaInvalidArgumentAlCrearLaAlerta
+277/450 Test #277: GestorAlertasTest.OperadorInvalidoLanzaInvalidArgumentAlCrearLaAlerta ..........   Passed    0.00 sec
+        Start 278: GestorAlertasTest.CantidadAlertasCuentaLasAlertasRegistradas
+278/450 Test #278: GestorAlertasTest.CantidadAlertasCuentaLasAlertasRegistradas ...................   Passed    0.00 sec
+        Start 279: GestorAlertasTest.AlertaDuplicadaSeNotificaDosVeces
+279/450 Test #279: GestorAlertasTest.AlertaDuplicadaSeNotificaDosVeces ............................   Passed    0.00 sec
+        Start 280: GestorAlertasTest.CallbackRecibeElMensajeDeLaAlerta
+280/450 Test #280: GestorAlertasTest.CallbackRecibeElMensajeDeLaAlerta ............................   Passed    0.00 sec
+        Start 281: GestorAlertasEstadoTest.ActivacionSeNotificaUnaVez
+281/450 Test #281: GestorAlertasEstadoTest.ActivacionSeNotificaUnaVez .............................   Passed    0.00 sec
+        Start 282: GestorAlertasEstadoTest.PersistenciaNoRepiteLaNotificacion
+282/450 Test #282: GestorAlertasEstadoTest.PersistenciaNoRepiteLaNotificacion .....................   Passed    0.00 sec
+        Start 283: GestorAlertasEstadoTest.RecuperacionSeRegistra
+283/450 Test #283: GestorAlertasEstadoTest.RecuperacionSeRegistra .................................   Passed    0.00 sec
+        Start 284: GestorAlertasEstadoTest.ReactivacionVuelveANotificar
+284/450 Test #284: GestorAlertasEstadoTest.ReactivacionVuelveANotificar ...........................   Passed    0.00 sec
+        Start 285: GestorAlertasEstadoTest.SoloLasActivacionesSeGuardanEnLaBase
+285/450 Test #285: GestorAlertasEstadoTest.SoloLasActivacionesSeGuardanEnLaBase ...................   Passed    0.00 sec
+        Start 286: GestorAlertasEstadoTest.AlertasDistintasTienenEstadosIndependientes
+286/450 Test #286: GestorAlertasEstadoTest.AlertasDistintasTienenEstadosIndependientes ............   Passed    0.00 sec
+        Start 287: AlertsEndpointTest.SinAlertasActivasDevuelveListaVacia
+287/450 Test #287: AlertsEndpointTest.SinAlertasActivasDevuelveListaVacia .........................   Passed    0.00 sec
+        Start 288: AlertsEndpointTest.ConAlertasActivasIncluyeLaAlerta
+288/450 Test #288: AlertsEndpointTest.ConAlertasActivasIncluyeLaAlerta ............................   Passed    0.00 sec
+        Start 289: AlertsEndpointTest.RespuestaEsJsonValido
+289/450 Test #289: AlertsEndpointTest.RespuestaEsJsonValido .......................................   Passed    0.00 sec
+        Start 290: AlertsEndpointTest.CpuExactamenteEnUmbralNoGeneraAlerta
+290/450 Test #290: AlertsEndpointTest.CpuExactamenteEnUmbralNoGeneraAlerta ........................   Passed    0.01 sec
+        Start 291: AlertsEndpointTest.CpuSuperiorAlUmbralGeneraAlerta
+291/450 Test #291: AlertsEndpointTest.CpuSuperiorAlUmbralGeneraAlerta .............................   Passed    0.01 sec
+        Start 292: AlertsEndpointTest.CpuNegativaNoGeneraAlerta
+292/450 Test #292: AlertsEndpointTest.CpuNegativaNoGeneraAlerta ...................................   Passed    0.01 sec
+        Start 293: AlertsEndpointTest.SinConsultaDevuelve200ConJson
+293/450 Test #293: AlertsEndpointTest.SinConsultaDevuelve200ConJson ...............................   Passed    0.01 sec
+        Start 294: AlertsEndpointTest.ConCualquierConsultaDevuelve400ConJson
+294/450 Test #294: AlertsEndpointTest.ConCualquierConsultaDevuelve400ConJson ......................   Passed    0.01 sec
+        Start 295: AlertsEndpointTest.ErrorInternoDevuelve500ConJson
+295/450 Test #295: AlertsEndpointTest.ErrorInternoDevuelve500ConJson ..............................   Passed    0.01 sec
+        Start 296: SerializarAlertasTest.ListaVaciaEsJsonValido
+296/450 Test #296: SerializarAlertasTest.ListaVaciaEsJsonValido ...................................   Passed    0.00 sec
+        Start 297: SerializarAlertasTest.CaracteresEspecialesSeEscapan
+297/450 Test #297: SerializarAlertasTest.CaracteresEspecialesSeEscapan ............................   Passed    0.00 sec
+        Start 298: SerializarAlertasTest.VariasAlertasConservanOrden
+298/450 Test #298: SerializarAlertasTest.VariasAlertasConservanOrden ..............................   Passed    0.00 sec
+        Start 299: AlertaUmbralTest.MetricaDesconocidaLanzaExcepcion
+299/450 Test #299: AlertaUmbralTest.MetricaDesconocidaLanzaExcepcion ..............................   Passed    0.00 sec
+        Start 300: AlertaUmbralTest.OperadorInvalidoLanzaExcepcion
+300/450 Test #300: AlertaUmbralTest.OperadorInvalidoLanzaExcepcion ................................   Passed    0.00 sec
+        Start 301: ResponderAlertasTest.ExcepcionNoEstandarTambienDevuelve500
+301/450 Test #301: ResponderAlertasTest.ExcepcionNoEstandarTambienDevuelve500 .....................   Passed    0.00 sec
+        Start 302: ResponderAlertasTest.ConsultaTienePrioridadYNoGeneraElCuerpo
+302/450 Test #302: ResponderAlertasTest.ConsultaTienePrioridadYNoGeneraElCuerpo ...................   Passed    0.00 sec
+        Start 303: AlertasPersistencia.AlertaDisparadaQuedaEnLaBase
+303/450 Test #303: AlertasPersistencia.AlertaDisparadaQuedaEnLaBase ...............................   Passed    0.00 sec
+        Start 304: AlertasPersistencia.SinDisparoNoSeGuardaNada
+304/450 Test #304: AlertasPersistencia.SinDisparoNoSeGuardaNada ...................................   Passed    0.00 sec
+        Start 305: AlertasPersistencia.HistorialOrdenadoPorTimestampYPaginado
+305/450 Test #305: AlertasPersistencia.HistorialOrdenadoPorTimestampYPaginado .....................   Passed    0.00 sec
+        Start 306: AlertasPersistencia.MetricaInvalidaNoSeRegistra
+306/450 Test #306: AlertasPersistencia.MetricaInvalidaNoSeRegistra ................................   Passed    0.00 sec
+        Start 307: AlertasPersistencia.ValorIgualAlUmbralNoSeGuarda
+307/450 Test #307: AlertasPersistencia.ValorIgualAlUmbralNoSeGuarda ...............................   Passed    0.00 sec
+        Start 308: AlertasPersistencia.AlertaActivaNoGeneraRegistrosDuplicados
+308/450 Test #308: AlertasPersistencia.AlertaActivaNoGeneraRegistrosDuplicados ....................   Passed    0.00 sec
+        Start 309: AlertasPersistencia.ErrorAlGuardarNotificaSinLanzarExcepcion
+309/450 Test #309: AlertasPersistencia.ErrorAlGuardarNotificaSinLanzarExcepcion ...................   Passed    0.00 sec
+        Start 310: TestFormatterCSV.Test_FormatoYContentType
+310/450 Test #310: TestFormatterCSV.Test_FormatoYContentType ......................................   Passed    0.00 sec
+        Start 311: TestFormatterCSV.Test_PrimeraLlamadaIncluyeCabeceraYFila
+311/450 Test #311: TestFormatterCSV.Test_PrimeraLlamadaIncluyeCabeceraYFila .......................   Passed    0.00 sec
+        Start 312: TestFormatterCSV.Test_SegundaLlamadaSoloEmiteFila
+312/450 Test #312: TestFormatterCSV.Test_SegundaLlamadaSoloEmiteFila ..............................   Passed    0.00 sec
+        Start 313: TestFormatterCSV.Test_SnapshotVacioUsaCeros
+313/450 Test #313: TestFormatterCSV.Test_SnapshotVacioUsaCeros ....................................   Passed    0.00 sec
+        Start 314: TestFormatterCSV.Test_AliasNetRxNetTx
+314/450 Test #314: TestFormatterCSV.Test_AliasNetRxNetTx ..........................................   Passed    0.00 sec
+        Start 315: TestFormatterCSV.Test_HistorialVacioSoloCabecera
+315/450 Test #315: TestFormatterCSV.Test_HistorialVacioSoloCabecera ...............................   Passed    0.00 sec
+        Start 316: TestFormatterCSV.Test_HistorialConDosSnapshots
+316/450 Test #316: TestFormatterCSV.Test_HistorialConDosSnapshots .................................   Passed    0.00 sec
+        Start 317: TestFormatterCSV.Test_MetricasDesconocidasSeIgnoran
+317/450 Test #317: TestFormatterCSV.Test_MetricasDesconocidasSeIgnoran ............................   Passed    0.00 sec
+        Start 318: TestFormatterCSV.Test_ValoresNegativosNoSeValidan
+318/450 Test #318: TestFormatterCSV.Test_ValoresNegativosNoSeValidan ..............................   Passed    0.00 sec
+        Start 319: TestFormatterCSV.Test_CpuSuperiorACienSeEmiteSinRecortar
+319/450 Test #319: TestFormatterCSV.Test_CpuSuperiorACienSeEmiteSinRecortar .......................   Passed    0.00 sec
+        Start 320: TestFormatterCSV.Test_MetricaDuplicadaPrevaleceLaUltima
+320/450 Test #320: TestFormatterCSV.Test_MetricaDuplicadaPrevaleceLaUltima ........................   Passed    0.00 sec
+        Start 321: TestFormatterCSV.Test_RedondeoADosDecimales
+321/450 Test #321: TestFormatterCSV.Test_RedondeoADosDecimales ....................................   Passed    0.00 sec
+        Start 322: TestFormatterCSV.Test_ValoresNoFinitosGeneranFilaSinFallar
+322/450 Test #322: TestFormatterCSV.Test_ValoresNoFinitosGeneranFilaSinFallar .....................   Passed    0.00 sec
+        Start 323: TestFormatterCSV.Test_TimestampNegativoYMaximo
+323/450 Test #323: TestFormatterCSV.Test_TimestampNegativoYMaximo .................................   Passed    0.00 sec
+        Start 324: TestFormatterCSV.Test_HistorialNoAlteraElEstadoDeLaCabecera
+324/450 Test #324: TestFormatterCSV.Test_HistorialNoAlteraElEstadoDeLaCabecera ....................   Passed    0.00 sec
+        Start 325: TestFormatterText.Test_FormatoYContentType
+325/450 Test #325: TestFormatterText.Test_FormatoYContentType .....................................   Passed    0.00 sec
+        Start 326: TestFormatterText.Test_SnapshotConMetricasConocidas
+326/450 Test #326: TestFormatterText.Test_SnapshotConMetricasConocidas ............................   Passed    0.00 sec
+        Start 327: TestFormatterText.Test_SnapshotVacioUsaCeros
+327/450 Test #327: TestFormatterText.Test_SnapshotVacioUsaCeros ...................................   Passed    0.00 sec
+        Start 328: TestFormatterText.Test_AliasNetRxNetTx
+328/450 Test #328: TestFormatterText.Test_AliasNetRxNetTx .........................................   Passed    0.00 sec
+        Start 329: TestFormatterText.Test_HistorialVacioDevuelveStringVacio
+329/450 Test #329: TestFormatterText.Test_HistorialVacioDevuelveStringVacio .......................   Passed    0.00 sec
+        Start 330: TestFormatterText.Test_HistorialSeparaCadaSnapshot
+330/450 Test #330: TestFormatterText.Test_HistorialSeparaCadaSnapshot .............................   Passed    0.00 sec
+        Start 331: TestFormatterText.Test_MetricaDesconocidaSeIgnora
+331/450 Test #331: TestFormatterText.Test_MetricaDesconocidaSeIgnora ..............................   Passed    0.00 sec
+        Start 332: TestFormatterText.Test_NombreVacioSeIgnora
+332/450 Test #332: TestFormatterText.Test_NombreVacioSeIgnora .....................................   Passed    0.00 sec
+        Start 333: TestFormatterText.Test_CpuNegativaSeMuestraSinCambios
+333/450 Test #333: TestFormatterText.Test_CpuNegativaSeMuestraSinCambios ..........................   Passed    0.00 sec
+        Start 334: TestFormatterText.Test_AliasCpu
+334/450 Test #334: TestFormatterText.Test_AliasCpu ................................................   Passed    0.00 sec
+        Start 335: TestFormatterText.Test_MetricaRepetidaUsaLaUltima
+335/450 Test #335: TestFormatterText.Test_MetricaRepetidaUsaLaUltima ..............................   Passed    0.00 sec
+        Start 336: TestFormatterText.Test_FaltaRamTotalUsaCero
+336/450 Test #336: TestFormatterText.Test_FaltaRamTotalUsaCero ....................................   Passed    0.00 sec
+        Start 337: TestFormatterJSON.Test_FormatoYContentType
+337/450 Test #337: TestFormatterJSON.Test_FormatoYContentType .....................................   Passed    0.00 sec
+        Start 338: TestFormatterJSON.Test_SnapshotVacio
+338/450 Test #338: TestFormatterJSON.Test_SnapshotVacio ...........................................   Passed    0.00 sec
+        Start 339: TestFormatterJSON.Test_SnapshotConMetricas
+339/450 Test #339: TestFormatterJSON.Test_SnapshotConMetricas .....................................   Passed    0.00 sec
+        Start 340: TestFormatterJSON.Test_HistorialVacio
+340/450 Test #340: TestFormatterJSON.Test_HistorialVacio ..........................................   Passed    0.00 sec
+        Start 341: TestFormatterJSON.Test_HistorialConSnapshots
+341/450 Test #341: TestFormatterJSON.Test_HistorialConSnapshots ...................................   Passed    0.00 sec
+        Start 342: TestFormatterJSON.Test_OutputEsParseable
+342/450 Test #342: TestFormatterJSON.Test_OutputEsParseable .......................................   Passed    0.00 sec
+        Start 343: TestFormatterJSON.Test_CamposDeMetricaSeSerializan
+343/450 Test #343: TestFormatterJSON.Test_CamposDeMetricaSeSerializan .............................   Passed    0.00 sec
+        Start 344: TestFormatterJSON.Test_ValoresNoFinitosSeSerializanComoNull
+344/450 Test #344: TestFormatterJSON.Test_ValoresNoFinitosSeSerializanComoNull ....................   Passed    0.00 sec
+        Start 345: TestFormatterJSON.Test_ValoresLimiteDeValor
+345/450 Test #345: TestFormatterJSON.Test_ValoresLimiteDeValor ....................................   Passed    0.00 sec
+        Start 346: TestFormatterJSON.Test_TimestampsLimite
+346/450 Test #346: TestFormatterJSON.Test_TimestampsLimite ........................................   Passed    0.00 sec
+        Start 347: TestFormatterJSON.Test_CaracteresEspecialesSeEscapan
+347/450 Test #347: TestFormatterJSON.Test_CaracteresEspecialesSeEscapan ...........................   Passed    0.00 sec
+        Start 348: TestFormatterJSON.Test_NombreYUnidadVacios
+348/450 Test #348: TestFormatterJSON.Test_NombreYUnidadVacios .....................................   Passed    0.00 sec
+        Start 349: TestFormatterJSON.Test_Utf8InvalidoLanzaExcepcion
+349/450 Test #349: TestFormatterJSON.Test_Utf8InvalidoLanzaExcepcion ..............................   Passed    0.00 sec
+        Start 350: TestFormatterJSON.Test_HistorialConSnapshotSinMetricas
+350/450 Test #350: TestFormatterJSON.Test_HistorialConSnapshotSinMetricas .........................   Passed    0.00 sec
+        Start 351: TestFormatterJSON.Test_HistorialConservaElOrden
+351/450 Test #351: TestFormatterJSON.Test_HistorialConservaElOrden ................................   Passed    0.00 sec
+        Start 352: TestFormatterJSON.Test_HistorialConValoresNoFinitos
+352/450 Test #352: TestFormatterJSON.Test_HistorialConValoresNoFinitos ............................   Passed    0.00 sec
+        Start 353: TestFormatterJSON.Test_HistorialGrande
+353/450 Test #353: TestFormatterJSON.Test_HistorialGrande .........................................   Passed    0.06 sec
+        Start 354: IntegrationMetricsTest.SinDatosDevuelve503
+354/450 Test #354: IntegrationMetricsTest.SinDatosDevuelve503 .....................................   Passed    0.02 sec
+        Start 355: IntegrationMetricsTest.ConDatosDevuelveMetricasEnFormatoPrometheus
+355/450 Test #355: IntegrationMetricsTest.ConDatosDevuelveMetricasEnFormatoPrometheus .............   Passed    0.02 sec
+        Start 356: IntegrationMetricsTest.NombresYLineasSonValidosParaPrometheus
+356/450 Test #356: IntegrationMetricsTest.NombresYLineasSonValidosParaPrometheus ..................   Passed    0.03 sec
+        Start 357: IntegrationMetricsTest.ExponeElSnapshotMasReciente
+357/450 Test #357: IntegrationMetricsTest.ExponeElSnapshotMasReciente .............................   Passed    0.03 sec
+        Start 358: IntegrationMetricsTest.CoincideConMetricsPrometheus
+358/450 Test #358: IntegrationMetricsTest.CoincideConMetricsPrometheus ............................   Passed    0.02 sec
+        Start 359: IntegrationMetricsTest.MetricasEnCero
+359/450 Test #359: IntegrationMetricsTest.MetricasEnCero ..........................................   Passed    0.02 sec
+        Start 360: IntegrationMetricsTest.ValoresLimiteDeMetricas
+360/450 Test #360: IntegrationMetricsTest.ValoresLimiteDeMetricas .................................   Passed    0.03 sec
+        Start 361: IntegrationMetricsTest.MetricaNegativaNoProvocaFalloHTTP
+361/450 Test #361: IntegrationMetricsTest.MetricaNegativaNoProvocaFalloHTTP .......................   Passed    0.02 sec
+        Start 362: IntegrationMetricsTest.RutaInexistenteDevuelve404
+362/450 Test #362: IntegrationMetricsTest.RutaInexistenteDevuelve404 ..............................   Passed    0.02 sec
+        Start 363: IntegrationHealthTest.ReadyConComponentesDisponiblesDevuelve200
+363/450 Test #363: IntegrationHealthTest.ReadyConComponentesDisponiblesDevuelve200 ................   Passed    0.00 sec
+        Start 364: IntegrationHealthTest.ReadyConComponenteNoDisponibleDevuelve503
+364/450 Test #364: IntegrationHealthTest.ReadyConComponenteNoDisponibleDevuelve503 ................   Passed    0.00 sec
+        Start 365: IntegrationHealthTest.ReadyConComprobacionQueLanzaDevuelve503
+365/450 Test #365: IntegrationHealthTest.ReadyConComprobacionQueLanzaDevuelve503 ..................   Passed    0.00 sec
+        Start 366: IntegrationHealthTest.HealthResponde200AunqueReadinessFalle
+366/450 Test #366: IntegrationHealthTest.HealthResponde200AunqueReadinessFalle ....................   Passed    0.00 sec
+        Start 367: IntegrationHealthTest.ReadyConTodosLosComponentesNoDisponiblesDevuelve503
+367/450 Test #367: IntegrationHealthTest.ReadyConTodosLosComponentesNoDisponiblesDevuelve503 ......   Passed    0.00 sec
+        Start 368: IntegrationHealthTest.HealthResponde200AunqueComprobacionLanceExcepcion
+368/450 Test #368: IntegrationHealthTest.HealthResponde200AunqueComprobacionLanceExcepcion ........   Passed    0.01 sec
+        Start 369: BateriaFalsaTest.LeePorcentajeYEstadoCharging
+369/450 Test #369: BateriaFalsaTest.LeePorcentajeYEstadoCharging ..................................   Passed    0.00 sec
+        Start 370: BateriaFalsaTest.LeeEstadoDischarging
+370/450 Test #370: BateriaFalsaTest.LeeEstadoDischarging ..........................................   Passed    0.00 sec
+        Start 371: BateriaFalsaTest.LeeEstadoFull
+371/450 Test #371: BateriaFalsaTest.LeeEstadoFull .................................................   Passed    0.00 sec
+        Start 372: BateriaFalsaTest.LeeEstadoNotCharging
+372/450 Test #372: BateriaFalsaTest.LeeEstadoNotCharging ..........................................   Passed    0.00 sec
+        Start 373: BateriaFalsaTest.LeeEstadoUnknown
+373/450 Test #373: BateriaFalsaTest.LeeEstadoUnknown ..............................................   Passed    0.00 sec
+        Start 374: BateriaFalsaTest.AceptaPorcentajeMinimoCero
+374/450 Test #374: BateriaFalsaTest.AceptaPorcentajeMinimoCero ....................................   Passed    0.00 sec
+        Start 375: BateriaFalsaTest.AceptaPorcentajeMaximoCien
+375/450 Test #375: BateriaFalsaTest.AceptaPorcentajeMaximoCien ....................................   Passed    0.00 sec
+        Start 376: BateriaFalsaTest.PorcentajeLeidoEstaEnRangoValido
+376/450 Test #376: BateriaFalsaTest.PorcentajeLeidoEstaEnRangoValido ..............................   Passed    0.00 sec
+        Start 377: BateriaFalsaTest.LeeEstadoSinSaltoDeLineaFinal
+377/450 Test #377: BateriaFalsaTest.LeeEstadoSinSaltoDeLineaFinal .................................   Passed    0.00 sec
+        Start 378: BateriaFalsaTest.DirectorioVacioNoDisponible
+378/450 Test #378: BateriaFalsaTest.DirectorioVacioNoDisponible ...................................   Passed    0.00 sec
+        Start 379: BateriaFalsaTest.FaltaArchivoStatusNoDisponible
+379/450 Test #379: BateriaFalsaTest.FaltaArchivoStatusNoDisponible ................................   Passed    0.00 sec
+        Start 380: BateriaFalsaTest.FaltaArchivoCapacityNoDisponible
+380/450 Test #380: BateriaFalsaTest.FaltaArchivoCapacityNoDisponible ..............................   Passed    0.00 sec
+        Start 381: BateriaFalsaTest.CapacityNoNumericoNoDisponible
+381/450 Test #381: BateriaFalsaTest.CapacityNoNumericoNoDisponible ................................   Passed    0.00 sec
+        Start 382: BateriaFalsaTest.CapacityVacioNoDisponible
+382/450 Test #382: BateriaFalsaTest.CapacityVacioNoDisponible .....................................   Passed    0.00 sec
+        Start 383: BateriaFalsaTest.StatusVacioNoDisponible
+383/450 Test #383: BateriaFalsaTest.StatusVacioNoDisponible .......................................   Passed    0.00 sec
+        Start 384: BateriaFalsaTest.StatusSoloSaltoDeLineaNoDisponible
+384/450 Test #384: BateriaFalsaTest.StatusSoloSaltoDeLineaNoDisponible ............................   Passed    0.00 sec
+        Start 385: BateriaErrorTest.DirectorioInexistenteNoDisponible
+385/450 Test #385: BateriaErrorTest.DirectorioInexistenteNoDisponible .............................   Passed    0.00 sec
+        Start 386: BateriaErrorTest.DirectorioInexistenteNoLanzaExcepcion
+386/450 Test #386: BateriaErrorTest.DirectorioInexistenteNoLanzaExcepcion .........................   Passed    0.00 sec
+        Start 387: BateriaErrorTest.RutaVaciaNoLanzaExcepcion
+387/450 Test #387: BateriaErrorTest.RutaVaciaNoLanzaExcepcion .....................................   Passed    0.00 sec
+        Start 388: BateriaSistemaTest.LecturaRealNoLanzaExcepcion
+388/450 Test #388: BateriaSistemaTest.LecturaRealNoLanzaExcepcion .................................   Passed    0.00 sec
+        Start 389: BateriaSistemaTest.LecturaRealEsCoherente
+389/450 Test #389: BateriaSistemaTest.LecturaRealEsCoherente ......................................   Passed    0.00 sec
+        Start 390: CollectorBateriaTest.NombreEsBateria
+390/450 Test #390: CollectorBateriaTest.NombreEsBateria ...........................................   Passed    0.00 sec
+        Start 391: CollectorBateriaTest.FuncionaComoICollector
+391/450 Test #391: CollectorBateriaTest.FuncionaComoICollector ....................................   Passed    0.00 sec
+        Start 392: CollectorBateriaTest.RecolectarNoLanzaExcepcion
+392/450 Test #392: CollectorBateriaTest.RecolectarNoLanzaExcepcion ................................   Passed    0.00 sec
+        Start 393: CollectorBateriaTest.RecolectarDevuelveVacioOCantidadEsperada
+393/450 Test #393: CollectorBateriaTest.RecolectarDevuelveVacioOCantidadEsperada ..................   Passed    0.00 sec
+        Start 394: CollectorBateriaTest.MetricasTienenNombresUnidadesYRangosValidos
+394/450 Test #394: CollectorBateriaTest.MetricasTienenNombresUnidadesYRangosValidos ...............***Skipped   0.00 sec
+        Start 395: CollectorBateriaTest.DosLecturasConsecutivasSonConsistentes
+395/450 Test #395: CollectorBateriaTest.DosLecturasConsecutivasSonConsistentes ....................   Passed    0.00 sec
+        Start 396: unit_RamUsageUnitTest.ConvierteKbABytes
+396/450 Test #396: unit_RamUsageUnitTest.ConvierteKbABytes ........................................   Passed    0.00 sec
+        Start 397: unit_RamUsageUnitTest.UsadoEsTotalMenosDisponible
+397/450 Test #397: unit_RamUsageUnitTest.UsadoEsTotalMenosDisponible ..............................   Passed    0.00 sec
+        Start 398: unit_RamUsageUnitTest.CumpleInvariantesDeRango
+398/450 Test #398: unit_RamUsageUnitTest.CumpleInvariantesDeRango .................................   Passed    0.00 sec
+        Start 399: unit_RamUsageUnitTest.TodaLaMemoriaDisponibleDejaUsadoEnCero
+399/450 Test #399: unit_RamUsageUnitTest.TodaLaMemoriaDisponibleDejaUsadoEnCero ...................   Passed    0.00 sec
+        Start 400: unit_RamUsageUnitTest.CasiTodaLaMemoriaOcupada
+400/450 Test #400: unit_RamUsageUnitTest.CasiTodaLaMemoriaOcupada .................................   Passed    0.00 sec
+        Start 401: unit_RamUsageUnitTest.SoportaValoresMayoresA32Bits
+401/450 Test #401: unit_RamUsageUnitTest.SoportaValoresMayoresA32Bits .............................   Passed    0.00 sec
+        Start 402: unit_RamUsageUnitTest.LasClavesPuedenVenirEnCualquierOrden
+402/450 Test #402: unit_RamUsageUnitTest.LasClavesPuedenVenirEnCualquierOrden .....................   Passed    0.00 sec
+        Start 403: unit_RamUsageUnitTest.IgnoraLineasDesconocidasYVacias
+403/450 Test #403: unit_RamUsageUnitTest.IgnoraLineasDesconocidasYVacias ..........................   Passed    0.00 sec
+        Start 404: unit_RamUsageUnitTest.LecturasRepetidasDanElMismoResultado
+404/450 Test #404: unit_RamUsageUnitTest.LecturasRepetidasDanElMismoResultado .....................   Passed    0.00 sec
+        Start 405: unit_RamUsageUnitTest.RutaInexistenteLanzaRuntimeErrorConLaRuta
+405/450 Test #405: unit_RamUsageUnitTest.RutaInexistenteLanzaRuntimeErrorConLaRuta ................   Passed    0.00 sec
+        Start 406: unit_RamUsageUnitTest.RutaQueEsDirectorioLanzaRuntimeError
+406/450 Test #406: unit_RamUsageUnitTest.RutaQueEsDirectorioLanzaRuntimeError .....................   Passed    0.00 sec
+        Start 407: unit_RamUsageUnitTest.ArchivoVacioLanzaRuntimeError
+407/450 Test #407: unit_RamUsageUnitTest.ArchivoVacioLanzaRuntimeError ............................   Passed    0.00 sec
+        Start 408: unit_RamUsageUnitTest.SinMemTotalLanzaRuntimeError
+408/450 Test #408: unit_RamUsageUnitTest.SinMemTotalLanzaRuntimeError .............................   Passed    0.00 sec
+        Start 409: unit_RamUsageUnitTest.SinMemAvailableLanzaRuntimeError
+409/450 Test #409: unit_RamUsageUnitTest.SinMemAvailableLanzaRuntimeError .........................   Passed    0.00 sec
+        Start 410: unit_RamUsageUnitTest.MemTotalEnCeroLanzaRuntimeError
+410/450 Test #410: unit_RamUsageUnitTest.MemTotalEnCeroLanzaRuntimeError ..........................   Passed    0.00 sec
+        Start 411: unit_RamUsageUnitTest.MemAvailableEnCeroSeConsideraInvalido
+411/450 Test #411: unit_RamUsageUnitTest.MemAvailableEnCeroSeConsideraInvalido ....................   Passed    0.00 sec
+        Start 412: unit_RamUsageUnitTest.ValorNoNumericoLanzaRuntimeError
+412/450 Test #412: unit_RamUsageUnitTest.ValorNoNumericoLanzaRuntimeError .........................   Passed    0.00 sec
+        Start 413: unit_RamUsageSistemaRealTest.LecturaRealCumpleRangos
+413/450 Test #413: unit_RamUsageSistemaRealTest.LecturaRealCumpleRangos ...........................   Passed    0.00 sec
+        Start 414: unit_CollectorMemoryTest.NombreEsMemory
+414/450 Test #414: unit_CollectorMemoryTest.NombreEsMemory ........................................   Passed    0.00 sec
+        Start 415: unit_CollectorMemoryTest.RecolectarDevuelveTotalUsadaYDisponible
+415/450 Test #415: unit_CollectorMemoryTest.RecolectarDevuelveTotalUsadaYDisponible ...............   Passed    0.00 sec
+        Start 416: unit_CollectorMemoryTest.ValorRecolectadoNoSuperaLaMemoriaTotal
+416/450 Test #416: unit_CollectorMemoryTest.ValorRecolectadoNoSuperaLaMemoriaTotal ................   Passed    0.00 sec
+        Start 417: NetUsageTest.LeeBytesDeUnaInterfaz
+417/450 Test #417: NetUsageTest.LeeBytesDeUnaInterfaz .............................................   Passed    0.00 sec
+        Start 418: NetUsageTest.SumaMultiplesInterfaces
+418/450 Test #418: NetUsageTest.SumaMultiplesInterfaces ...........................................   Passed    0.00 sec
+        Start 419: NetUsageTest.ExcluyeInterfazLoopback
+419/450 Test #419: NetUsageTest.ExcluyeInterfazLoopback ...........................................   Passed    0.00 sec
+        Start 420: NetUsageTest.SoloLoopbackDevuelveCero
+420/450 Test #420: NetUsageTest.SoloLoopbackDevuelveCero ..........................................   Passed    0.00 sec
+        Start 421: NetUsageTest.InterfazSinTrafico
+421/450 Test #421: NetUsageTest.InterfazSinTrafico ................................................   Passed    0.00 sec
+        Start 422: NetUsageTest.ArchivoSinInterfaces
+422/450 Test #422: NetUsageTest.ArchivoSinInterfaces ..............................................   Passed    0.00 sec
+        Start 423: NetUsageTest.ToleraEspaciosIniciales
+423/450 Test #423: NetUsageTest.ToleraEspaciosIniciales ...........................................   Passed    0.00 sec
+        Start 424: NetUsageTest.DistingueBytesDePaquetes
+424/450 Test #424: NetUsageTest.DistingueBytesDePaquetes ..........................................   Passed    0.00 sec
+        Start 425: NetUsageTest.ContadoresSuperioresA32Bits
+425/450 Test #425: NetUsageTest.ContadoresSuperioresA32Bits .......................................   Passed    0.00 sec
+        Start 426: NetUsageTest.IncrementoDeBytesEntreLecturas
+426/450 Test #426: NetUsageTest.IncrementoDeBytesEntreLecturas ....................................   Passed    0.00 sec
+        Start 427: NetUsageTest.ArchivoInexistenteLanzaExcepcion
+427/450 Test #427: NetUsageTest.ArchivoInexistenteLanzaExcepcion ..................................   Passed    0.00 sec
+        Start 428: NetUsageTest.RutaVaciaLanzaExcepcion
+428/450 Test #428: NetUsageTest.RutaVaciaLanzaExcepcion ...........................................   Passed    0.00 sec
+        Start 429: NetUsageTest.ErrorIncluyeRutaConsultada
+429/450 Test #429: NetUsageTest.ErrorIncluyeRutaConsultada ........................................   Passed    0.00 sec
+        Start 430: NetUsageTest.LecturaValidaDespuesDeUnError
+430/450 Test #430: NetUsageTest.LecturaValidaDespuesDeUnError .....................................   Passed    0.00 sec
+        Start 431: NetworkCollectorTest.NombreEsNetwork
+431/450 Test #431: NetworkCollectorTest.NombreEsNetwork ...........................................   Passed    0.00 sec
+        Start 432: NetworkCollectorTest.FuncionaComoICollector
+432/450 Test #432: NetworkCollectorTest.FuncionaComoICollector ....................................   Passed    0.00 sec
+        Start 433: NetworkCollectorTest.DevuelveDosMetricas
+433/450 Test #433: NetworkCollectorTest.DevuelveDosMetricas .......................................   Passed    0.00 sec
+        Start 434: NetworkCollectorTest.NombresYUnidadesCorrectos
+434/450 Test #434: NetworkCollectorTest.NombresYUnidadesCorrectos .................................   Passed    0.00 sec
+        Start 435: NetworkCollectorTest.ValoresEnRangosValidos
+435/450 Test #435: NetworkCollectorTest.ValoresEnRangosValidos ....................................   Passed    0.00 sec
+        Start 436: NetworkCollectorTest.MarcasDeTiempoValidas
+436/450 Test #436: NetworkCollectorTest.MarcasDeTiempoValidas .....................................   Passed    0.00 sec
+        Start 437: CollectorCpuTest.PrimeraMuestraDevuelveCeroYCuentaCores
+437/450 Test #437: CollectorCpuTest.PrimeraMuestraDevuelveCeroYCuentaCores ........................   Passed    0.00 sec
+        Start 438: CollectorCpuTest.SegundaMuestraUsaElDeltaEntreLecturas
+438/450 Test #438: CollectorCpuTest.SegundaMuestraUsaElDeltaEntreLecturas .........................   Passed    0.00 sec
+        Start 439: CollectorCpuTest.SoloTiempoOciosoDaCeroPorCiento
+439/450 Test #439: CollectorCpuTest.SoloTiempoOciosoDaCeroPorCiento ...............................   Passed    0.00 sec
+        Start 440: CollectorCpuTest.SinTiempoOciosoDaCienPorCiento
+440/450 Test #440: CollectorCpuTest.SinTiempoOciosoDaCienPorCiento ................................   Passed    0.00 sec
+        Start 441: CollectorCpuTest.SinCambiosEntreMuestrasDaCero
+441/450 Test #441: CollectorCpuTest.SinCambiosEntreMuestrasDaCero .................................   Passed    0.00 sec
+        Start 442: CollectorCpuTest.ContadoresQueRetrocedenDanCero
+442/450 Test #442: CollectorCpuTest.ContadoresQueRetrocedenDanCero ................................   Passed    0.00 sec
+        Start 443: CollectorCpuTest.RecolectarNoDuerme
+443/450 Test #443: CollectorCpuTest.RecolectarNoDuerme ............................................   Passed    0.00 sec
+        Start 444: CollectorCpuTest.ArchivoInexistenteLanzaErrorRecoleccion
+444/450 Test #444: CollectorCpuTest.ArchivoInexistenteLanzaErrorRecoleccion .......................   Passed    0.00 sec
+        Start 445: CalcularUsoCpuTest.UsaElDeltaEntreDosMuestras
+445/450 Test #445: CalcularUsoCpuTest.UsaElDeltaEntreDosMuestras ..................................   Passed    0.00 sec
+        Start 446: CalcularUsoCpuTest.MuestrasIgualesDanCero
+446/450 Test #446: CalcularUsoCpuTest.MuestrasIgualesDanCero ......................................   Passed    0.00 sec
+        Start 447: CalcularUsoCpuTest.ContadoresQueRetrocedenDanCero
+447/450 Test #447: CalcularUsoCpuTest.ContadoresQueRetrocedenDanCero ..............................   Passed    0.00 sec
+        Start 448: CalcularUsoCpuTest.TodoElDeltaEnOciosoDaCero
+448/450 Test #448: CalcularUsoCpuTest.TodoElDeltaEnOciosoDaCero ...................................   Passed    0.00 sec
+        Start 449: CalcularUsoCpuTest.SinTiempoOciosoDaCienPorCiento
+449/450 Test #449: CalcularUsoCpuTest.SinTiempoOciosoDaCienPorCiento ..............................   Passed    0.00 sec
+        Start 450: CalcularUsoCpuTest.DeltaOciosoMayorQueElTotalDaCero
+450/450 Test #450: CalcularUsoCpuTest.DeltaOciosoMayorQueElTotalDaCero ............................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 450
+
+Total Test time (real) =   2.42 sec
+
+The following tests did not run:
+	394 - CollectorBateriaTest.MetricasTienenNombresUnidadesYRangosValidos (Skipped)
