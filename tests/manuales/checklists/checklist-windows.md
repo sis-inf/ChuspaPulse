@@ -3,18 +3,19 @@
 ## 1. Objetivo y alcance
 
 ### Objetivo
-Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaPulse** en entornos Windows (`WIN32`), el funcionamiento de sus colectores soportados (`collector_cpu.cpp` y `uptime_collector.cpp`), las opciones reales de su CLI (`src/cli/arg_parser.cpp`), el servidor HTTP embebido y el cumplimiento exacto de las limitaciones documentadas en `docs/limites-conocidos.md`.
+Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaPulse** en entornos Windows (`WIN32`), el funcionamiento de sus colectores soportados (`collector_cpu.cpp`, `uptime_collector.cpp` y `disk_usage.cpp`), las opciones reales de su CLI (`src/cli/arg_parser.cpp`), el servidor HTTP embebido y el cumplimiento exacto de las limitaciones documentadas en `docs/limites-conocidos.md`.
 
 ### Alcance incluido
 * **Configuración y compilación CMake en `WIN32` (`src/CMakeLists.txt`):** detección automática de plataforma Windows, enlazado de `Psapi` y generación de `chuspapulse.exe` en `build-win\bin\`.
 * **Colector de CPU en Windows (`src/platform/windows/collector_cpu.cpp`):** cálculo de porcentaje de uso de CPU (`cpu.usage`) mediante `GetSystemTimes` y conteo de núcleos lógicos (`cpu.cores`) mediante `GetSystemInfo`.
-* **Colector de tiempo activo (`src/platform/windows/uptime_collector.cpp`):** medición de tiempo de actividad del sistema (`uptime_seconds`) en Windows mediante `GetTickCount64`.
+* **Colector de tiempo activo (`src/platform/windows/uptime_collector.cpp` / `src/collectors/uptime/collector_uptime.cpp`):** medición de tiempo de actividad del sistema (`uptime.seconds`) en Windows mediante `GetTickCount64`.
+* **Colector de disco en Windows (`src/collectors/disk/disk_usage.cpp`):** consulta de espacio en disco en Windows mediante `GetDiskFreeSpaceExA`.
 * **Interfaz CLI real (`src/cli/arg_parser.cpp`):** verificación de los flags vigentes en `dev` (`--interval`, `--metrics`, `--once`, `--format`, `--config`, `--help` y `--version`).
 * **Servidor HTTP local y archivo de configuración (`--config`):** exposición de `/health`, `/metrics` y `/config` configurando `[http]` en archivo `.toml`.
-* **Contraste con `docs/limites-conocidos.md`:** comprobación explícita de colectores o funciones no implementadas de forma nativa en Windows (memoria detallada Linux `/proc/meminfo`, disco `/proc/diskstats`, red `/proc/net/dev`, sensores térmicos y señales POSIX `SIGHUP`).
+* **Contraste con `docs/limites-conocidos.md`:** comprobación explícita de colectores o funciones no implementadas de forma nativa en Windows (memoria detallada Linux `/proc/meminfo`, red `/proc/net/dev`, sensores térmicos y señales POSIX `SIGHUP`).
 
 ### Fuera de alcance
-* Modificación de código fuente C++ (`src/platform/windows/*.cpp`, `src/cli/arg_parser.cpp`, `src/CMakeLists.txt`).
+* Modificación de código fuente C++ (`src/platform/windows/*.cpp`, `src/collectors/**/*.cpp`, `src/cli/arg_parser.cpp`, `src/CMakeLists.txt`).
 * Ejecución en Linux nativo o contenedores Docker basados en Linux.
 * Instalación como servicio de Windows (`sc.exe` / NSSM) o empaquetado MSI/NSIS.
 
@@ -82,16 +83,16 @@ Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaP
   3. Contrastar el valor de núcleos lógicos con `(Get-CimInstance Win32_ComputerSystem).NumberOfLogicalProcessors`.
 * **Resultado esperado:** El proceso termina con `$LASTEXITCODE = 0`, `cpu.cores` coincide exactamente con el número de procesadores lógicos de Windows y `cpu.usage` es un número finito dentro del rango `[0.0, 100.0]`.
 
-### PULSE-CHK-WIN-05 — Validación del colector de Uptime (`GetTickCount64`) en Windows
+### PULSE-CHK-WIN-05 — Validación del colector de Uptime (`GetTickCount64` -> `uptime.seconds`) en Windows
 * **Tipo:** Válido
-* **Escenario:** Verificar que `src/platform/windows/uptime_collector.cpp` devuelve el tiempo de actividad del sistema operativo de forma coherente con el contador nativo de Windows.
+* **Escenario:** Verificar que `src/platform/windows/uptime_collector.cpp` y `CollectorUptime` (`src/collectors/uptime/collector_uptime.cpp`) devuelven la métrica `uptime.seconds` de forma coherente con el contador nativo de Windows.
 * **Datos de entrada:**
   * Comando: `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics uptime`
 * **Pasos de ejecución:**
   1. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics uptime`.
   2. Obtener el uptime real de Windows en PowerShell mediante `((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalSeconds`.
-  3. Comparar el valor reportado por `chuspapulse.exe` con la referencia de PowerShell.
-* **Resultado esperado:** El campo de uptime reportado es un entero/decimal positivo mayor que `0` y coincide con el tiempo desde el último arranque de Windows dentro de un margen menor a 5 segundos.
+  3. Comparar el valor de `uptime.seconds` reportado por `chuspapulse.exe` con la referencia de PowerShell.
+* **Resultado esperado:** La métrica `uptime.seconds` reportada es un entero/decimal positivo mayor que `0` y coincide con el tiempo desde el último arranque de Windows dentro de un margen menor a 5 segundos.
 
 ### PULSE-CHK-WIN-06 — Arranque del servidor HTTP local en puerto `8085` mediante archivo `--config`
 * **Tipo:** Válido
@@ -107,19 +108,20 @@ Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaP
      `Start-Process -FilePath .\build-win\bin\Release\chuspapulse.exe -ArgumentList "--config", ".\pulso-win.toml" -PassThru`
   4. Esperar 2 segundos y ejecutar `curl.exe -i http://127.0.0.1:8085/health` y `curl.exe -i http://127.0.0.1:8085/metrics`.
   5. Detener el proceso de prueba al finalizar (`Stop-Process -Name chuspapulse`).
-* **Resultado esperado:** Ambos endpoints responden `HTTP/1.1 200 OK` con cuerpo JSON válido, mostrando en `/metrics` las métricas activas de Windows (`cpu` y `uptime`).
+* **Resultado esperado:** Ambos endpoints responden `HTTP/1.1 200 OK` con cuerpo JSON válido, mostrando en `/metrics` las métricas activas de Windows (`cpu`, `uptime` y `disk`).
 
-### PULSE-CHK-WIN-07 — Contraste de colectores no disponibles en Windows frente a `docs/limites-conocidos.md` (Caso borde)
+### PULSE-CHK-WIN-07 — Validación del colector de disco soportado (`GetDiskFreeSpaceExA`) y contraste de colectores no disponibles en Windows frente a `docs/limites-conocidos.md` (Caso borde)
 * **Tipo:** Borde
-* **Escenario:** Solicitar métricas exclusivas de Linux o no implementadas en `WIN32` (`--metrics memory,disk,network`) y contrastar el comportamiento real frente a lo documentado en `docs/limites-conocidos.md`.
+* **Escenario:** Comprobar que el colector de disco (`src/collectors/disk/disk_usage.cpp`, implementado con `GetDiskFreeSpaceExA`) funciona correctamente en Windows (`--metrics disk`), mientras que los colectores realmente exclusivos de Linux o no implementados en `WIN32` (`--metrics memory,network`) responden de forma controlada según `docs/limites-conocidos.md`.
 * **Datos de entrada:**
-  * Comando: `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics memory,disk,network`
+  * Comando 1 (soportado en Windows): `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics disk`
+  * Comando 2 (no implementados en Windows): `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics memory,network`
   * Documento de referencia: `docs/limites-conocidos.md`
 * **Pasos de ejecución:**
-  1. Revisar en `docs/limites-conocidos.md` qué colectores están marcados como exclusivos de Linux o pendientes en Windows.
-  2. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics memory,disk,network`.
-  3. Observar la salida JSON o advertencias emitidas en consola sin que el binario aborte de forma inesperada.
-* **Resultado esperado:** El ejecutable no sufre caída ni *crash* (`Access Violation`); devuelve valores vacíos/cero o advertencia documentada exactamente acorde con `docs/limites-conocidos.md`.
+  1. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics disk` y verificar que retorne las métricas válidas de uso de disco obtenidas mediante `GetDiskFreeSpaceExA`.
+  2. Revisar en `docs/limites-conocidos.md` los colectores marcados como exclusivos de Linux o pendientes en Windows (`memory` sobre `/proc/meminfo`, `network` sobre `/proc/net/dev`).
+  3. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics memory,network` y observar la salida JSON o advertencias emitidas en consola sin que el binario aborte.
+* **Resultado esperado:** `--metrics disk` retorna valores reales y consistentes de capacidad/uso de disco con `$LASTEXITCODE = 0`; por su parte, `--metrics memory,network` no provoca caída ni *crash* (`Access Violation`) y devuelve valores vacíos/cero o advertencia documentada acorde con `docs/limites-conocidos.md`.
 
 ### PULSE-CHK-WIN-08 — Rechazo de argumentos desconocidos y valores inválidos en opciones reales de la CLI (Caso inválido)
 * **Tipo:** Inválido
