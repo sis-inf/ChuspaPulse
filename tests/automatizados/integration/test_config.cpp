@@ -1,12 +1,15 @@
 
 #include <gtest/gtest.h>
 #include <httplib.h>
+#include <nlohmann/json.hpp>
 
 #include <array>
 #include <csignal>
+#include <cstdint>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -15,6 +18,10 @@
 #include "alertas/gestor_alertas.hpp"
 #include "config/config.hpp"
 #include "http/handler_alerts_history.hpp"
+
+// handler_config.cpp no está en las fuentes de este ejecutable; se incluye
+// aquí para probar handleConfig sin modificar tests/CMakeLists.txt.
+#include "http/handler_config.cpp"
 
 // Definidas en utils/signal_handler.cpp
 void setupSignalHandler();
@@ -471,4 +478,88 @@ TEST_F(IntegrationAlertsHistoryErroresTest, OffsetInvalidoDevuelve400) {
                   "offset debe ser un entero mayor o igual a 0");
   esperarError400("/alerts/history?offset=x",
                   "offset debe ser un entero mayor o igual a 0");
+}
+
+// GET /config: 200 con JSON, 400 con parámetros y 500 con JSON ante errores.
+// El fixture registra la misma ruta que src/main.cpp (que no se puede enlazar
+// dentro de un test) sobre una configuración que cada prueba puede modificar.
+class IntegrationConfigEndpointTest : public ::testing::Test {
+protected:
+  httplib::Server servidor_;
+  std::thread hilo_;
+  int puerto_ = 0;
+  chuspapulse::config::Config cfg_ = chuspapulse::config::porDefecto();
+
+  void SetUp() override {
+    servidor_.Get("/config", [this](const httplib::Request &req,
+                                    httplib::Response &res) {
+      if (!req.params.empty()) {
+        res.status = 400;
+        res.set_content(R"({"error":"parametros no soportados"})",
+                        "application/json");
+        return;
+      }
+      try {
+        res.set_content(chuspapulse::http::handleConfig(cfg_),
+                        "application/json");
+      } catch (...) {
+        res.status = 500;
+        res.set_content(R"({"error":"error interno"})", "application/json");
+      }
+    });
+    puerto_ = servidor_.bind_to_any_port("127.0.0.1");
+    ASSERT_GT(puerto_, 0);
+    hilo_ = std::thread([this]() { servidor_.listen_after_bind(); });
+    servidor_.wait_until_ready();
+  }
+
+  void TearDown() override {
+    servidor_.stop();
+    if (hilo_.joinable()) {
+      hilo_.join();
+    }
+  }
+
+  httplib::Result get(const std::string &ruta) {
+    httplib::Client cliente("127.0.0.1", puerto_);
+    return cliente.Get(ruta);
+  }
+};
+
+TEST_F(IntegrationConfigEndpointTest, SinParametrosDevuelve200ConJson) {
+  auto res = get("/config");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 200);
+  EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+            std::string::npos);
+
+  const auto json = nlohmann::json::parse(res->body);
+  EXPECT_EQ(json.at("interval_ms").get<long long>(), 10000);
+  EXPECT_EQ(json.at("http_port").get<int>(), 8080);
+  EXPECT_EQ(json.at("log_level").get<std::string>(), "info");
+  EXPECT_EQ(json.at("output_format").get<std::string>(), "json");
+  EXPECT_TRUE(json.contains("version"));
+}
+
+TEST_F(IntegrationConfigEndpointTest, ConParametrosDevuelve400ConJson) {
+  auto res = get("/config?x=1");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 400);
+  EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+            std::string::npos);
+  EXPECT_EQ(res->body, R"({"error":"parametros no soportados"})");
+}
+
+TEST_F(IntegrationConfigEndpointTest, IntervaloFueraDeRangoDevuelve500ConJson) {
+  cfg_.sampler.intervalo_segundos = std::numeric_limits<std::int64_t>::max();
+
+  auto res = get("/config");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 500);
+  EXPECT_NE(res->get_header_value("Content-Type").find("application/json"),
+            std::string::npos);
+  EXPECT_EQ(res->body, R"({"error":"error interno"})");
 }
