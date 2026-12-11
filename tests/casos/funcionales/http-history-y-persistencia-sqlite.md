@@ -64,12 +64,15 @@ cmake -S . -B build && cmake --build build
 
 ```bash
 docker build -t chuspapulse .
-docker volume create pulse-data
-docker run --rm --name pulse-sql -p 18080:8080 -e CHUSPAPULSE_STORAGE_RUTA_DB=/data/pulse.db -v pulse-data:/data chuspapulse --interval 1000
+mkdir -p /tmp/pulse-sql
+docker run --rm --name pulse-sql -p 18080:8080 --user "$(id -u):$(id -g)" -e CHUSPAPULSE_STORAGE_RUTA_DB=/data/pulse.db -v /tmp/pulse-sql:/data chuspapulse --interval 1000
 ```
 
-La imagen corre con un usuario sin privilegios y no incluye `sqlite3`: para las consultas de la sección 3, copiar la
-base al host con `docker cp pulse-sql:/data/pulse.db /tmp/pulse-sql/pulse.db` antes de consultarla.
+La imagen no incluye `sqlite3`, así que las consultas de la sección 3 se hacen desde el host sobre el directorio
+montado `/tmp/pulse-sql`. `Storage` activa el modo WAL, por lo que las escrituras recientes pueden estar todavía en
+`pulse.db-wal`: no copiar solo `pulse.db` con `docker cp` mientras el agente corre, porque se perderían los snapshots
+recientes. Con el bind mount, `sqlite3 "$DB"` lee `pulse.db`, `pulse.db-wal` y `pulse.db-shm` en el mismo directorio.
+`--user` hace que esos archivos pertenezcan al usuario del host, que así puede abrirlos.
 
 ## 3. Insumos embebidos listos para copiar
 
