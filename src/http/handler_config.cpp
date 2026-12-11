@@ -16,9 +16,10 @@ namespace chuspapulse::http {
  * multiplicar se valida que el valor sea no negativo y que el resultado
  * quepa en un `long long`.
  *
- * La serialización usa `nlohmann::ordered_json` (conserva el orden de los
- * campos) y reemplaza los bytes UTF-8 inválidos en lugar de lanzar
- * excepción, de modo que la salida siempre es JSON válido.
+ * La serialización usa nlohmann::ordered_json, que escapa comillas, barras
+ * invertidas, saltos de línea, tabulaciones y demás caracteres de control, y
+ * conserva el orden de los campos. Los bytes que no sean UTF-8 válido se
+ * reemplazan por U+FFFD para no producir una excepción ni JSON inválido.
  *
  * @param config  Configuración activa de la instancia ChuspaPulse.
  * @return        String JSON con los cinco campos públicos, o un JSON

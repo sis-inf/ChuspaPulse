@@ -1,0 +1,105 @@
+# DaemonSet oficial de ChuspaPulse para Kubernetes.
+#
+# Ejecuta una instancia del agente en cada nodo y expone el puerto 8080
+# para que Prometheus pueda recolectar /metrics/prometheus.
+#
+# Aplicar con:
+#   kubectl apply -f deploy/k8s/daemonset.yaml
+#
+# El volumen /data es local y efímero por nodo. Para conservar la base
+# SQLite entre reinicios, reemplácelo por un volumen compatible con el
+# almacenamiento persistente disponible en el clúster.
+#
+# Imagen del contenedor:
+#   Se usa `chuspapulse:0.1.0`, la misma etiqueta versionada del chart de Helm
+#   (deploy/helm/values.yaml). No hay una imagen publicada en un registro
+#   público, así que debe construirse desde el Dockerfile del repositorio y
+#   quedar disponible en cada nodo antes de aplicar este DaemonSet.
+#
+#   Opción A: publicar en un registro y usar esa referencia.
+#     docker build -t <registro>/chuspapulse:0.1.0 .
+#     docker push <registro>/chuspapulse:0.1.0
+#     # Reemplace la línea `image:` por <registro>/chuspapulse:0.1.0.
+#
+#   Opción B: cargar la imagen local en cada nodo (sin registro).
+#     docker build -t chuspapulse:0.1.0 .
+#     docker save chuspapulse:0.1.0 | ssh <nodo> "sudo ctr -n k8s.io images import -"
+#     # En k3s, use `sudo k3s ctr images import -`.
+#     # En nodos con Docker, use `docker load`.
+#
+#   `imagePullPolicy: IfNotPresent` permite que Kubernetes use la imagen local
+#   ya presente en el nodo y solo intente descargarla si no existe.
+
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: chuspapulse
+  labels:
+    app: chuspapulse
+spec:
+  selector:
+    matchLabels:
+      app: chuspapulse
+  template:
+    metadata:
+      labels:
+        app: chuspapulse
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: chuspapulse
+          # Imagen local construida desde el Dockerfile; consulte el
+          # procedimiento de construcción y distribución en el encabezado.
+          image: chuspapulse:0.1.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - name: metrics
+              containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

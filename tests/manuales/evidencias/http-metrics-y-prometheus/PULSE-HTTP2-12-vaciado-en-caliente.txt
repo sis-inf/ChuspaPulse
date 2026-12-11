@@ -1,0 +1,18 @@
+$ filas al arrancar
+1
+$ vaciar la tabla en caliente
+0
+$ curl -i /metrics/prometheus
+HTTP/1.1 200 OK
+Content-Length: 0
+Content-Type: text/plain; version=0.0.4
+Keep-Alive: timeout=5, max=5
+
+
+$ curl -i /metrics
+HTTP/1.1 503 Service Unavailable
+Content-Length: 29
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"no data available"}
