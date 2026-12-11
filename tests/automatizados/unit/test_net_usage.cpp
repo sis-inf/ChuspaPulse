@@ -259,8 +259,8 @@ TEST_F(NetworkCollectorTest, NombresYUnidadesCorrectos) {
 
     ASSERT_EQ(metricas.size(), 2U);
 
-    EXPECT_EQ(metricas[0].nombre, "net.rx");
-    EXPECT_EQ(metricas[1].nombre, "net.tx");
+    EXPECT_EQ(metricas[0].nombre, "network.rx_bytes");
+    EXPECT_EQ(metricas[1].nombre, "network.tx_bytes");
     EXPECT_EQ(metricas[0].unidad, "bytes");
     EXPECT_EQ(metricas[1].unidad, "bytes");
 }
