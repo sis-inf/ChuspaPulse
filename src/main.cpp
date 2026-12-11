@@ -522,8 +522,20 @@ server.Get("/version", [](
         );
     }
 });
-server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
-    res.set_content(chuspapulse::http::handleConfig(cfg), "application/json");
+server.Get("/config", [&cfg](const httplib::Request& req, httplib::Response& res) {
+    // GET /config no admite parámetros: cualquier query string es un 400.
+    if (!req.params.empty()) {
+        res.status = 400;
+        res.set_content(R"({"error":"parametros no soportados"})",
+                        "application/json");
+        return;
+    }
+    try {
+        res.set_content(chuspapulse::http::handleConfig(cfg), "application/json");
+    } catch (...) {
+        res.status = 500;
+        res.set_content(R"({"error":"error interno"})", "application/json");
+    }
 });
 
     // GET /alerts
