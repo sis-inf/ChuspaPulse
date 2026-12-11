@@ -5,6 +5,7 @@
 # Compila el binario `chuspapulse` con CMake en modo Release.
 # git y ca-certificates son necesarios porque CMake descarga las dependencias
 # (httplib, nlohmann_json, tomlplusplus, SQLiteCpp) con FetchContent.
+# make proporciona el generador Unix Makefiles predeterminado de CMake.
 # ---------------------------------------------------------------------------
 FROM ubuntu:22.04 AS builder
 
