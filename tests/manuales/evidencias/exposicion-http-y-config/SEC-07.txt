@@ -1,0 +1,6 @@
+### PULSE-SEC-07 - Fri Dec 11 14:33:17 UTC 2026
+--- paso 3: GET /history?limit=5
+404
+--- paso 4: GET /metrics/history?limit=0
+400
+--- paso 5: deteniendo servidor

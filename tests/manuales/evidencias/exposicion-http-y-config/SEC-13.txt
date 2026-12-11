@@ -1,0 +1,10 @@
+### PULSE-SEC-13 - Fri Dec 11 14:40:40 UTC 2026
+--- paso 2: no deben existir los toml
+ls: cannot access 'chuspapulse.toml': No such file or directory
+ls: cannot access 'pulso.toml': No such file or directory
+ls=2
+--- paso 4: vivo o log
+(el proceso termino; log:)
+[chuspapulse] Error al cargar configuracion: Valor inválido para nivel_log: info
+X
+--- paso 6: deteniendo servidor
