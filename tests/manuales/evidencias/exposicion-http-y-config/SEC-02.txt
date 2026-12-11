@@ -1,0 +1,16 @@
+### PULSE-SEC-02 - Fri Dec 11 14:24:51 UTC 2026
+--- paso 3: curl -s -i /version
+HTTP/1.1 200 OK
+Content-Length: 20
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"version": "0.1.0"}
+--- paso 4: curl -s -i /version?debug=1
+HTTP/1.1 400 Bad Request
+Content-Length: 36
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametros no soportados"}
+--- paso 5: deteniendo servidor

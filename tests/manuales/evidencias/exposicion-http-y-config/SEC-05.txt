@@ -1,0 +1,22 @@
+### PULSE-SEC-05 - Fri Dec 11 14:29:49 UTC 2026
+--- paso 3: desde=%00
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+400
+--- paso 4: desde=%27%22%3B%3C%3E
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+400
+--- paso 5: limite=１０ (ancho completo)
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 10000"}
+400
+--- paso 6: desde= (vacio)
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+400
+--- paso 7: hasta= con 5000 caracteres A
+{"error":"parametro invalido: hasta debe ser 0 o un entero mayor o igual a desde"}
+400
+--- paso 8: desde=1&desde=2
+{"error":"parametro repetido"}
+400
+--- paso 9: servidor vivo
+vivo
+--- paso 10: deteniendo servidor

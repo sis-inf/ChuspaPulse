@@ -1,0 +1,11 @@
+### PULSE-SEC-03 - Fri Dec 11 14:25:03 UTC 2026
+--- paso 3: curl -s /config > a.json
+a.json:
+{"interval_ms":10000,"http_port":18080,"log_level":"info","output_format":"json","version":"0.1.0"}
+--- paso 4: codigo HTTP con query params
+200
+b.json:
+{"interval_ms":10000,"http_port":18080,"log_level":"info","output_format":"json","version":"0.1.0"}
+--- paso 5: diff
+diff=0
+--- paso 6: deteniendo servidor
