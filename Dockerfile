@@ -16,6 +16,7 @@ RUN apt-get update \
         cmake \
         g++ \
         git \
+        make \
         libsqlite3-dev \
     && rm -rf /var/lib/apt/lists/*
 
