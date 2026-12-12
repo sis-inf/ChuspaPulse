@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+Content-Length: 360
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{
+  "alerts": [
+    {
+      "id": 1,
+      "message": "Alerta: cpu > 0.000000",
+      "timestamp": "2026-12-12T03:47:30Z"
+    },
+    {
+      "id": 2,
+      "message": "Alerta: ram > 1.000000",
+      "timestamp": "2026-12-12T03:47:30Z"
+    },
+    {
+      "id": 3,
+      "message": "Alerta: disk > 1.000000",
+      "timestamp": "2026-12-12T03:47:30Z"
+    }
+  ]
+}

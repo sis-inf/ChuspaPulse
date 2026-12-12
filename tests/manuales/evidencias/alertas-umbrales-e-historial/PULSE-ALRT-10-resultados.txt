@@ -1,0 +1,7 @@
+=== OFFSET NEGATIVO ===
+HTTP/1.1 400 Bad Request
+Content-Length: 75
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro invalido: offset debe ser un entero mayor o igual a 0"}

@@ -1,0 +1,11 @@
+=== TOTAL DE REGISTROS ===
+6
+=== REGISTROS HISTÓRICOS ===
+1|ram|1.0|24.928020507392716
+2|disk|1.0|40.675018753227015
+3|cpu|0.0|26.13065326633166
+4|ram|1.0|24.914445966935173
+5|disk|1.0|40.675067462907578
+6|cpu|0.0|12.562814070351758
+=== ENDPOINT HISTORY ===
+[{"id":6,"mensaje":"Alerta: cpu > 0.000000","metrica":"cpu","timestamp":1797047586,"umbral":0.0,"valor":12.562814070351758},{"id":5,"mensaje":"Alerta: disk > 1.000000","metrica":"disk","timestamp":1797047585,"umbral":1.0,"valor":40.67506746290758},{"id":4,"mensaje":"Alerta: ram > 1.000000","metrica":"ram","timestamp":1797047585,"umbral":1.0,"valor":24.914445966935173},{"id":3,"mensaje":"Alerta: cpu > 0.000000","metrica":"cpu","timestamp":1797047552,"umbral":0.0,"valor":26.13065326633166},{"id":2,"mensaje":"Alerta: disk > 1.000000","metrica":"disk","timestamp":1797047551,"umbral":1.0,"valor":40.675018753227015},{"id":1,"mensaje":"Alerta: ram > 1.000000","metrica":"ram","timestamp":1797047551,"umbral":1.0,"valor":24.928020507392716}]
