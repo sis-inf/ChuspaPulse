@@ -12,31 +12,36 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verificar descripción del PR
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          if [ -z "${{ github.event.pull_request.body }}" ]; then
+          if [ -z "$PR_BODY" ]; then
             echo "El PR debe tener descripción"
             exit 1
           fi
           echo "✅ PR tiene descripción"
       - name: Verificar que referencia un issue
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
         run: |
-          if ! echo "${{ github.event.pull_request.body }}" | grep -qi "closes #\|fixes #\|refs #"; then
+          if ! printf '%s' "$PR_BODY" | grep -qiE 'closes #|fixes #|refs #'; then
             echo "El PR debe referenciar un issue con 'Closes #N'"
             exit 1
           fi
           echo "✅ PR referencia un issue"
       - name: Verificar actualización de CHANGELOG
+        env:
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          LABELS="${{ join(github.event.pull_request.labels.*.name, ' ') }}"
-
-          if echo "$LABELS" | grep -qw "skip-changelog"; then
+          if printf '%s' "$PR_LABELS" | grep -qw "skip-changelog"; then
             echo "✅ Verificación omitida por etiqueta skip-changelog"
             exit 0
           fi
 
-          git fetch origin ${{ github.base_ref }}
+          git fetch origin "$BASE_REF"
 
-          CHANGED_FILES=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          CHANGED_FILES=$(git diff --name-only "origin/$BASE_REF"...HEAD)
 
           if echo "$CHANGED_FILES" | grep -q "^src/"; then
             if ! echo "$CHANGED_FILES" | grep -qx "CHANGELOG.md"; then
