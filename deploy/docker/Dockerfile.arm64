@@ -1,0 +1,68 @@
+﻿# syntax=docker/dockerfile:1
+
+# ===========================================================================
+# Dockerfile multi-arch ARM64 para Raspberry Pi, Orange Pi y nodos Edge IoT
+#
+# Construccion con Docker Buildx:
+#   docker buildx build --platform linux/arm64 -f deploy/docker/Dockerfile.arm64 -t chuspapulse:arm64 .
+#
+# Para cargar la imagen en el daemon local:
+#   docker buildx build --platform linux/arm64 -f deploy/docker/Dockerfile.arm64 -t chuspapulse:arm64 --load .
+# ===========================================================================
+
+# ---------------------------------------------------------------------------
+# Etapa 1: builder
+# Compila el binario `chuspapulse` en modo Release optimizado para velocidad
+# y tamano (-O2 -DNDEBUG, sin tests) y aplica `strip` al ejecutable final.
+# ---------------------------------------------------------------------------
+FROM ubuntu:22.04 AS builder
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates \
+        cmake \
+        g++ \
+        git \
+        make \
+        binutils \
+        libsqlite3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+COPY . .
+
+RUN cmake -B build -S . \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_TESTS=OFF \
+        -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG" \
+    && cmake --build build --parallel \
+    && strip --strip-unneeded build/bin/chuspapulse
+
+# ---------------------------------------------------------------------------
+# Etapa 2: runtime minimo Edge (linux/arm64)
+# Incluye unicamente el binario `chuspapulse` y `libsqlite3-0`.
+# Ejecuta como usuario no-root `chuspapulse` con directorio de trabajo `/data`.
+# ---------------------------------------------------------------------------
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libsqlite3-0 \
+    && rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* \
+    && useradd --system --no-create-home --shell /usr/sbin/nologin chuspapulse \
+    && mkdir -p /data \
+    && chown chuspapulse:chuspapulse /data
+
+COPY --from=builder /src/build/bin/chuspapulse /usr/local/bin/chuspapulse
+
+# Directorio de trabajo persistente donde se crea chuspapulse.db en runtime.
+WORKDIR /data
+
+EXPOSE 8080
+
+USER chuspapulse
+
+ENTRYPOINT ["/usr/local/bin/chuspapulse"]
