@@ -1,0 +1,8 @@
+=== ALERTAS DESPUÉS DE QUITAR LA CARGA ===
+{
+  "alerts": []
+}
+=== HISTORIAL ===
+[{"id":1,"mensaje":"Alerta: cpu > 50.000000","metrica":"cpu","timestamp":1797047410,"umbral":50.0,"valor":100.0}]
+=== SQLITE ===
+1|cpu|50.0|100.0

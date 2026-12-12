@@ -1,0 +1,11 @@
+=== GET /alerts CON PARAMETROS ===
+HTTP/1.1 400 Bad Request
+Content-Length: 80
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro no soportado: GET /alerts no admite parametros de consulta"}
+=== POST /alerts ===
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Keep-Alive: timeout=5, max=5
