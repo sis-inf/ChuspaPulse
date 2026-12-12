@@ -1,0 +1,3 @@
+# HELP chuspapulse_disk_path Metrica de chuspapulse: disk.path.
+# TYPE chuspapulse_disk_path gauge
+chuspapulse_disk_path{path="C:\\temp",text="a\"b",note="linea1\nlinea2"} 7
