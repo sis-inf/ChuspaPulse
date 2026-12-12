@@ -1,0 +1,14 @@
+=== PARAMETRO LIMITE REPETIDO ===
+HTTP/1.1 400 Bad Request
+Content-Length: 67
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro repetido: limite solo puede indicarse una vez"}
+=== PARAMETRO NO SOPORTADO ===
+HTTP/1.1 400 Bad Request
+Content-Length: 67
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro no soportado: solo se admiten limite y offset"}

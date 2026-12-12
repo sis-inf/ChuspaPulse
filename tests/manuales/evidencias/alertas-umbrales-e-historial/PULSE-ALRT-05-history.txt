@@ -1,0 +1,1 @@
+[{"id":3,"mensaje":"Alerta: cpu > 0.000000","metrica":"cpu","timestamp":1797047177,"umbral":0.0,"valor":11.05527638190955},{"id":2,"mensaje":"Alerta: disk > 1.000000","metrica":"disk","timestamp":1797047176,"umbral":1.0,"valor":40.67464125320266},{"id":1,"mensaje":"Alerta: ram > 1.000000","metrica":"ram","timestamp":1797047176,"umbral":1.0,"valor":24.41868014152934}]
