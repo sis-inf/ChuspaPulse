@@ -1,0 +1,11 @@
+# HELP chuspapulse_disk_sda_1_used Metrica de chuspapulse: disk.sda-1 used.
+# TYPE chuspapulse_disk_sda_1_used gauge
+chuspapulse_disk_sda_1_used 12
+
+# HELP chuspapulse_9cpu Metrica de chuspapulse: 9cpu.
+# TYPE chuspapulse_9cpu gauge
+chuspapulse_9cpu 5
+
+# HELP chuspapulse_net_rx_bytes Metrica de chuspapulse: net:rx.bytes.
+# TYPE chuspapulse_net_rx_bytes gauge
+chuspapulse_net_rx_bytes 7

@@ -1,0 +1,11 @@
+# HELP chuspapulse_test_nan Metrica de chuspapulse: test.nan.
+# TYPE chuspapulse_test_nan gauge
+chuspapulse_test_nan NaN
+
+# HELP chuspapulse_test_positive Metrica de chuspapulse: test.positive.
+# TYPE chuspapulse_test_positive gauge
+chuspapulse_test_positive +Inf
+
+# HELP chuspapulse_test_negative Metrica de chuspapulse: test.negative.
+# TYPE chuspapulse_test_negative gauge
+chuspapulse_test_negative -Inf

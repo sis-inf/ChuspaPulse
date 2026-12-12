@@ -1,0 +1,39 @@
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 8
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 3948580864
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 1007722496
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 2940858368
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 1081101176832
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 57740509184
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 1023360667648
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 893465219
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 5497829
