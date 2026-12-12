@@ -443,6 +443,7 @@ int main(int argc, char* argv[]) {
 
     // Sampler (bucle de colección); en cada ciclo evalúa las alertas.
     // --interval prevalece sobre sampler.intervalo_segundos.
+    // Con SIGHUP el intervalo se aplica sin reiniciar (ver el bucle principal).
     const int intervalo_ms = chuspapulse::cli::resolver_intervalo_ms(cli_opts, cfg);
     log.info("Intervalo de muestreo: " + std::to_string(intervalo_ms) + " ms");
 
@@ -575,8 +576,9 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
     // Esperar senal de shutdown (bucle infinito)
     while (isRunning.load()) {
         // SIGHUP: releer y validar la configuracion sin detener el proceso.
-        // Si es valida pasa a ser la configuracion activa; el servidor, la
-        // base de datos, el sampler, el logger y los umbrales siguen con los
+        // Si es valida pasa a ser la configuracion activa. El intervalo de
+        // muestreo (sampler.intervalo_segundos) se aplica en caliente; el
+        // servidor, la base de datos, el logger y los umbrales siguen con los
         // valores del arranque hasta reiniciar. Si es invalida se conserva
         // la activa.
         if (consume_reload_request()) {
@@ -591,13 +593,42 @@ server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
                 if (campos.empty()) {
                     log.info("Configuracion recargada y valida: sin cambios.");
                 } else {
+                    // sampler.intervalo_segundos se aplica en caliente; el resto
+                    // de los campos modificados requiere reiniciar el agente.
                     std::string lista;
+                    bool cambio_intervalo = false;
                     for (const auto& campo : campos) {
+                        if (campo == "sampler.intervalo_segundos") {
+                            cambio_intervalo = true;
+                            continue;
+                        }
                         if (!lista.empty()) lista += ", ";
                         lista += campo;
                     }
-                    log.warn("Configuracion recargada y valida. Campos modificados "
-                             "que requieren reiniciar el agente: " + lista);
+
+                    if (cambio_intervalo) {
+                        // --interval prevalece sobre el archivo (ver resolver_intervalo_ms).
+                        const int anterior_ms = sampler.intervaloMs();
+                        const int nuevo_ms =
+                            chuspapulse::cli::resolver_intervalo_ms(cli_opts, recargada);
+                        if (nuevo_ms == anterior_ms) {
+                            log.info("sampler.intervalo_segundos cambio en el archivo, "
+                                     "pero --interval prevalece: se conserva " +
+                                     std::to_string(anterior_ms) + " ms.");
+                        } else {
+                            sampler.establecerIntervaloMs(nuevo_ms);
+                            log.info("Intervalo de muestreo actualizado sin reiniciar: " +
+                                     std::to_string(anterior_ms) + " ms -> " +
+                                     std::to_string(nuevo_ms) + " ms");
+                        }
+                    }
+
+                    if (lista.empty()) {
+                        log.info("Configuracion recargada y valida.");
+                    } else {
+                        log.warn("Configuracion recargada y valida. Campos modificados "
+                                 "que requieren reiniciar el agente: " + lista);
+                    }
                 }
 
                 cfg = recargada;

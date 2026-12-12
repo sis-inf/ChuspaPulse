@@ -90,6 +90,25 @@ target_link_libraries(test_storage PRIVATE
     ${CHUSPAPULSE_DL_LIBS}
 )
 gtest_discover_tests(test_storage)
+
+add_executable(test_sampler_intervalo
+    automatizados/unit/test_sampler_intervalo.cpp
+    ${PROJECT_SOURCE_DIR}/src/sampler/sampler.cpp
+    ${PROJECT_SOURCE_DIR}/src/storage/storage.cpp
+    ${PROJECT_SOURCE_DIR}/src/storage/schema.cpp
+)
+target_include_directories(test_sampler_intervalo PRIVATE
+    ${PROJECT_SOURCE_DIR}/src
+)
+target_link_libraries(test_sampler_intervalo PRIVATE
+    GTest::gtest
+    GTest::gtest_main
+    SQLiteCpp
+    sqlite3
+    ${CHUSPAPULSE_THREAD_LIBS}
+    ${CHUSPAPULSE_DL_LIBS}
+)
+gtest_discover_tests(test_sampler_intervalo)
 add_executable(test_disk_usage
     automatizados/test_disk_usage.cpp
 )
