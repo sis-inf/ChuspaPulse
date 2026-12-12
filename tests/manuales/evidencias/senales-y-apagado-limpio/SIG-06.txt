@@ -1,0 +1,15 @@
+# SIG-06 2026-12-11T14:57:16-04:00
+codigo del segundo kill=0
+EXIT_CODE=0
+proceso ya no existe
+--- PRAGMA integrity_check; ---
+ok
+--- log (solo apagado) ---
+[2026-12-11 14:57:16] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 14:57:16] [INFO] Puerto: 8080
+[2026-12-11 14:57:16] [INFO] Base de datos: test_signals.db
+[2026-12-11 14:57:16] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 14:57:16] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-11 14:57:16] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 14:57:19] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 14:57:19] [INFO] chuspapulse detenido correctamente.

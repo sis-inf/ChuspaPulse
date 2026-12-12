@@ -1,0 +1,21 @@
+# SIG-08 2026-12-11T15:06:06-04:00
+PID antes=2388
+--- /config antes ---
+{"interval_ms":1000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+--- pulso.toml invalido ---
+[[[syntax_error
+EL PROCESO MURIO
+/health HTTP 000
+--- /config despues ---
+
+-bash: kill: (2388) - No such process
+EXIT_CODE=134
+--- log (sin ruido de colectores) ---
+[2026-12-11 15:06:06] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 15:06:06] [INFO] Puerto: 8080
+[2026-12-11 15:06:06] [INFO] Base de datos: test_signals.db
+[2026-12-11 15:06:06] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 15:06:06] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-11 15:06:06] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 15:06:09] [INFO] SIGHUP recibido: recargando configuracion desde ./pulso.toml
+chuspapulse: /home/magaly/build-pulse/_deps/tomlplusplus-src/include/toml++/impl/parser.inl:3037: bool toml::v3::impl::impl_ex::parser::parse_key(): Assertion `is_bare_key_character(*cp) || is_string_delimiter(*cp)' failed.
