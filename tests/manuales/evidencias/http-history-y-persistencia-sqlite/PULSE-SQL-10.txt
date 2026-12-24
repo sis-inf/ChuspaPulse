@@ -1,0 +1,4 @@
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=1&desde=2"
+{"error":"parametro repetido"}
+HTTP 400
+

@@ -1,0 +1,8 @@
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=2000000000&hasta=1000000000"
+{"error":"parametro invalido: hasta debe ser 0 o un entero mayor o igual a desde"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=1000000000&hasta=1000000000"
+{"snapshots":[],"total":0}
+HTTP 200
+
