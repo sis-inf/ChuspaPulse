@@ -96,6 +96,15 @@ void aplicarEnv(Config& cfg)
     }
 }
 
+/// Valida que el host del servidor no esté vacío.
+void validarHost(const Config& cfg)
+{
+    if (cfg.servidor.host.empty()) {
+        throw std::invalid_argument(
+            "Valor inválido para host: no puede estar vacío"
+        );
+    }
+}
 
 /// Valida que nivel_log sea uno de los niveles soportados.
 void validarNivelLog(const Config& cfg)
@@ -205,6 +214,7 @@ Config cargar(const std::string& ruta)
         try {
             Config cfg = porDefecto();
             aplicarEnv(cfg);
+            validarHost(cfg);
             validarNivelLog(cfg);
             validarOutputFormat(cfg);
             return cfg;
@@ -222,6 +232,7 @@ Config cargar(const std::string& ruta)
 
 
         // Validar nivel_log
+        validarHost(cfg);
         validarNivelLog(cfg);
 
 

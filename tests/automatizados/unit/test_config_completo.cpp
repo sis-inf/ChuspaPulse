@@ -477,3 +477,60 @@ TEST_F(ConfigCompletoTest, ArchivoTomlInvalidoLanzaExcepcion)
     EXPECT_THROW(chuspapulse::config::cargar(archivo_),
                  chuspapulse::config::ErrorConfig);
 }
+
+TEST_F(ConfigCompletoTest, HostVacioTomlLanzaErrorConfig)
+{
+    for (const std::string seccion : {"http", "servidor"}) {
+        {
+            std::ofstream out(archivo_);
+            out << "[" << seccion << "]\n"
+                << "host = \"\"\n";
+        }
+
+        EXPECT_THROW(
+            chuspapulse::config::cargar(archivo_),
+            chuspapulse::config::ErrorConfig
+        );
+    }
+}
+
+#ifndef _WIN32
+TEST_F(ConfigCompletoTest, HostVacioEnvLanzaErrorConfig)
+{
+    establecerVariableEntorno(
+        "CHUSPAPULSE_SERVIDOR_HOST", ""
+    );
+
+    EXPECT_THROW(
+        chuspapulse::config::cargar(archivo_),
+        chuspapulse::config::ErrorConfig
+    );
+
+    {
+        std::ofstream out(archivo_);
+        out << "[http]\nhost = \"127.0.0.1\"\n";
+    }
+
+    EXPECT_THROW(
+        chuspapulse::config::cargar(archivo_),
+        chuspapulse::config::ErrorConfig
+    );
+
+    eliminarVariableEntorno(
+        "CHUSPAPULSE_SERVIDOR_HOST"
+    );
+}
+#endif
+
+TEST_F(ConfigCompletoTest, HostValidoSeAcepta)
+{
+    {
+        std::ofstream out(archivo_);
+        out << "[http]\nhost = \"127.0.0.1\"\n";
+    }
+
+    EXPECT_EQ(
+        chuspapulse::config::cargar(archivo_).servidor.host,
+        "127.0.0.1"
+    );
+}
