@@ -32,3 +32,6 @@ y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
 - Inicio del proyecto Pulso
 - Creación del repositorio
+
+### Corregido
+- fix(http): detectar errores de apertura del socket HTTP y finalizar con código de salida distinto de cero (#2146).
