@@ -188,7 +188,7 @@ Complementa `tests/casos/no-funcionales/seguridad/caso-fuzzing-http.md`.
 ### PULSE-SEC-07: nombres del issue (`/history`, `limit`) frente a los reales
 
 - **Tipo:** Borde
-- **Escenario:** comprobar que la ruta `/history` no existe y que un parámetro desconocido (`limit`) no altera la validación.
+- **Escenario:** comprobar que la ruta `/history` no existe y que `/metrics/history` rechaza el parámetro desconocido `limit`.
 - **Datos de entrada concretos:** `GET /history?limit=5` y `GET /metrics/history?limit=0`.
 - **Pasos de ejecución:**
   1. `cd "$(mktemp -d)"`
@@ -198,7 +198,7 @@ Complementa `tests/casos/no-funcionales/seguridad/caso-fuzzing-http.md`.
   5. Detención (D).
 - **Resultado esperado verificable:**
   - El paso 3 imprime `404`.
-  - El paso 4 imprime `200`: `limit` se ignora y se aplica el valor por defecto de `limite` (1000), sin error `500`.
+  - El paso 4 imprime `400` porque `limit` no está admitido. Solo se aceptan `desde`, `hasta` y `limite`.
 
 ### PULSE-SEC-08: puertos inválidos por variable de entorno y por TOML
 
