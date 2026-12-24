@@ -1,0 +1,15 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --once --format text > out.txt 2> err.txt; echo "exit=$?"; cat out.txt
+exit=0
+2026-12-24T22:49:37Z
+  CPU       : 0.0     %
+  RAM       : 457.1 MB/3.7 GB   
+  Disco     : 55.8 GB/1006.9 GB 
+  Red       : 424.5 MB/3.2 MB       
+$ for e in CPU RAM Disco Red; do echo "$e=$(grep -c "$e" out.txt)"; done
+CPU=1
+RAM=1
+Disco=1
+Red=1
+$ grep -c '"metricas"' out.txt
+0

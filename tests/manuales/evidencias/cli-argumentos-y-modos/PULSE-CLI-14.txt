@@ -1,0 +1,10 @@
+$ cd "$(mktemp -d)"
+$ for m in cpu ram,disk disk,disk cpu,ram,disk; do "$BIN" --once --format json --metrics "$m" > out.txt 2>/dev/null; echo "[$m] exit=$? -> $(grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' out.txt | sed 's/"nombre"://; s/"//g' | sort | tr '\n' ' ')"; echo "  otros=$(grep -o '"nombre":"[^"]*"' out.txt | grep -v -c -E '"(cpu|memory|disk)\.')"; done
+[cpu] exit=0 -> cpu.cores cpu.usage 
+  otros=9
+[ram,disk] exit=0 -> disk.free disk.total disk.used memory.available memory.total memory.used 
+  otros=9
+[disk,disk] exit=0 -> disk.free disk.total disk.used 
+  otros=9
+[cpu,ram,disk] exit=0 -> cpu.cores cpu.usage disk.free disk.total disk.used memory.available memory.total memory.used 
+  otros=9

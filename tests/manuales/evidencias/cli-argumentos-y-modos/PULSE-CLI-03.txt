@@ -1,0 +1,18 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --help --foo > out.txt 2> err.txt; echo "[help foo] exit=$?"; cat err.txt
+[help foo] exit=0
+$ "$BIN" --foo --help > out.txt 2> err.txt; echo "[foo help] exit=$?"; cat err.txt
+[foo help] exit=1
+Error: argumento desconocido -> --foo
+$ "$BIN" --version --interval 5 > out.txt 2> err.txt; echo "[version interval] exit=$?"; cat out.txt err.txt
+[version interval] exit=0
+chuspapulse v0.1.0 (C++17) - 2026
+$ "$BIN" --interval 5 --version > out.txt 2> err.txt; echo "[interval version] exit=$?"; cat err.txt
+[interval version] exit=1
+Error: --interval fuera de rango: 5 ms (permitido: 101 a 3600000 ms)
+$ printf '[http]\npuerto = 99999\n' > chuspapulse.toml
+$ for a in --help --version --once; do "$BIN" $a > out.txt 2> err.txt; echo "[toml invalido $a] exit=$?"; grep -h 'Error' err.txt; done
+[toml invalido --help] exit=0
+[toml invalido --version] exit=0
+[toml invalido --once] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 99999 (debe estar entre 1 y 65535)

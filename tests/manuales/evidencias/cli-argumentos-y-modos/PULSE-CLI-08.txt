@@ -1,0 +1,14 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --once > a.txt 2>/dev/null; echo "exit=$?"; grep -c '"metricas":\[' a.txt
+exit=0
+1
+$ printf 'output_format = "csv"\n' > chuspapulse.toml
+$ "$BIN" --once > b.txt 2>/dev/null; echo "exit=$?"; grep -c '^timestamp,cpu_pct' b.txt
+exit=0
+1
+$ "$BIN" --once --format prometheus > c.txt 2>/dev/null; echo "exit=$?"; grep -c '^# TYPE ' c.txt
+exit=0
+17
+$ "$BIN" --once --format csv --format json > d.txt 2>/dev/null; echo "exit=$?"; grep -c '"metricas":\[' d.txt
+exit=0
+1

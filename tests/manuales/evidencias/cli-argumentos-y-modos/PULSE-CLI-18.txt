@@ -1,0 +1,15 @@
+$ cd "$(mktemp -d)"
+$ for a in --interval --metrics --format --config; do "$BIN" --once "$a" > out.txt 2> err.txt; echo "[$a] exit=$?"; cat err.txt; done
+[--interval] exit=1
+Error: falta valor para --interval
+[--metrics] exit=1
+Error: falta valor para --metrics
+[--format] exit=1
+Error: falta valor para --format
+[--config] exit=1
+Error: falta ruta para --config
+Uso: --config <ruta>
+$ "$BIN" --config --once > out.txt 2> err.txt; echo "[config once] exit=$?"; cat err.txt
+[config once] exit=1
+Error: falta ruta para --config
+Uso: --config <ruta>

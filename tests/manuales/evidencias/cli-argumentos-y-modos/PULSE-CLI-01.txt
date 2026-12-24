@@ -1,0 +1,21 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --help > out.txt 2> err.txt; echo "exit=$?"; cat out.txt; wc -c < err.txt
+exit=0
+Uso:
+  chuspapulse [opciones]
+
+Opciones:
+  --interval <ms>   Intervalo de muestreo en milisegundos (101 a 3600000)
+  --metrics <list>  Metricas a recolectar: cpu,ram,disk
+  --once            Ejecutar una sola lectura y salir
+  --format <fmt>    Formato de salida con --once: json|csv|prometheus|text
+  -h, --help        Mostrar ayuda
+  --version         Mostrar version
+0
+$ "$BIN" -h > out2.txt 2>/dev/null; echo "exit=$?"; cmp out.txt out2.txt && echo IGUALES
+exit=0
+IGUALES
+$ ls -A
+err.txt
+out.txt
+out2.txt
