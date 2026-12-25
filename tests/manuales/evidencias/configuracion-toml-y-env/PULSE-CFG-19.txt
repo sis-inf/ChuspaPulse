@@ -1,0 +1,34 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ CHUSPAPULSE_NIVEL_LOG=debug "$BIN" --config "$PWD/cfg.toml" > server.log 2>&1 & echo $! > pid; sleep 3
+
+# Paso 3
+$ sed -i 's/^nivel_log = "debug"/nivel_log = "warn"/' cfg.toml; kill -HUP "$(cat pid)"; sleep 1
+
+# Paso 4
+$ grep -E 'Configuracion recargada|No se pudo recargar' server.log
+[2026-12-25 19:48:09] [INFO] Configuracion recargada y valida: sin cambios.
+
+# Paso 5
+$ curl -sS "$BASE/config"; echo
+{"interval_ms":2000,"http_port":18080,"log_level":"debug","output_format":"csv","version":"0.1.0"}
+
+# Paso 6
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+
+--- server.log ---
+[2026-12-25 19:48:06] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:48:06] [INFO] Puerto: 18080
+[2026-12-25 19:48:06] [INFO] Base de datos: cfg-prueba.db
+[2026-12-25 19:48:06] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=75.000000%, Disco=95.000000%
+[2026-12-25 19:48:06] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:48:06] [INFO] Servidor HTTP escuchando en 127.0.0.1:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:48:09] [INFO] SIGHUP recibido: recargando configuracion desde <tmp>/cfg.toml
+[2026-12-25 19:48:09] [INFO] Configuracion recargada y valida: sin cambios.
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:48:10] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:48:10] [INFO] chuspapulse detenido correctamente.

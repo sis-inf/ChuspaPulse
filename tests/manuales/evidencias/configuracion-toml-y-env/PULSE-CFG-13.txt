@@ -1,0 +1,26 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ for v in 0 30s abc -5 99999999999999999999; do CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS="$v" "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "[$v] exit=$?"; cat err.txt; done
+[0] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '0' (debe ser mayor que 0)
+[30s] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '30s' (debe ser un entero positivo de segundos)
+[abc] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: 'abc' (debe ser un entero positivo de segundos)
+[-5] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '-5' (debe ser un entero positivo de segundos)
+[99999999999999999999] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS: '99999999999999999999' (fuera de rango)
+
+# Paso 3
+$ CHUSPAPULSE_NIVEL_LOG=verbose "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para nivel_log: verbose
+
+# Paso 4
+$ CHUSPAPULSE_OUTPUT_FORMAT=xml "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para output_format: xml
+

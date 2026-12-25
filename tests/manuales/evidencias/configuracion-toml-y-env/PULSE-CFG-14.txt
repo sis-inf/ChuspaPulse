@@ -1,0 +1,12 @@
+# Paso 1
+$ cd "$(mktemp -d)"
+
+# Paso 2
+$ CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=3 "$BIN" --config "$INS/intervalo-negativo.toml" --once --format json > out.txt 2> err.txt; echo "[intervalo] exit=$?"; grep -h 'Error' err.txt
+[intervalo] exit=0
+
+# Paso 3
+$ CHUSPAPULSE_SERVIDOR_PUERTO=18080 "$BIN" --config "$INS/puerto-99999.toml" --once --format json > out.txt 2> err.txt; echo "[puerto] exit=$?"; grep -h 'Error' err.txt
+[puerto] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 99999 (debe estar entre 1 y 65535)
+
