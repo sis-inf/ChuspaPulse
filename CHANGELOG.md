@@ -32,3 +32,6 @@ y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
 - Inicio del proyecto Pulso
 - Creación del repositorio
+
+### Corregido
+- fix(config): rechazar el host vacío del servidor durante la carga de configuración (#2147).
