@@ -1,0 +1,19 @@
+$ curl -sS -i -X POST "$BASE_URL/health"
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Keep-Alive: timeout=5, max=5
+
+
+[código de salida: 0]
+
+$ curl -sS -i "$BASE_URL/health"
+HTTP/1.1 200 OK
+Content-Length: 91
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":11,"version":"0.1.0","hostname":"<hostname>"}
+[código de salida: 0]
+
+--- Consola del servidor ---
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.

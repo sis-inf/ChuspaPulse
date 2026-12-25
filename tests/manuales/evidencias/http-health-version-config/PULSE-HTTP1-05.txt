@@ -1,0 +1,10 @@
+$ curl -sS -i "$BASE_URL/version"
+HTTP/1.1 200 OK
+Content-Length: 20
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"version": "0.1.0"}
+[código de salida: 0]
+
+--- Consola del servidor ---

@@ -1,0 +1,9 @@
+$ curl -sS -i "$BASE_URL/ruta-inexistente"
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Keep-Alive: timeout=5, max=5
+
+
+[código de salida: 0]
+
+--- Consola del servidor ---
