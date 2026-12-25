@@ -1,0 +1,8 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/intervalo-negativo.toml" cfg.toml
+
+# Paso 2
+$ "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para intervalo_segundos: -5
+

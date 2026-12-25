@@ -1,0 +1,23 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ for v in abc -1 8080abc 70000 0 ''; do CHUSPAPULSE_SERVIDOR_PUERTO="$v" "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "[$v] exit=$?"; cat err.txt; done
+[abc] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 'abc' (debe ser un entero entre 1 y 65535)
+[-1] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: '-1' (debe ser un entero entre 1 y 65535)
+[8080abc] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: '8080abc' (debe ser un entero entre 1 y 65535)
+[70000] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 70000 (debe estar entre 1 y 65535)
+[0] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 0 (debe estar entre 1 y 65535)
+[] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: vacío
+
+# Paso 3
+$ mv cfg.toml cfg.toml.bak; CHUSPAPULSE_SERVIDOR_PUERTO=abc "$BIN" --once --format json > out.txt 2> err.txt; echo "[sin archivo] exit=$?"; cat err.txt
+[sin archivo] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 'abc' (debe ser un entero entre 1 y 65535)
+

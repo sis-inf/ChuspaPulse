@@ -1,0 +1,20 @@
+# Paso 1
+$ cd "$(mktemp -d)"
+
+# Paso 2
+$ for v in 1 65535 0 65536 '"8080"'; do sed "s/^puerto = .*/puerto = $v/" "$INS/valido.toml" > p.toml; "$BIN" --config "$PWD/p.toml" --once --format json > out.txt 2> err.txt; echo "[puerto=$v] exit=$?"; grep -h 'Error' err.txt; done
+[puerto=1] exit=0
+[puerto=65535] exit=0
+[puerto=0] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 0 (debe estar entre 1 y 65535)
+[puerto=65536] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 65536 (debe estar entre 1 y 65535)
+[puerto="8080"] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: debe ser un entero entre 1 y 65535
+
+# Paso 3
+$ for v in 1 0; do sed "s/^intervalo_segundos = .*/intervalo_segundos = $v/" "$INS/valido.toml" > i.toml; "$BIN" --config "$PWD/i.toml" --once --format json > out.txt 2> err.txt; echo "[intervalo=$v] exit=$?"; grep -h 'Error' err.txt; done
+[intervalo=1] exit=0
+[intervalo=0] exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para intervalo_segundos: 0
+

@@ -1,0 +1,34 @@
+# Paso 1
+$ cd "$(mktemp -d)"; ls -A
+
+# Paso 2
+$ "$BIN" > server.log 2>&1 & echo $! > pid; sleep 3
+
+# Paso 3
+$ curl -sS http://127.0.0.1:8080/config; echo
+{"interval_ms":10000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+
+# Paso 4
+$ grep -E 'Error|Puerto:|Base de datos:|Umbrales:|escuchando en' server.log
+[2026-12-25 19:47:35] [INFO] Puerto: 8080
+[2026-12-25 19:47:35] [INFO] Base de datos: chuspapulse.db
+[2026-12-25 19:47:35] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-25 19:47:35] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+
+# Paso 5
+$ ls chuspapulse.db
+chuspapulse.db
+
+# Paso 6
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+
+--- server.log ---
+[2026-12-25 19:47:35] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:47:35] [INFO] Puerto: 8080
+[2026-12-25 19:47:35] [INFO] Base de datos: chuspapulse.db
+[2026-12-25 19:47:35] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-25 19:47:35] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-25 19:47:35] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:47:38] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:47:38] [INFO] chuspapulse detenido correctamente.
