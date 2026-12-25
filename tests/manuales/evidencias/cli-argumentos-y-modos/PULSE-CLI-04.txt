@@ -1,0 +1,29 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --once --format json > out.txt 2> err.txt; echo "exit=$?"
+exit=0
+$ grep -c '"metricas":\[' out.txt; grep -o '"timestamp":[0-9]*' out.txt | head -1
+1
+"timestamp":1798152577
+$ grep -o '"nombre":"[^"]*"' out.txt | sort -u
+"nombre":"cpu.cores"
+"nombre":"cpu.usage"
+"nombre":"disk.free"
+"nombre":"disk.total"
+"nombre":"disk.used"
+"nombre":"loadavg.1"
+"nombre":"loadavg.15"
+"nombre":"loadavg.5"
+"nombre":"memory.available"
+"nombre":"memory.total"
+"nombre":"memory.used"
+"nombre":"network.rx_bytes"
+"nombre":"network.tx_bytes"
+"nombre":"procesos.blocked"
+"nombre":"procesos.running"
+"nombre":"procesos.total"
+"nombre":"uptime.seconds"
+$ grep -o '{[^{}]*"nombre":"cpu.usage"[^{}]*}' out.txt
+{"nombre":"cpu.usage","timestamp":1798152577,"unidad":"porcentaje","valor":0.0}
+$ ls -A
+err.txt
+out.txt

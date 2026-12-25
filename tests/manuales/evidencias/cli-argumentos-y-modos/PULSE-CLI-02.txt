@@ -1,0 +1,10 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --version > out.txt 2> err.txt; echo "exit=$?"; cat out.txt
+exit=0
+chuspapulse v0.1.0 (C++17) - 2026
+$ grep -c -E '^chuspapulse v[^ ]+ \(C\+\+17\) - 2026$' out.txt; wc -l < out.txt
+1
+1
+$ ls -A
+err.txt
+out.txt

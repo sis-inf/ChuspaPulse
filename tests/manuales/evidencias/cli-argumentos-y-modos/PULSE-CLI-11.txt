@@ -1,0 +1,12 @@
+$ cd "$(mktemp -d)"
+$ for v in 101 3600000 100 3600001 0 99999999999; do "$BIN" --once --format json --interval "$v" > out.txt 2> err.txt; echo "[$v] exit=$?"; grep -h 'Error' err.txt; done
+[101] exit=0
+[3600000] exit=0
+[100] exit=1
+Error: --interval fuera de rango: 100 ms (permitido: 101 a 3600000 ms)
+[3600001] exit=1
+Error: --interval fuera de rango: 3600001 ms (permitido: 101 a 3600000 ms)
+[0] exit=1
+Error: --interval fuera de rango: 0 ms (permitido: 101 a 3600000 ms)
+[99999999999] exit=1
+Error: --interval fuera de rango: 99999999999 ms (permitido: 101 a 3600000 ms)
