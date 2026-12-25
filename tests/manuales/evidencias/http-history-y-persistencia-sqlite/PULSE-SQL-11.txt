@@ -1,0 +1,19 @@
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "INSERT INTO snapshots (timestamp) VALUES (4102444800);"
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "SELECT timestamp, typeof(timestamp) FROM snapshots WHERE timestamp = 4102444800;"
+4102444800|integer
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=4102444800&hasta=4102444800"
+{"snapshots":[{"metricas":[{"nombre":"cpu.usage","timestamp":4102444800,"unidad":"percent","valor":0.0},{"nombre":"cpu.cores","timestamp":4102444800,"unidad":"cores","valor":0.0},{"nombre":"memory.total","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"memory.used","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"memory.available","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"disk.total","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"disk.used","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"disk.free","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"network.rx_bytes","timestamp":4102444800,"unidad":"bytes","valor":0.0},{"nombre":"network.tx_bytes","timestamp":4102444800,"unidad":"bytes","valor":0.0}],"timestamp":4102444800}],"total":1}
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=9223372036854775807"
+{"snapshots":[],"total":0}
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=9223372036854775808"
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+HTTP 400
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "DELETE FROM snapshots WHERE timestamp = 4102444800;"
+

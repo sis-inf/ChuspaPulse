@@ -1,0 +1,32 @@
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "SELECT COUNT(*), MIN(timestamp) FROM snapshots;"
+16|1798154145
+
+agente detenido, exit=0
+$ ls -A /tmp/pulse-sql
+agente.log
+pulse.db
+
+$ cat /tmp/pulse-sql/agente2.log | head -20
+[2026-12-24 19:16:01] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-24 19:16:01] [INFO] Puerto: 18080
+[2026-12-24 19:16:01] [INFO] Base de datos: /tmp/pulse-sql/pulse.db
+[2026-12-24 19:16:01] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-24 19:16:01] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-24 19:16:01] [INFO] Servidor HTTP escuchando en 0.0.0.0:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:16:01] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:16:02] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:16:03] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:16:04] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=0&limite=3"
+{"snapshots":[{"metricas":[{"nombre":"cpu.usage","timestamp":1798154145,"unidad":"percent","valor":0.0},{"nombre":"cpu.cores","timestamp":1798154145,"unidad":"cores","valor":8.0},{"nombre":"memory.total","timestamp":1798154145,"unidad":"bytes","valor":3946483712.0},{"nombre":"memory.used","timestamp":1798154145,"unidad":"bytes","valor":500867072.0},{"nombre":"memory.available","timestamp":1798154145,"unidad":"bytes","valor":3445616640.0},{"nombre":"disk.total","timestamp":1798154145,"unidad":"bytes","valor":1081101176832.0},{"nombre":"disk.used","timestamp":1798154145,"unidad":"bytes","valor":59945566208.0},{"nombre":"disk.free","timestamp":1798154145,"unidad":"bytes","valor":1021155610624.0},{"nombre":"network.rx_bytes","timestamp":1798154145,"unidad":"bytes","valor":445091464.0},{"nombre":"network.tx_bytes","timestamp":1798154145,"unidad":"bytes","valor":3349517.0}],"timestamp":1798154145},{"metricas":[{"nombre":"cpu.usage","timestamp":1798154146,"unidad":"percent","valor":0.0},{"nombre":"cpu.cores","timestamp":1798154146,"unidad":"cores","valor":8.0},{"nombre":"memory.total","timestamp":1798154146,"unidad":"bytes","valor":3946483712.0},{"nombre":"memory.used","timestamp":1798154146,"unidad":"bytes","valor":500887552.0},{"nombre":"memory.available","timestamp":1798154146,"unidad":"bytes","valor":3445596160.0},{"nombre":"disk.total","timestamp":1798154146,"unidad":"bytes","valor":1081101176832.0},{"nombre":"disk.used","timestamp":1798154146,"unidad":"bytes","valor":59945566208.0},{"nombre":"disk.free","timestamp":1798154146,"unidad":"bytes","valor":1021155610624.0},{"nombre":"network.rx_bytes","timestamp":1798154146,"unidad":"bytes","valor":445091694.0},{"nombre":"network.tx_bytes","timestamp":1798154146,"unidad":"bytes","valor":3349747.0}],"timestamp":1798154146},{"metricas":[{"nombre":"cpu.usage","timestamp":1798154147,"unidad":"percent","valor":0.0},{"nombre":"cpu.cores","timestamp":1798154147,"unidad":"cores","valor":8.0},{"nombre":"memory.total","timestamp":1798154147,"unidad":"bytes","valor":3946483712.0},{"nombre":"memory.used","timestamp":1798154147,"unidad":"bytes","valor":500887552.0},{"nombre":"memory.available","timestamp":1798154147,"unidad":"bytes","valor":3445596160.0},{"nombre":"disk.total","timestamp":1798154147,"unidad":"bytes","valor":1081101176832.0},{"nombre":"disk.used","timestamp":1798154147,"unidad":"bytes","valor":59945566208.0},{"nombre":"disk.free","timestamp":1798154147,"unidad":"bytes","valor":1021155610624.0},{"nombre":"network.rx_bytes","timestamp":1798154147,"unidad":"bytes","valor":445091694.0},{"nombre":"network.tx_bytes","timestamp":1798154147,"unidad":"bytes","valor":3349747.0}],"timestamp":1798154147}],"total":3}
+HTTP 200
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "SELECT COUNT(*), MIN(timestamp) FROM snapshots;"
+20|1798154145
+
+agente detenido, exit=0
