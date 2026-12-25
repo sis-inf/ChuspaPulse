@@ -1,9 +1,20 @@
 #include "config.hpp"
 
-// toml++ = header-only, incluir una sola vez en la TU que lo necesite.
+#include <stdexcept>
+#include <string>
+
+// Convertir las aserciones internas de toml++ en excepciones.
+// Así, un TOML mal formado no aborta el proceso en builds Debug.
 #ifndef TOML_EXCEPTIONS
 #define TOML_EXCEPTIONS 1
 #endif
+
+#ifndef TOML_ASSERT
+#define TOML_ASSERT(expr) \
+    ((expr) ? static_cast<void>(0) : \
+    throw std::logic_error("Asercion interna de toml++ fallida: " #expr))
+#endif
+
 #include <toml++/toml.hpp>
 
 #include <filesystem>
