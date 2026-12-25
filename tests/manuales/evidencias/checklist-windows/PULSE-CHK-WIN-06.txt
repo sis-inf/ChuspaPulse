@@ -1,0 +1,55 @@
+﻿PS> curl.exe -sS -i http://127.0.0.1:8085/health
+HTTP/1.1 200 OK
+Content-Length: 81
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":3,"version":"0.1.0","hostname":"DESKTOP-G1K74JO"}
+exit=0
+PS> curl.exe -sS -i http://127.0.0.1:8085/metrics
+HTTP/1.1 200 OK
+Content-Length: 1383
+Content-Type: text/plain; version=0.0.4
+Keep-Alive: timeout=5, max=5
+
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 25
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 8
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 0
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 0
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 0
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 255289454592
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 182179196928
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 73110257664
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 0
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 0
+exit=0
+Proceso terminado: False

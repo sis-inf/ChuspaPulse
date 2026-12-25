@@ -1,0 +1,10 @@
+﻿PS> .\build-win\bin\chuspapulse.exe --once --format json --metrics cpu
+[2026-12-24 23:38:01] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-24 23:38:01] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:38:01] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+terminate called after throwing an instance of 'chuspapulse::collectors::ErrorRecoleccion'
+  what():  net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+exit=-1073740791
+Referencia: procesadores logicos = 8

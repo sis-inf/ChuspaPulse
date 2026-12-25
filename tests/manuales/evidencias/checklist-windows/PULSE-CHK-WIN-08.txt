@@ -1,0 +1,10 @@
+﻿PS> .\build-win\bin\chuspapulse.exe --puerto-invalido 8085
+Error: argumento desconocido -> --puerto-invalido
+exit=1
+PS> .\build-win\bin\chuspapulse.exe --interval -1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '-1')
+exit=1
+PS> .\build-win\bin\chuspapulse.exe --format xml
+Error: formato no soportado: xml
+Formatos validos: json, csv, prometheus, text
+exit=1
