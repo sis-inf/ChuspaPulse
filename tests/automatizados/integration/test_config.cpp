@@ -7,6 +7,9 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <functional>
+#include <limits>
+#include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -15,6 +18,9 @@
 #include "alertas/gestor_alertas.hpp"
 #include "config/config.hpp"
 #include "http/handler_alerts_history.hpp"
+// handler_config.cpp no forma parte de este ejecutable de pruebas; se incluye
+// directamente para probar handleConfig sin modificar tests/CMakeLists.txt.
+#include "http/handler_config.cpp"
 
 // Definidas en utils/signal_handler.cpp
 void setupSignalHandler();
@@ -471,4 +477,184 @@ TEST_F(IntegrationAlertsHistoryErroresTest, OffsetInvalidoDevuelve400) {
                   "offset debe ser un entero mayor o igual a 0");
   esperarError400("/alerts/history?offset=x",
                   "offset debe ser un entero mayor o igual a 0");
+}
+
+// GET /config: 200 con JSON valido, 400 ante parametros y 500 ante errores
+// internos. La ruta replica la logica registrada en src/main.cpp para poder
+// probar los codigos de estado sin levantar el agente completo.
+
+class IntegrationConfigRutaTest : public ::testing::Test {
+protected:
+  using Generador = std::function<std::string(const Config &)>;
+
+  httplib::Server servidor_;
+  std::thread hilo_;
+  int puerto_ = 0;
+  Config cfg_ = chuspapulse::config::porDefecto();
+
+  void iniciar(Generador generador = [](const Config &c) {
+    return chuspapulse::http::handleConfig(c);
+  }) {
+    servidor_.Get("/config", [this, generador](const httplib::Request &req,
+                                               httplib::Response &res) {
+      if (!req.params.empty()) {
+        res.status = 400;
+        res.set_content(R"({"error":"parametros no soportados"})",
+                        "application/json");
+        return;
+      }
+
+      try {
+        res.set_content(generador(cfg_), "application/json");
+      } catch (...) {
+        res.status = 500;
+        res.set_content(R"({"error":"error interno"})", "application/json");
+      }
+    });
+
+    puerto_ = servidor_.bind_to_any_port("127.0.0.1");
+    ASSERT_GT(puerto_, 0);
+    hilo_ = std::thread([this]() { servidor_.listen_after_bind(); });
+    servidor_.wait_until_ready();
+  }
+
+  void TearDown() override {
+    servidor_.stop();
+    if (hilo_.joinable()) {
+      hilo_.join();
+    }
+  }
+
+  httplib::Result get(const std::string &ruta) {
+    httplib::Client cliente("127.0.0.1", puerto_);
+    return cliente.Get(ruta);
+  }
+
+  void esperarError400(const std::string &ruta) {
+    auto res = get(ruta);
+    ASSERT_TRUE(res) << ruta;
+    EXPECT_EQ(res->status, 400) << ruta;
+    EXPECT_EQ(res->get_header_value("Content-Type"), "application/json")
+        << ruta;
+    EXPECT_EQ(res->body, R"({"error":"parametros no soportados"})") << ruta;
+    EXPECT_FALSE(nlohmann::json::parse(res->body, nullptr, false).is_discarded())
+        << ruta;
+  }
+};
+
+TEST_F(IntegrationConfigRutaTest, SolicitudValidaDevuelve200ConJsonBienFormado) {
+  cfg_.servidor.puerto = 9090;
+  cfg_.sampler.intervalo_segundos = 30;
+  cfg_.nivel_log = "debug";
+  cfg_.output_format = "csv";
+  iniciar();
+
+  auto res = get("/config");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 200);
+  EXPECT_EQ(res->get_header_value("Content-Type"), "application/json");
+
+  const auto json = nlohmann::json::parse(res->body, nullptr, false);
+  ASSERT_FALSE(json.is_discarded()) << res->body;
+  EXPECT_EQ(json.at("interval_ms"), 30000);
+  EXPECT_EQ(json.at("http_port"), 9090);
+  EXPECT_EQ(json.at("log_level"), "debug");
+  EXPECT_EQ(json.at("output_format"), "csv");
+  EXPECT_EQ(json.at("version"), chuspapulse::APP_VERSION);
+  EXPECT_EQ(json.size(), 5u);
+}
+
+TEST_F(IntegrationConfigRutaTest, NoExponeCamposSensibles) {
+  cfg_.storage.ruta_db = "ruta/secreta/datos.db";
+  iniciar();
+
+  auto res = get("/config");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 200);
+  EXPECT_EQ(res->body.find("secreta"), std::string::npos);
+  EXPECT_EQ(res->body.find("ruta_db"), std::string::npos);
+  EXPECT_EQ(res->body.find("host"), std::string::npos);
+}
+
+TEST_F(IntegrationConfigRutaTest, ParametrosNoSoportadosDevuelven400) {
+  iniciar();
+
+  esperarError400("/config?x=1");
+  esperarError400("/config?format=json");
+  esperarError400("/config?x");
+  esperarError400("/config?a=1&b=2");
+}
+
+TEST_F(IntegrationConfigRutaTest, RutaDesconocidaDevuelve404) {
+  iniciar();
+
+  auto res = get("/config/otro");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 404);
+}
+
+TEST_F(IntegrationConfigRutaTest, ErrorInternoDevuelve500SinExponerDetalles) {
+  iniciar([](const Config &) -> std::string {
+    throw std::runtime_error("detalle interno: /ruta/privada/clave");
+  });
+
+  auto res = get("/config");
+
+  ASSERT_TRUE(res);
+  EXPECT_EQ(res->status, 500);
+  EXPECT_EQ(res->get_header_value("Content-Type"), "application/json");
+  EXPECT_EQ(res->body, R"({"error":"error interno"})");
+  EXPECT_EQ(res->body.find("privada"), std::string::npos);
+  EXPECT_FALSE(nlohmann::json::parse(res->body, nullptr, false).is_discarded());
+}
+
+TEST(HandleConfigTest, CaracteresDeControlYComillasProducenJsonBienFormado) {
+  Config cfg = chuspapulse::config::porDefecto();
+  cfg.nivel_log = "a\"b\\c\n\t\r\x01\x1f";
+  cfg.output_format.assign("x\0y", 3);  // incluye un NUL embebido
+
+  const std::string cuerpo = chuspapulse::http::handleConfig(cfg);
+
+  const auto json = nlohmann::json::parse(cuerpo, nullptr, false);
+  ASSERT_FALSE(json.is_discarded()) << cuerpo;
+  EXPECT_EQ(json.at("log_level").get<std::string>(), cfg.nivel_log);
+  EXPECT_EQ(json.at("output_format").get<std::string>(), cfg.output_format);
+  for (const char c : cuerpo) {
+    EXPECT_GE(static_cast<unsigned char>(c), 0x20u)
+        << "caracter de control sin escapar en el cuerpo";
+  }
+}
+
+TEST(HandleConfigTest, Utf8InvalidoSeReemplazaYElJsonSigueSiendoValido) {
+  Config cfg = chuspapulse::config::porDefecto();
+  cfg.nivel_log = "info\xC3\x28";
+
+  const std::string cuerpo = chuspapulse::http::handleConfig(cfg);
+
+  EXPECT_FALSE(nlohmann::json::parse(cuerpo, nullptr, false).is_discarded())
+      << cuerpo;
+}
+
+TEST(HandleConfigTest, IntervaloGrandeNoDesbordaElEntero) {
+  Config cfg = chuspapulse::config::porDefecto();
+  cfg.sampler.intervalo_segundos = 3000000;  // 3.000.000 s > INT_MAX / 1000
+
+  const auto json =
+      nlohmann::json::parse(chuspapulse::http::handleConfig(cfg));
+
+  EXPECT_EQ(json.at("interval_ms").get<long long>(), 3000000000LL);
+}
+
+TEST(HandleConfigTest, IntervaloExtremoSeSaturaSinValorNegativo) {
+  Config cfg = chuspapulse::config::porDefecto();
+  cfg.sampler.intervalo_segundos = std::numeric_limits<std::int64_t>::max();
+
+  const auto json =
+      nlohmann::json::parse(chuspapulse::http::handleConfig(cfg));
+
+  EXPECT_EQ(json.at("interval_ms").get<long long>(),
+            std::numeric_limits<long long>::max());
 }

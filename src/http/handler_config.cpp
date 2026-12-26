@@ -1,6 +1,8 @@
 #include "handler_config.hpp"
 #include "core/version.hpp"
 
+#include <cstdint>
+#include <limits>
 #include <nlohmann/json.hpp>
 #include <string>
 
@@ -17,11 +19,20 @@ namespace chuspapulse::http {
  * conserva el orden de los campos. Los bytes que no sean UTF-8 válido se
  * reemplazan por U+FFFD para no producir una excepción ni JSON inválido.
  *
+ * La conversión a milisegundos se hace en 64 bits y se satura en el máximo
+ * representable, de modo que un intervalo muy grande no desborde el entero ni
+ * produzca un valor negativo en la respuesta.
+ *
  * @param config  Configuración activa de la instancia ChuspaPulse.
  * @return        String JSON con los cinco campos públicos.
  */
 std::string handleConfig(const chuspapulse::config::Config& config) {
-    const int interval_ms = config.sampler.intervalo_segundos * 1000;
+    constexpr std::int64_t kMaxSegundos =
+        std::numeric_limits<std::int64_t>::max() / 1000;
+    const std::int64_t segundos = config.sampler.intervalo_segundos;
+    const std::int64_t interval_ms =
+        segundos > kMaxSegundos ? std::numeric_limits<std::int64_t>::max()
+                                : segundos * 1000;
 
     nlohmann::ordered_json json;
     json["interval_ms"]   = interval_ms;
