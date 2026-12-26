@@ -1,0 +1,48 @@
+$ consultar PULSE-SMK-11-INICIO /health 200
+HTTP/1.1 200 OK
+Content-Length: 90
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":0,"version":"0.1.0","hostname":"<hostname>"}
+HTTP obtenido: 200; esperado: 200
+[código de salida: 0]
+
+$ kill -INT "$NATIVE_PID"
+[código de salida: 0]
+
+$ for i in $(seq 1 30); do kill -0 "$NATIVE_PID" 2>/dev/null || break; sleep 1; done; if kill -0 "$NATIVE_PID" 2>/dev/null; then echo "FALLO: el proceso no termino"; else wait "$NATIVE_PID"; echo "Codigo de salida: $?"; fi
+Codigo de salida: 0
+[código de salida: 0]
+
+$ cat "$SMOKE_DIR/$MODO/daemon.log"
+[2026-12-25 19:58:08] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:58:08] [INFO] Puerto: 8080
+[2026-12-25 19:58:08] [INFO] Base de datos: <smoke>/native/chuspapulse.db
+[2026-12-25 19:58:08] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-25 19:58:08] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:58:08] [INFO] Servidor HTTP escuchando en 127.0.0.1:8080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 400
+[2026-12-25 19:58:08] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:58:08] [INFO] chuspapulse detenido correctamente.
+[código de salida: 0]
+
+$ grep -F 'chuspapulse detenido correctamente.' "$SMOKE_DIR/$MODO/daemon.log"
+[2026-12-25 19:58:08] [INFO] chuspapulse detenido correctamente.
+[código de salida: 0]
+
+$ curl -sS --max-time 3 "$BASE_URL/health"; echo "Codigo curl: $?"
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+Codigo curl: 7
+[código de salida: 0]
+
+$ ss -ltn | grep ":8080 "
+[código de salida: 1]
+

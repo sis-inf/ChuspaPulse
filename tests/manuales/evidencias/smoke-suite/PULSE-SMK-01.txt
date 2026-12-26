@@ -1,0 +1,120 @@
+$ test ! -e "$BUILD_DIR"
+[código de salida: 0]
+
+$ cmake -S "$REPO" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCHUSPAPULSE_BUILD_TESTS=OFF
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Using the multi-header code from <smoke>/build/_deps/nlohmann_json-src/include/
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Using c++ standard c++17
+-- CMake version: 3.28.3
+-- Project version: 3.3.1
+-- Using Stack Protection hardening
+-- CMAKE_CXX_COMPILER '/usr/bin/c++' 'GNU' '13.3.0'
+-- CMAKE_CXX_FLAGS                ' -Wall -Wextra -Wpedantic -Wswitch-enum -Wshadow -Wno-long-long'
+-- CMAKE_CXX_FLAGS_RELEASE        '-O3 -DNDEBUG'
+-- Compile sqlite3 from source in subdirectory
+CMake Warning (dev) at <smoke>/build/_deps/sqlitecpp-src/CMakeLists.txt:390 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found PythonInterp: /usr/bin/python3 (found version "3.12.3") 
+-- Could NOT find cppcheck
+-- SQLITECPP_RUN_DOXYGEN OFF
+-- SQLITECPP_BUILD_EXAMPLES OFF
+-- SQLITECPP_BUILD_TESTS OFF
+-- Configuring done (179.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <smoke>/build
+[código de salida: 0]
+
+$ cmake --build "$BUILD_DIR" --parallel 6
+[  1%] Building C object _deps/sqlitecpp-build/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.o
+<smoke>/build/_deps/sqlitecpp-src/cpplint.py:877: SyntaxWarning: invalid escape sequence '\D'
+  """FullName after removing the local path to the repository.
+<smoke>/build/_deps/sqlitecpp-src/cpplint.py:2710: SyntaxWarning: invalid escape sequence '\('
+  line = re.sub(r'operator(==|!=|<|<<|<=|>=|>>|>)\(', 'operator\(', line)
+<smoke>/build/_deps/sqlitecpp-src/cpplint.py:2912: SyntaxWarning: invalid escape sequence '\('
+  if (Search('for *\(.*[^:]:[^: ]', line) or
+<smoke>/build/_deps/sqlitecpp-src/cpplint.py:2913: SyntaxWarning: invalid escape sequence '\('
+  Search('for *\(.*[^: ]:[^:]', line)):
+<smoke>/build/_deps/sqlitecpp-src/cpplint.py:50: DeprecationWarning: module 'sre_compile' is deprecated
+  import sre_compile
+[  1%] Built target SQLiteCpp_cpplint
+[  3%] Linking C static library ../../../lib/libsqlite3.a
+[  3%] Built target sqlite3
+[  7%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.o
+[  7%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.o
+[  9%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.o
+[ 11%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Database.cpp.o
+[ 13%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.o
+[ 15%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.o
+[ 17%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Transaction.cpp.o
+[ 19%] Linking CXX static library ../../lib/libSQLiteCpp.a
+[ 19%] Built target SQLiteCpp
+[ 21%] Building CXX object src/CMakeFiles/chuspapulse.dir/cli/arg_parser.cpp.o
+[ 23%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/memory/ram_usage.cpp.o
+[ 25%] Building CXX object src/CMakeFiles/chuspapulse.dir/main.cpp.o
+[ 27%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/bateria/bateria_collector.cpp.o
+[ 29%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/disk/disk_usage.cpp.o
+[ 31%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/network/net_usage.cpp.o
+[ 33%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/loadavg/loadavg_collector.cpp.o
+[ 35%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/procesos/proc_collector.cpp.o
+[ 37%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/procesos/top_procesos.cpp.o
+[ 39%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/temperatura/temp_collector.cpp.o
+[ 41%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/collector_registry.cpp.o
+[ 43%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/procesos/collector_procesos.cpp.o
+[ 45%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/loadavg/collector_loadavg.cpp.o
+[ 47%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/uptime/collector_uptime.cpp.o
+[ 49%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/temperatura/collector_temperatura.cpp.o
+[ 50%] Building CXX object src/CMakeFiles/chuspapulse.dir/formatters/formatter_json.cpp.o
+[ 52%] Building CXX object src/CMakeFiles/chuspapulse.dir/config/config.cpp.o
+[ 54%] Building CXX object src/CMakeFiles/chuspapulse.dir/formatters/formatter_csv.cpp.o
+[ 56%] Building CXX object src/CMakeFiles/chuspapulse.dir/formatters/formatter_text.cpp.o
+[ 58%] Building CXX object src/CMakeFiles/chuspapulse.dir/formatters/formatter_prometheus.cpp.o
+[ 60%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_health.cpp.o
+[ 62%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_history.cpp.o
+[ 64%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_alerts_history.cpp.o
+[ 66%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_config.cpp.o
+[ 68%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_prometheus.cpp.o
+[ 70%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_metrics.cpp.o
+[ 72%] Building CXX object src/CMakeFiles/chuspapulse.dir/sampler/sampler.cpp.o
+[ 74%] Building CXX object src/CMakeFiles/chuspapulse.dir/storage/schema.cpp.o
+[ 76%] Building CXX object src/CMakeFiles/chuspapulse.dir/storage/storage.cpp.o
+[ 78%] Building CXX object src/CMakeFiles/chuspapulse.dir/utils/console_formatter.cpp.o
+[ 80%] Building CXX object src/CMakeFiles/chuspapulse.dir/utils/formato_bytes.cpp.o
+[ 82%] Building CXX object src/CMakeFiles/chuspapulse.dir/utils/logging/logger.cpp.o
+[ 84%] Building CXX object src/CMakeFiles/chuspapulse.dir/utils/signal_handler.cpp.o
+[ 86%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_version.cpp.o
+[ 88%] Building CXX object src/CMakeFiles/chuspapulse.dir/http/handler_alerts.cpp.o
+[ 90%] Building CXX object src/CMakeFiles/chuspapulse.dir/alertas/alerta_umbral.cpp.o
+[ 92%] Building CXX object src/CMakeFiles/chuspapulse.dir/alertas/gestor_alertas.cpp.o
+[ 94%] Building CXX object src/CMakeFiles/chuspapulse.dir/platform/linux/collector_cpu.cpp.o
+[ 96%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/uptime/uptime_collector.cpp.o
+[ 98%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/cpu/cpu_usage.cpp.o
+[100%] Linking CXX executable ../bin/chuspapulse
+[100%] Built target chuspapulse
+[código de salida: 0]
+
+$ test -x "$BIN"
+[código de salida: 0]
+
+$ ls -l "$BIN"
+-rwxrwxr-x 1 <usuario> <usuario> 2692880 dic 25 19:58 <smoke>/build/bin/chuspapulse
+[código de salida: 0]
+
