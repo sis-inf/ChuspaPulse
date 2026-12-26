@@ -1,0 +1,23 @@
+PULSE-REG-02 · REG
+cabecera y columnas del CSV en `--once`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format csv > once-csv.out 2> once-csv.err; echo "exit=$?"
+grep -A1 '^timestamp,' once-csv.out | tee csv.txt
+tail -1 csv.txt | awk -F, '{print NF}'
+tail -1 csv.txt | awk -F, '{print "ram_total_mb=" $4, "disk_total_gb=" $6}'
+"$BIN" --once --format json 2>/dev/null | grep -o '"nombre":"\(memory\.total\|memory\.used\|disk\.total\|disk\.used\|cpu\.usage\|network\.rx_bytes\|network\.tx_bytes\)"' | sort -u
+
+Salida
+exit=0
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1798261326,0.00,1658.73,15324.55,149.16,233.18,660136.74,5269.62
+8
+ram_total_mb=15324.55 disk_total_gb=233.18
+"nombre":"cpu.usage"
+"nombre":"disk.total"
+"nombre":"disk.used"
+"nombre":"memory.total"
+"nombre":"memory.used"
+"nombre":"network.rx_bytes"
+"nombre":"network.tx_bytes"

@@ -1,0 +1,32 @@
+PULSE-REG-08 · REG
+alertas activas con umbral de disco en 0
+
+Pasos del plan en un directorio temporal
+printf '[umbrales]\ncpu_max = 100.0\nram_max = 100.0\ndisco_max = 0.0\n' > chuspapulse.toml; cat chuspapulse.toml
+arrancar
+sleep 5
+grep 'GestorAlertas activo' server.log
+curl -s -w '\n%{http_code}\n' "$BASE/alerts" | tee alerts.json
+curl -s -w '\n%{http_code}\n' "$BASE/alerts/history?limite=10" | tee alerts-hist.json
+grep -c -i 'warn' server.log
+detener
+
+Salida
+[umbrales]
+cpu_max = 100.0
+ram_max = 100.0
+disco_max = 0.0
+[2026-12-26 01:02:52] [INFO] GestorAlertas activo -> Umbrales: CPU=100.000000%, RAM=100.000000%, Disco=0.000000%
+{
+  "alerts": [
+    {
+      "id": 3,
+      "message": "Alerta: disk > 0.000000",
+      "timestamp": "2026-12-26T05:03:02Z"
+    }
+  ]
+}
+200
+[{"id":1,"mensaje":"Alerta: disk > 0.000000","metrica":"disk","timestamp":1798261372,"umbral":0.0,"valor":63.97013843451642}]
+200
+1

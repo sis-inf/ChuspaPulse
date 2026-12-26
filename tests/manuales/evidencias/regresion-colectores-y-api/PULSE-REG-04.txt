@@ -1,0 +1,27 @@
+PULSE-REG-04 · REG
+familias Prometheus de `/metrics` y `/metrics/prometheus`
+
+Pasos del plan en un directorio temporal
+arrancar
+curl -s -D h1.txt "$BASE/metrics" -o m1.txt; grep -i '^content-type' h1.txt; head -1 h1.txt
+curl -s -D h2.txt "$BASE/metrics/prometheus" -o m2.txt; grep -i '^content-type' h2.txt; head -1 h2.txt
+grep '^# TYPE ' m1.txt | awk '{print $3}' | sort > f1.txt; cat f1.txt
+grep '^# TYPE ' m2.txt | awk '{print $3}' | sort > f2.txt; diff f1.txt f2.txt; echo "diff=$?"
+detener
+
+Salida
+Content-Type: text/plain; version=0.0.4
+HTTP/1.1 200 OK
+Content-Type: text/plain; version=0.0.4
+HTTP/1.1 200 OK
+chuspapulse_cpu_cores
+chuspapulse_cpu_usage
+chuspapulse_disk_free
+chuspapulse_disk_total
+chuspapulse_disk_used
+chuspapulse_memory_available
+chuspapulse_memory_total
+chuspapulse_memory_used
+chuspapulse_network_rx_bytes
+chuspapulse_network_tx_bytes
+diff=0
