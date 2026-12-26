@@ -226,7 +226,7 @@ static int run_once_mode(
     std::vector<std::vector<chuspapulse::core::Metrica>> all_metrics;
     for (const auto& collector : collectors)
     {
-        auto metrics = collector->recolectar();
+        auto metrics = collector->recolectarSeguro();
         all_metrics.push_back(std::move(metrics));
     }
 
