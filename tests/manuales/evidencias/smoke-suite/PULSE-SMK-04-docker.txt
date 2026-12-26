@@ -1,0 +1,32 @@
+$ docker run -d --name "$CONTAINER" -p 127.0.0.1:8080:8080 -e CHUSPAPULSE_SERVIDOR_HOST=0.0.0.0 -e CHUSPAPULSE_SERVIDOR_PUERTO=8080 -e CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=2 -e CHUSPAPULSE_STORAGE_RUTA_DB=/data/chuspapulse.db -e CHUSPAPULSE_NIVEL_LOG=info "$IMAGE"
+75dd61bd1ebd10a4856a2a449d4f16ea25344930d59475645fa910c754351724
+[código de salida: 0]
+
+$ esperar_http
+[código de salida: 0]
+
+$ ss -ltn | grep ":8080 "
+LISTEN 0      4096                                127.0.0.1:8080       0.0.0.0:*          
+[código de salida: 0]
+
+$ docker inspect -f '{{.State.Running}}' "$CONTAINER"
+true
+[código de salida: 0]
+
+$ docker port "$CONTAINER" 8080/tcp
+127.0.0.1:8080
+[código de salida: 0]
+
+$ docker logs "$CONTAINER"
+[2026-12-26 00:07:18] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-26 00:07:18] [INFO] Puerto: 8080
+[2026-12-26 00:07:18] [INFO] Base de datos: /data/chuspapulse.db
+[2026-12-26 00:07:18] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-26 00:07:18] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-26 00:07:18] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[código de salida: 0]
+

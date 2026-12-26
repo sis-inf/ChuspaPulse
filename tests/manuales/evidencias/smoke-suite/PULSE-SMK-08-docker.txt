@@ -1,0 +1,21 @@
+$ esperar_metricas
+[código de salida: 0]
+
+$ docker exec "$CONTAINER" sh -c 'test -s /data/chuspapulse.db'
+[código de salida: 0]
+
+$ docker exec "$CONTAINER" ls -l /data/chuspapulse.db
+-rw-r--r-- 1 chuspapulse chuspapulse 4096 Dec 26 00:07 /data/chuspapulse.db
+[código de salida: 0]
+
+$ docker cp "$CONTAINER:/data/chuspapulse.db" "$SMOKE_DIR/docker/chuspapulse.db"
+[código de salida: 0]
+
+$ sqlite3 -readonly "$SMOKE_DIR/docker/chuspapulse.db" 'PRAGMA integrity_check;'
+ok
+[código de salida: 0]
+
+$ sqlite3 -readonly "$SMOKE_DIR/docker/chuspapulse.db" 'SELECT COUNT(*) FROM snapshots;'
+1
+[código de salida: 0]
+

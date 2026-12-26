@@ -1,0 +1,123 @@
+$ docker run --rm -e CHUSPAPULSE_OUTPUT_FORMAT=json "$IMAGE" --once > "$SMOKE_DIR/docker/once.json" 2> "$SMOKE_DIR/docker/once.log"
+[código de salida: 0]
+
+$ python3 -m json.tool "$SMOKE_DIR/$MODO/once.json"
+{
+    "metricas": [
+        {
+            "nombre": "cpu.usage",
+            "timestamp": 1798243638,
+            "unidad": "porcentaje",
+            "valor": 0.0
+        },
+        {
+            "nombre": "cpu.cores",
+            "timestamp": 1798243638,
+            "unidad": "cantidad",
+            "valor": 8.0
+        },
+        {
+            "nombre": "memory.total",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 16359141376.0
+        },
+        {
+            "nombre": "memory.used",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 3349147648.0
+        },
+        {
+            "nombre": "memory.available",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 13009993728.0
+        },
+        {
+            "nombre": "disk.total",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 250375106560.0
+        },
+        {
+            "nombre": "disk.used",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 194569830400.0
+        },
+        {
+            "nombre": "disk.free",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 55805276160.0
+        },
+        {
+            "nombre": "network.rx_bytes",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 220.0
+        },
+        {
+            "nombre": "network.tx_bytes",
+            "timestamp": 1798243638,
+            "unidad": "bytes",
+            "valor": 42.0
+        },
+        {
+            "nombre": "procesos.running",
+            "timestamp": 1798243638,
+            "unidad": "cantidad",
+            "valor": 1.0
+        },
+        {
+            "nombre": "procesos.blocked",
+            "timestamp": 1798243638,
+            "unidad": "cantidad",
+            "valor": 0.0
+        },
+        {
+            "nombre": "procesos.total",
+            "timestamp": 1798243638,
+            "unidad": "cantidad",
+            "valor": 999.0
+        },
+        {
+            "nombre": "loadavg.1",
+            "timestamp": 1798243638,
+            "unidad": "carga",
+            "valor": 3.190000057220459
+        },
+        {
+            "nombre": "loadavg.5",
+            "timestamp": 1798243638,
+            "unidad": "carga",
+            "valor": 2.4100000858306885
+        },
+        {
+            "nombre": "loadavg.15",
+            "timestamp": 1798243638,
+            "unidad": "carga",
+            "valor": 1.5299999713897705
+        },
+        {
+            "nombre": "uptime.seconds",
+            "timestamp": 1798243638,
+            "unidad": "segundos",
+            "valor": 4523.0
+        },
+        {
+            "nombre": "temperatura.cpu",
+            "timestamp": 1798243638,
+            "unidad": "celsius",
+            "valor": 50.0
+        }
+    ],
+    "timestamp": 1798243638
+}
+[código de salida: 0]
+
+$ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert "timestamp" in d; assert isinstance(d["metricas"],list) and len(d["metricas"])>0; print("JSON valido")' "$SMOKE_DIR/$MODO/once.json"
+JSON valido
+[código de salida: 0]
+

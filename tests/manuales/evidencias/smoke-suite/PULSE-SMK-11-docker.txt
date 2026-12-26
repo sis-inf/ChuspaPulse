@@ -1,0 +1,56 @@
+$ consultar PULSE-SMK-11-INICIO /health 200
+HTTP/1.1 200 OK
+Content-Length: 78
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":0,"version":"0.1.0","hostname":"75dd61bd1ebd"}
+HTTP obtenido: 200; esperado: 200
+[código de salida: 0]
+
+$ docker kill --signal=SIGINT "$CONTAINER"
+chuspapulse-smoke-2056
+[código de salida: 0]
+
+$ timeout 30s docker wait "$CONTAINER"
+0
+[código de salida: 0]
+
+$ docker inspect -f '{{.State.Running}} {{.State.ExitCode}}' "$CONTAINER"
+false 0
+[código de salida: 0]
+
+$ docker logs "$CONTAINER" > "$SMOKE_DIR/docker/daemon.log" 2>&1
+[código de salida: 0]
+
+$ cat "$SMOKE_DIR/$MODO/daemon.log"
+[2026-12-26 00:07:18] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-26 00:07:18] [INFO] Puerto: 8080
+[2026-12-26 00:07:18] [INFO] Base de datos: /data/chuspapulse.db
+[2026-12-26 00:07:18] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-26 00:07:18] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-26 00:07:18] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:18] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:19] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:19] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:19] [INFO] GET /metrics -> 200
+[2026-12-26 00:07:19] [INFO] GET /metrics -> 400
+[2026-12-26 00:07:19] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-26 00:07:19] [INFO] chuspapulse detenido correctamente.
+[código de salida: 0]
+
+$ grep -F 'chuspapulse detenido correctamente.' "$SMOKE_DIR/$MODO/daemon.log"
+[2026-12-26 00:07:19] [INFO] chuspapulse detenido correctamente.
+[código de salida: 0]
+
+$ curl -sS --max-time 3 "$BASE_URL/health"; echo "Codigo curl: $?"
+curl: (7) Failed to connect to 127.0.0.1 port 8080 after 0 ms: Couldn't connect to server
+Codigo curl: 7
+[código de salida: 0]
+
+$ ss -ltn | grep ":8080 "
+[código de salida: 1]
+
