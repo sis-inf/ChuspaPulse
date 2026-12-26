@@ -17,8 +17,8 @@ ChuspaPulse es un agente de monitoreo escrito en C++17. Lee las métricas del si
 
 | Audiencia | Qué necesita | Capítulos recomendados |
 | :--- | :--- | :--- |
-| **Usuario** que quiere probar el agente en su equipo | Instalarlo, hacer una lectura y entender el resultado | 01, 02, 04, 13 |
-| **Operador** que monitorea uno o varios servidores | Configurarlo, dejarlo corriendo como servicio y conectarlo a Prometheus y Grafana | 01, 03, 06, 08, 09, 11 |
+| **Usuario** que quiere probar el agente en su equipo | Instalarlo, hacer una lectura y entender el resultado | 01, 02, 05, 13 |
+| **Operador** que monitorea uno o varios servidores | Configurarlo, consultar datos, gestionar alertas y visualizar métricas | 01, 03, 04, 06, 07, 08, 09, 10, 11 |
 | **Cualquiera con un problema** | Diagnosticar errores comunes | 12 y 13 |
 
 ## Plataformas soportadas
@@ -38,45 +38,48 @@ Más detalle técnico: [Comparativa de plataformas](../comparativa-plataformas.m
 
 Para ver ChuspaPulse funcionando en tu propia máquina Linux:
 
-1. [Capítulo 1. Instalación](01-instalacion-linux-windows-docker/README.md): compilar el programa.
-2. [Capítulo 2. Primer uso](02-primer-uso-y-modo-once/README.md): ejecutar `--once` y leer el resultado.
-3. [Capítulo 4. Métricas disponibles](04-metricas-disponibles/README.md): entender qué significa cada valor.
-4. Si algo falla: [Capítulo 12. Solución de problemas y FAQ](12-solucion-de-problemas-y-faq/README.md).
+1. [Capítulo 01. Instalación en Linux, Docker y estado en Windows](01-instalacion-linux-windows-docker/README.md): preparar el entorno e instalar el programa.
+2. [Capítulo 02. Primeros pasos y modo de captura única (`--once`)](02-primeros-pasos-y-modo-once/README.md): ejecutar `--once` y leer el resultado.
+3. [Capítulo 05. Guía de métricas y colectores](05-guia-de-metricas-y-colectores/README.md): entender qué mide el agente.
+4. Si algo falla: [Capítulo 12. Solución de problemas y preguntas frecuentes](12-solucion-de-problemas-y-faq/README.md).
 
 ### Ruta B: monitoreo en un servidor con Prometheus y Grafana
 
 Para dejar ChuspaPulse corriendo de forma permanente y visualizar sus métricas:
 
-1. [Capítulo 1. Instalación](01-instalacion-linux-windows-docker/README.md), incluida la opción con Docker.
-2. [Capítulo 3. Configuración](03-configuracion-pulso-toml/README.md): ajustar `pulso.toml`.
-3. [Capítulo 6. API HTTP](06-api-http/README.md): comprobar `/health` y `/ready`.
-4. [Capítulo 8. Integración con Prometheus](08-integracion-con-prometheus/README.md): recolectar las métricas.
-5. [Capítulo 9. Dashboards en Grafana](09-dashboards-en-grafana/README.md): visualizarlas.
-6. [Capítulo 11. Ejecución como servicio en producción](11-ejecucion-como-servicio-en-produccion/README.md): que arranque solo y se reinicie si falla.
+1. [Capítulo 01. Instalación en Linux, Docker y estado en Windows](01-instalacion-linux-windows-docker/README.md): preparar el entorno, incluida la opción con Docker.
+2. [Capítulo 03. Guía completa de opciones de la línea de comandos](03-guia-completa-de-opciones-cli/README.md): conocer las opciones disponibles.
+3. [Capítulo 04. Configuración con pulso.toml y variables de entorno](04-configuracion-con-pulso-toml-y-env/README.md): ajustar la configuración.
+4. [Capítulo 06. Uso del servidor HTTP y endpoints](06-uso-del-servidor-http-y-endpoints/README.md): consultar `/health` y `/ready`.
+5. [Capítulo 07. Consulta de historial y SQLite](07-consulta-de-historial-y-sqlite/README.md): consultar los datos almacenados.
+6. [Capítulo 08. Configuración y monitoreo de alertas](08-configuracion-y-monitoreo-de-alertas/README.md): configurar y supervisar alertas.
+7. [Capítulo 09. Exportación y formatos de salida (JSON, CSV y Prometheus)](09-exportacion-y-formatos-de-salida/README.md): exportar métricas.
+8. [Capítulo 10. Integración con Prometheus y Grafana](10-integracion-con-prometheus-y-grafana/README.md): visualizar las métricas.
+9. [Capítulo 11. Ejecución como servicio en producción](11-ejecucion-como-servicio-en-produccion/README.md): configurar el inicio automático y los reinicios.
 
 ## Tabla de contenidos
 
 | N.º | Capítulo | Para qué sirve |
 | :---: | :--- | :--- |
-| 01 | [Instalación en Linux, Windows y Docker](01-instalacion-linux-windows-docker/README.md) | Requisitos, compilación y opciones de instalación |
-| 02 | [Primer uso y modo `--once`](02-primer-uso-y-modo-once/README.md) | Hacer una lectura y entender la salida |
-| 03 | [Configuración con `pulso.toml`](03-configuracion-pulso-toml/README.md) | Puerto, base de datos e intervalo de muestreo |
-| 04 | [Métricas disponibles](04-metricas-disponibles/README.md) | Qué mide el agente y en qué unidades |
-| 05 | [Formatos de salida](05-formatos-de-salida/README.md) | JSON, CSV, Prometheus y texto |
-| 06 | [API HTTP](06-api-http/README.md) | Endpoints de salud, métricas e historial |
-| 07 | [Almacenamiento SQLite y retención](07-almacenamiento-sqlite-y-retencion/README.md) | Dónde se guardan los datos y cuánto tiempo |
-| 08 | [Integración con Prometheus](08-integracion-con-prometheus/README.md) | Configurar el scraping |
-| 09 | [Dashboards en Grafana](09-dashboards-en-grafana/README.md) | Importar y leer el dashboard |
-| 10 | [Seguridad y acceso](10-seguridad-y-acceso/README.md) | Proteger la API |
-| 11 | [Ejecución como servicio en producción](11-ejecucion-como-servicio-en-produccion/README.md) | Servicio, reinicios y rotación de logs |
-| 12 | [Solución de problemas y preguntas frecuentes](12-solucion-de-problemas-y-faq/README.md) | Errores comunes y cómo resolverlos |
-| 13 | [Glosario para usuarios](13-glosario-para-usuarios/README.md) | Términos explicados en lenguaje sencillo |
+| 01 | [Instalación en Linux, Docker y estado en Windows](01-instalacion-linux-windows-docker/README.md) | Requisitos, compilación y opciones de instalación |
+| 02 | [Primeros pasos y modo de captura única (`--once`)](02-primeros-pasos-y-modo-once/README.md) | Ejecutar una lectura y entender la salida |
+| 03 | [Guía completa de opciones de la línea de comandos](03-guia-completa-de-opciones-cli/README.md) | Consultar las opciones y parámetros de la CLI |
+| 04 | [Configuración con pulso.toml y variables de entorno](04-configuracion-con-pulso-toml-y-env/README.md) | Configurar el comportamiento del agente |
+| 05 | [Guía de métricas y colectores](05-guia-de-metricas-y-colectores/README.md) | Conocer las métricas disponibles y cómo se obtienen |
+| 06 | [Uso del servidor HTTP y endpoints](06-uso-del-servidor-http-y-endpoints/README.md) | Consultar los endpoints HTTP |
+| 07 | [Consulta de historial y SQLite](07-consulta-de-historial-y-sqlite/README.md) | Consultar el historial y los datos almacenados |
+| 08 | [Configuración y monitoreo de alertas](08-configuracion-y-monitoreo-de-alertas/README.md) | Configurar y supervisar las alertas |
+| 09 | [Exportación y formatos de salida (JSON, CSV y Prometheus)](09-exportacion-y-formatos-de-salida/README.md) | Exportar datos en distintos formatos |
+| 10 | [Integración con Prometheus y Grafana](10-integracion-con-prometheus-y-grafana/README.md) | Recolectar y visualizar métricas |
+| 11 | [Ejecución como servicio en producción](11-ejecucion-como-servicio-en-produccion/README.md) | Ejecutar el agente como servicio |
+| 12 | [Solución de problemas y preguntas frecuentes](12-solucion-de-problemas-y-faq/README.md) | Identificar y resolver errores comunes |
+| 13 | [Glosario de monitoreo para usuarios](13-glosario-para-usuarios/README.md) | Consultar términos de monitoreo en lenguaje sencillo |
 
 ## Cómo leer los capítulos
 
 - Cada capítulo indica sus **requisitos previos** al comienzo y termina con enlaces al capítulo anterior, al siguiente y a este índice.
 - Los comandos se muestran en bloques de código listos para copiar y pegar.
-- Si encuentras un término que no conoces, consulta el [Glosario](13-glosario-para-usuarios/README.md).
+- Si encuentras un término que no conoces, consulta el [Glosario de monitoreo para usuarios](13-glosario-para-usuarios/README.md).
 
 ## Más información
 
