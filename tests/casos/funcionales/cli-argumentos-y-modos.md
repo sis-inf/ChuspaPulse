@@ -296,9 +296,9 @@
 - **Resultado esperado verificable:**
   - Todas las ejecuciones imprimen `exit=0`.
   - `cpu`: solo `cpu.cores cpu.usage`.
-  - `ram,disk`: solo `disk.free disk.total disk.used memory.used`.
+  - `ram,disk`: solo `disk.free disk.total disk.used memory.available memory.total memory.used`.
   - `disk,disk`: solo `disk.free disk.total disk.used`.
-  - `cpu,ram,disk`: las seis métricas.
+  - `cpu,ram,disk`: las ocho métricas.
   - `otros` es mayor que `0` en las cuatro ejecuciones.
 
 ### PULSE-CLI-15: `--metrics` con valores inválidos
