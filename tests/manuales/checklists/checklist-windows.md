@@ -87,9 +87,9 @@ Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaP
 * **Tipo:** Válido
 * **Escenario:** Verificar que `src/platform/windows/uptime_collector.cpp` y `CollectorUptime` (`src/collectors/uptime/collector_uptime.cpp`) devuelven la métrica `uptime.seconds` de forma coherente con el contador nativo de Windows.
 * **Datos de entrada:**
-  * Comando: `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics uptime`
+  * Comando: `.\build-win\bin\Release\chuspapulse.exe --once --format json`
 * **Pasos de ejecución:**
-  1. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json --metrics uptime`.
+  1. Ejecutar `.\build-win\bin\Release\chuspapulse.exe --once --format json`.
   2. Obtener el uptime real de Windows en PowerShell mediante `((Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime).TotalSeconds`.
   3. Comparar el valor de `uptime.seconds` reportado por `chuspapulse.exe` con la referencia de PowerShell.
 * **Resultado esperado:** La métrica `uptime.seconds` reportada es un entero/decimal positivo mayor que `0` y coincide con el tiempo desde el último arranque de Windows dentro de un margen menor a 5 segundos.
@@ -108,7 +108,7 @@ Verificar de forma ejecutable y reproducible la compilación nativa de **ChuspaP
      `Start-Process -FilePath .\build-win\bin\Release\chuspapulse.exe -ArgumentList "--config", ".\pulso-win.toml" -PassThru`
   4. Esperar 2 segundos y ejecutar `curl.exe -i http://127.0.0.1:8085/health` y `curl.exe -i http://127.0.0.1:8085/metrics`.
   5. Detener el proceso de prueba al finalizar (`Stop-Process -Name chuspapulse`).
-* **Resultado esperado:** Ambos endpoints responden `HTTP/1.1 200 OK` con cuerpo JSON válido, mostrando en `/metrics` las métricas activas de Windows (`cpu`, `uptime` y `disk`).
+* **Resultado esperado:** Ambos endpoints responden `HTTP/1.1 200 OK`. `/health` devuelve un cuerpo JSON válido y `/metrics` devuelve texto en formato Prometheus (`Content-Type: text/plain; version=0.0.4`) con las métricas de `cpu` y `disk`, sin `uptime`, que no se guarda en el almacenamiento.
 
 ### PULSE-CHK-WIN-07 — Validación del colector de disco soportado (`GetDiskFreeSpaceExA`) y contraste de colectores no disponibles en Windows frente a `docs/limites-conocidos.md` (Caso borde)
 * **Tipo:** Borde
