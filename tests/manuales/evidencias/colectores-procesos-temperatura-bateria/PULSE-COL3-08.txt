@@ -1,0 +1,18 @@
+PULSE-COL3-08 · COL3
+parámetros inválidos en `/processes/top`
+
+Pasos del plan en un directorio temporal
+arrancar
+for q in 'limit=0' 'limit=101' 'limit=-1' 'limit=abc' 'limit=' 'foo=1' 'limit=5&x=1'; do printf '%s -> ' "$q"; curl -s -w ' %{http_code}\n' "$BASE/processes/top?$q"; done
+kill -0 "$(cat pid)" && echo vivo
+detener
+
+Salida
+limit=0 -> {"error":"parametro invalido: limit debe ser un entero entre 1 y 100"} 400
+limit=101 -> {"error":"parametro invalido: limit debe ser un entero entre 1 y 100"} 400
+limit=-1 -> {"error":"parametro invalido: limit debe ser un entero entre 1 y 100"} 400
+limit=abc -> {"error":"parametro invalido: limit debe ser un entero entre 1 y 100"} 400
+limit= -> {"error":"parametro invalido: limit debe ser un entero entre 1 y 100"} 400
+foo=1 -> {"error":"parametro no soportado: solo se admite limit"} 400
+limit=5&x=1 -> {"error":"parametro no soportado: solo se admite limit"} 400
+vivo

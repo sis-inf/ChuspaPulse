@@ -1,0 +1,13 @@
+PULSE-COL3-03 · COL3
+`procesos.running` frente a `/proc/stat` y `ps`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null; R=$(valor procesos.running once.json)
+RS=$(awk '/^procs_running/ {print $2}' /proc/stat); echo "json=$R proc_stat=$RS"
+PR=$(ps -eLo stat --no-headers | grep -c '^R'); echo "ps_R=$PR"
+awk -v a="$R" -v b="$PR" 'BEGIN {d=a-b; if (d<0) d=-d; print "dif=" d, (d<=3 ? "OK" : "FUERA")}'
+
+Salida
+json=17.0 proc_stat=19
+ps_R=17
+dif=0 OK

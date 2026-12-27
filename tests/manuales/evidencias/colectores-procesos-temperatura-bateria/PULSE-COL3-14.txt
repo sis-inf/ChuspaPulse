@@ -1,0 +1,24 @@
+PULSE-COL3-14 · COL3
+lecturas inválidas de temperatura
+
+Pasos del plan en un directorio temporal
+test -e /sys/class/thermal/thermal_zone0/temp || echo "no existe"
+for v in abc '' 200000 -5000; do printf '%s\n' "$v" > fake-temp; echo "valor='$v'"; env BIN="$BIN" unshare -Urm sh -c 'mount --bind "$PWD/fake-temp" /sys/class/thermal/thermal_zone0/temp && "$BIN" --once --format json > o.json 2> o.err; echo "exit=$?"'; echo "metrica=$(grep -c 'temperatura\.cpu' o.json)"; grep -h 'temp_collector' o.json o.err; done
+
+Salida
+valor='abc'
+exit=0
+metrica=0
+[2026-12-26 01:03:28] [WARN] temp_collector: Error al leer el valor de temperatura [/sys/class/thermal/thermal_zone0/temp]
+valor=''
+exit=0
+metrica=0
+[2026-12-26 01:03:28] [WARN] temp_collector: Error al leer el valor de temperatura [/sys/class/thermal/thermal_zone0/temp]
+valor='200000'
+exit=0
+metrica=0
+[2026-12-26 01:03:28] [WARN] temp_collector: Temperatura fuera del rango plausible: 200.000000 C [/sys/class/thermal/thermal_zone0/temp]
+valor='-5000'
+exit=0
+metrica=0
+[2026-12-26 01:03:28] [WARN] temp_collector: Temperatura fuera del rango plausible: -5.000000 C [/sys/class/thermal/thermal_zone0/temp]

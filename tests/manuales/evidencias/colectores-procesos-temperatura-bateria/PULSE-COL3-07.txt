@@ -1,0 +1,13 @@
+PULSE-COL3-07 · COL3
+límites de `limit` en `/processes/top`
+
+Pasos del plan en un directorio temporal
+arrancar
+for q in 'limit=1' 'limit=5' 'limit=100' ''; do curl -s -o r.json -w "q='$q' http=%{http_code} " "$BASE/processes/top?$q"; echo "entradas=$(grep -o '"pid"' r.json | wc -l)"; done
+detener
+
+Salida
+q='limit=1' http=200 entradas=1
+q='limit=5' http=200 entradas=5
+q='limit=100' http=200 entradas=100
+q='' http=200 entradas=10

@@ -1,0 +1,12 @@
+PULSE-COL3-04 · COL3
+`procesos.blocked` con y sin carga de E/S
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > a.json 2>/dev/null; echo "json=$(valor procesos.blocked a.json) proc_stat=$(awk '/^procs_blocked/ {print $2}' /proc/stat) ps_D=$(ps -eLo stat --no-headers | grep -c '^D')"
+dd if=/dev/zero of=carga.bin bs=1M count=1000 oflag=direct status=none & echo $! > dd.pid; sleep 1
+"$BIN" --once --format json > b.json 2>/dev/null; echo "json=$(valor procesos.blocked b.json) proc_stat=$(awk '/^procs_blocked/ {print $2}' /proc/stat) ps_D=$(ps -eLo stat --no-headers | grep -c '^D')"
+wait "$(cat dd.pid)"; rm -f carga.bin
+
+Salida
+json=0.0 proc_stat=0 ps_D=0
+json=0.0 proc_stat=1 ps_D=1

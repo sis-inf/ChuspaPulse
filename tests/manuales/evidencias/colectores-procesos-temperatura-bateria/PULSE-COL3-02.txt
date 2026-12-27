@@ -1,0 +1,13 @@
+PULSE-COL3-02 · COL3
+`procesos.total` frente a `ps`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null
+T=$(valor procesos.total once.json); echo "total=$T"
+PL=$(ps -eL --no-headers | wc -l); PP=$(ps -e --no-headers | wc -l); echo "hilos=$PL procesos=$PP"
+awk -v t="$T" -v p="$PL" 'BEGIN {d=t-p; if (d<0) d=-d; lim=p*0.10; if (lim<20) lim=20; print "dif=" d, "limite=" lim, (d<=lim ? "OK" : "FUERA")}'
+
+Salida
+total=945.0
+hilos=947 procesos=411
+dif=2 limite=94.7 OK

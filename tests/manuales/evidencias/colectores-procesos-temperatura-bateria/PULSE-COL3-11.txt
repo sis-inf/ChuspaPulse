@@ -1,0 +1,16 @@
+PULSE-COL3-11 · COL3
+ausencia limpia de sensores térmicos
+
+Pasos del plan en un directorio temporal
+env BIN="$BIN" unshare -Urm sh -c 'mount -t tmpfs tmpfs /sys/class/thermal && "$BIN" --once --format json > once.json 2> once.err; echo "exit=$?"'
+grep -c 'temperatura\.cpu' once.json
+grep -c -E ':(null|NaN|nan|inf)' once.json
+grep -h 'temp_collector' once.json once.err
+grep -c 'procesos.total' once.json
+
+Salida
+exit=0
+0
+0
+[2026-12-26 01:03:28] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+1

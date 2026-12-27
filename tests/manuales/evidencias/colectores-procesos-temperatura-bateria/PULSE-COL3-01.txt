@@ -1,0 +1,18 @@
+PULSE-COL3-01 · COL3
+las tres métricas de procesos aparecen con su unidad
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2> once.err; echo "exit=$?"
+grep -o '"nombre":"procesos\.[a-z]*"' once.json | sort
+for m in procesos.running procesos.blocked procesos.total; do echo "$m=$(valor $m once.json)"; done
+grep -o '{[^{}]*"nombre":"procesos.total"[^{}]*}' once.json
+
+Salida
+exit=0
+"nombre":"procesos.blocked"
+"nombre":"procesos.running"
+"nombre":"procesos.total"
+procesos.running=17.0
+procesos.blocked=0.0
+procesos.total=945.0
+{"nombre":"procesos.total","timestamp":1798261382,"unidad":"cantidad","valor":945.0}

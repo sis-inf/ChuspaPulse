@@ -1,0 +1,21 @@
+PULSE-COL3-09 · COL3
+estructura de `/processes/top` sin `null` ni duplicados
+
+Pasos del plan en un directorio temporal
+arrancar
+curl -s -D h.txt "$BASE/processes/top?limit=10" -o top.json; head -1 h.txt; grep -i '^content-type' h.txt
+grep -c ':null' top.json
+grep -o '{[^{}]*}' top.json | awk '!(/"cpu":/ && /"memoria":/ && /"nombre":/ && /"pid":/) {bad++} END {print "entradas=" NR, "incompletas=" (bad+0)}'
+grep -o '"pid":[0-9]*' top.json | sed 's/.*://' | sort -n | uniq -d | wc -l
+grep -o '"pid":[0-9]*' top.json | awk -F: '$2<=0' | wc -l
+grep -c '"nombre":""' top.json
+detener
+
+Salida
+HTTP/1.1 200 OK
+Content-Type: application/json
+0
+entradas=10 incompletas=0
+0
+0
+0
