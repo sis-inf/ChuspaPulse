@@ -1,0 +1,20 @@
+PULSE-REG-07 · REG
+no regresión de `/version?param=1` y parámetros en endpoints Prometheus
+
+Pasos del plan en un directorio temporal
+arrancar
+curl -s -w '\n%{http_code}\n' "$BASE/version?param=1"
+curl -s -w '\n%{http_code}\n' "$BASE/version"
+curl -s -w '\n%{http_code}\n' "$BASE/metrics?x=1"
+curl -s -w '\n%{http_code}\n' "$BASE/metrics/prometheus?x=1"
+detener
+
+Salida
+{"error":"parametros no soportados"}
+400
+{"version": "0.1.0"}
+200
+{"error":"parametros no soportados"}
+400
+{"error":"parametros no soportados"}
+400

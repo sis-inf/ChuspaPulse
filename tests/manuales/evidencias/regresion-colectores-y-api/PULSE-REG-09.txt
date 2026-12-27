@@ -1,0 +1,14 @@
+PULSE-REG-09 · REG
+sin alertas activas con umbrales en 100
+
+Pasos del plan en un directorio temporal
+printf '[umbrales]\ncpu_max = 100.0\nram_max = 100.0\ndisco_max = 100.0\n' > chuspapulse.toml
+arrancar
+sleep 5
+curl -s "$BASE/alerts" | tr -d ' \n'; echo
+curl -s "$BASE/alerts/history?limite=10"; echo
+detener
+
+Salida
+{"alerts":[]}
+[]

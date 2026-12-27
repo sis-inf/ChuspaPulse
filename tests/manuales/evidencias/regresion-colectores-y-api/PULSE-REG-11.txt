@@ -1,0 +1,30 @@
+PULSE-REG-11 · REG
+integridad y esquema de la base SQLite
+
+Pasos del plan en un directorio temporal
+arrancar
+sleep 30
+detener
+sqlite3 chuspapulse.db 'PRAGMA integrity_check;'
+sqlite3 chuspapulse.db 'PRAGMA journal_mode;'
+sqlite3 chuspapulse.db 'PRAGMA table_info(snapshots);' | cut -d'|' -f2
+sqlite3 chuspapulse.db '.tables'
+sqlite3 chuspapulse.db 'SELECT COUNT(*) FROM snapshots; SELECT COUNT(*) FROM snapshots WHERE timestamp <= 0 OR cpu_cores <= 0 OR memory_total <= 0 OR disk_total <= 0;'
+
+Salida
+ok
+wal
+timestamp
+cpu_usage
+cpu_cores
+memory_total
+memory_used
+memory_available
+disk_total
+disk_used
+disk_free
+network_rx_bytes
+network_tx_bytes
+alerts     snapshots
+35
+0

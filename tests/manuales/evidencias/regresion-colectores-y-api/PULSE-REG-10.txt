@@ -1,0 +1,16 @@
+PULSE-REG-10 · REG
+validación de parámetros en `/alerts/history`
+
+Pasos del plan en un directorio temporal
+arrancar
+for q in 'limite=0' 'limite=1001' 'limite=abc' 'offset=-1' 'foo=1' 'limite=1' 'limite=1000&offset=0'; do printf '%s -> ' "$q"; curl -s -w ' %{http_code}\n' "$BASE/alerts/history?$q"; done
+detener
+
+Salida
+limite=0 -> {"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"} 400
+limite=1001 -> {"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"} 400
+limite=abc -> {"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"} 400
+offset=-1 -> {"error":"parametro invalido: offset debe ser un entero mayor o igual a 0"} 400
+foo=1 -> {"error":"parametro no soportado: solo se admiten limite y offset"} 400
+limite=1 -> [{"id":1,"mensaje":"Alerta: cpu > 80.000000","metrica":"cpu","timestamp":1798261393,"umbral":80.0,"valor":100.0}] 200
+limite=1000&offset=0 -> [{"id":1,"mensaje":"Alerta: cpu > 80.000000","metrica":"cpu","timestamp":1798261393,"umbral":80.0,"valor":100.0}] 200
