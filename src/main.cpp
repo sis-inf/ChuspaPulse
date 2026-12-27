@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iostream>
 #include <memory>
 #include <thread>
@@ -381,6 +382,43 @@ int main(int argc, char* argv[]) {
     // 4. Collectors (comun para modo once Y modo daemon)
     // -------------------------------------------------------------------------
     auto collectors = chuspapulse::collectors::crearRegistroColectores(cli_opts.monitor);
+
+    // Filtrar los colectores cuando --metrics se especifica explícitamente.
+    if (cli_opts.metrics_cli)
+    {
+        collectors.erase(
+            std::remove_if(
+                collectors.begin(),
+                collectors.end(),
+                [&cli_opts](const auto& collector)
+                {
+                    const std::string& nombre = collector->nombre();
+
+                    if (nombre == "cpu")
+                        return !cli_opts.monitor.cpu;
+                    if (nombre == "memory")
+                        return !cli_opts.monitor.ram;
+                    if (nombre == "disk")
+                        return !cli_opts.monitor.disk;
+                    if (nombre == "bateria")
+                        return !cli_opts.monitor.bateria;
+                    if (nombre == "network")
+                        return !cli_opts.monitor.network;
+                    if (nombre == "procesos")
+                        return !cli_opts.monitor.procesos;
+                    if (nombre == "loadavg")
+                        return !cli_opts.monitor.loadavg;
+                    if (nombre == "uptime")
+                        return !cli_opts.monitor.uptime;
+                    if (nombre == "temperatura")
+                        return !cli_opts.monitor.temperatura;
+
+                    return true;
+                }),
+            collectors.end());
+    }
+
+
 
     // =========================================================================
     // MODO ONCE

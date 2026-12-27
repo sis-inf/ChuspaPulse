@@ -1,3 +1,4 @@
+
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
@@ -144,19 +145,40 @@ TEST_F(ArgParserTest, MetricsConNombreValidoSeAplica)
     chuspapulse::cli::CliOptions opciones;
 
     EXPECT_TRUE(parsear({"--metrics", "cpu"}, opciones));
+
+    EXPECT_TRUE(opciones.metrics_cli);
+
     EXPECT_TRUE(opciones.monitor.cpu);
     EXPECT_FALSE(opciones.monitor.ram);
     EXPECT_FALSE(opciones.monitor.disk);
+    EXPECT_FALSE(opciones.monitor.bateria);
+    EXPECT_FALSE(opciones.monitor.network);
+    EXPECT_FALSE(opciones.monitor.procesos);
+    EXPECT_FALSE(opciones.monitor.loadavg);
+    EXPECT_FALSE(opciones.monitor.uptime);
+    EXPECT_FALSE(opciones.monitor.temperatura);
 }
 
 TEST_F(ArgParserTest, MetricsConVariosNombresValidosSeAplican)
 {
     chuspapulse::cli::CliOptions opciones;
 
-    EXPECT_TRUE(parsear({"--metrics", "cpu,ram,disk"}, opciones));
+    EXPECT_TRUE(parsear(
+        {"--metrics",
+         "cpu,ram,disk,bateria,network,procesos,loadavg,uptime,temperatura"},
+        opciones));
+
+    EXPECT_TRUE(opciones.metrics_cli);
+
     EXPECT_TRUE(opciones.monitor.cpu);
     EXPECT_TRUE(opciones.monitor.ram);
     EXPECT_TRUE(opciones.monitor.disk);
+    EXPECT_TRUE(opciones.monitor.bateria);
+    EXPECT_TRUE(opciones.monitor.network);
+    EXPECT_TRUE(opciones.monitor.procesos);
+    EXPECT_TRUE(opciones.monitor.loadavg);
+    EXPECT_TRUE(opciones.monitor.uptime);
+    EXPECT_TRUE(opciones.monitor.temperatura);
 }
 
 TEST_F(ArgParserTest, MetricsConNombreDesconocidoFalla)
