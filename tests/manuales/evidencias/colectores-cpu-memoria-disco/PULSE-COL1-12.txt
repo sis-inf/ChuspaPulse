@@ -1,0 +1,16 @@
+PULSE-COL1-12 · COL1
+`--format` inválido o sin valor en `--once`
+
+Pasos del plan en un directorio temporal
+for f in xml JSON; do "$BIN" --once --format "$f" > out.txt 2> err.txt; e=$?; echo "[$f] exit=$e metricas_en_stdout=$(grep -c 'cpu\|memory\|disk' out.txt)"; cat err.txt; done
+"$BIN" --once --format > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+
+Salida
+[xml] exit=1 metricas_en_stdout=0
+Error: formato no soportado: xml
+Formatos validos: json, csv, prometheus, text
+[JSON] exit=1 metricas_en_stdout=0
+Error: formato no soportado: JSON
+Formatos validos: json, csv, prometheus, text
+exit=1
+Error: falta valor para --format

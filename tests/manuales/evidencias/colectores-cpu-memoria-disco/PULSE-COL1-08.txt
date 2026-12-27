@@ -1,0 +1,22 @@
+PULSE-COL1-08 · COL1
+reacción de `cpu_usage` bajo carga sintética en modo daemon
+
+Pasos del plan en un directorio temporal
+arrancar
+sleep 10
+B=$(sqlite3 chuspapulse.db "SELECT AVG(cpu_usage) FROM (SELECT cpu_usage FROM snapshots ORDER BY timestamp DESC LIMIT 5);"); echo "base=$B"
+cargar; LC_ALL=C mpstat 1 15 | awk '/^Average/ && $2=="all" {print 100-$NF}' > mpstat.txt; sleep 5
+L=$(sqlite3 chuspapulse.db "SELECT AVG(cpu_usage) FROM (SELECT cpu_usage FROM snapshots ORDER BY timestamp DESC LIMIT 10);"); M=$(cat mpstat.txt); echo "carga=$L mpstat=$M"
+curl -sS "$BASE/metrics/prometheus" | grep -E '^chuspapulse_cpu'
+descargar; sleep 10
+R=$(sqlite3 chuspapulse.db "SELECT AVG(cpu_usage) FROM (SELECT cpu_usage FROM snapshots ORDER BY timestamp DESC LIMIT 5);"); echo "recuperado=$R"
+awk -v b="$B" -v l="$L" -v m="$M" -v r="$R" 'BEGIN {d=l-m; if (d<0) d=-d; print "sube:", (l>=b+30 ? "OK" : "FUERA"), "vs_mpstat:", (d<=15 ? "OK" : "FUERA"), "baja:", (r<=b+15 ? "OK" : "FUERA")}'
+detener
+
+Salida
+base=8.20521333356768
+carga=100.0 mpstat=100
+chuspapulse_cpu_usage 100
+chuspapulse_cpu_cores 16
+recuperado=1.7248932515935
+sube: OK vs_mpstat: OK baja: OK

@@ -1,0 +1,24 @@
+PULSE-COL1-01 · COL1
+las métricas de CPU, memoria y disco aparecen con su unidad
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2> once.err; echo "exit=$?"
+grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' once.json | sort
+for m in cpu.usage cpu.cores memory.used disk.total disk.used disk.free; do grep -o "{[^{}]*\"nombre\":\"$m\"[^{}]*}" once.json; done
+
+Salida
+exit=0
+"nombre":"cpu.cores"
+"nombre":"cpu.usage"
+"nombre":"disk.free"
+"nombre":"disk.total"
+"nombre":"disk.used"
+"nombre":"memory.available"
+"nombre":"memory.total"
+"nombre":"memory.used"
+{"nombre":"cpu.usage","timestamp":1798261326,"unidad":"porcentaje","valor":0.0}
+{"nombre":"cpu.cores","timestamp":1798261326,"unidad":"cantidad","valor":16.0}
+{"nombre":"memory.used","timestamp":1798261326,"unidad":"bytes","valor":1726078976.0}
+{"nombre":"disk.total","timestamp":1798261326,"unidad":"bytes","valor":250375106560.0}
+{"nombre":"disk.used","timestamp":1798261326,"unidad":"bytes","valor":160162770944.0}
+{"nombre":"disk.free","timestamp":1798261326,"unidad":"bytes","valor":90212335616.0}

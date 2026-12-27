@@ -1,0 +1,14 @@
+PULSE-COL1-03 · COL1
+`cpu.usage` en reposo frente a `mpstat` y `top`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null; U=$(valor cpu.usage once.json); echo "json=$U"
+M=$(LC_ALL=C mpstat 1 5 | awk '/^Average/ && $2=="all" {print 100-$NF}'); echo "mpstat=$M"
+LC_ALL=C top -bn2 -d1 | grep '^%Cpu' | tail -1
+awk -v a="$U" -v b="$M" 'BEGIN {d=a-b; if (d<0) d=-d; print "dif=" d, (d<=15 ? "OK" : "FUERA")}'
+
+Salida
+json=0.0
+mpstat=1.59
+%Cpu(s):  1.4 us,  0.7 sy,  0.0 ni, 97.7 id,  0.1 wa,  0.0 hi,  0.1 si,  0.0 st
+dif=1.59 OK

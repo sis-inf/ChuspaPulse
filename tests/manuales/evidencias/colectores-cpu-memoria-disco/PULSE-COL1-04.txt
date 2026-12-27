@@ -1,0 +1,14 @@
+PULSE-COL1-04 · COL1
+`cpu.usage` en `--once` bajo carga sintética
+
+Pasos del plan en un directorio temporal
+cargar; sleep 3
+"$BIN" --once --format json > once.json 2>/dev/null; U=$(valor cpu.usage once.json); echo "json=$U"
+M=$(LC_ALL=C mpstat 1 5 | awk '/^Average/ && $2=="all" {print 100-$NF}'); echo "mpstat=$M"
+descargar
+awk -v a="$U" -v b="$M" 'BEGIN {d=a-b; if (d<0) d=-d; print "dif=" d, (d<=15 ? "OK" : "FUERA")}'
+
+Salida
+json=0.0
+mpstat=100
+dif=100 FUERA

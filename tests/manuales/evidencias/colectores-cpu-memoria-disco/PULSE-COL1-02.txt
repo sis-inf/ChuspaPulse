@@ -1,0 +1,9 @@
+PULSE-COL1-02 · COL1
+`cpu.cores` frente a `/proc/stat` y `nproc`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null; C=$(valor cpu.cores once.json)
+echo "json=$C proc_stat=$(grep -c '^cpu[0-9]' /proc/stat) nproc=$(nproc) nproc_all=$(nproc --all)"
+
+Salida
+json=16.0 proc_stat=16 nproc=16 nproc_all=16
