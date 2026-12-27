@@ -1,0 +1,24 @@
+$ consultar PULSE-SMK-10 '/metrics?extra=1' 400
+HTTP/1.1 400 Bad Request
+Content-Length: 36
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametros no soportados"}
+HTTP obtenido: 400; esperado: 400
+[código de salida: 0]
+
+$ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["error"]=="parametros no soportados"; print(d)' "$SMOKE_DIR/$MODO/PULSE-SMK-10.body"
+{'error': 'parametros no soportados'}
+[código de salida: 0]
+
+$ consultar PULSE-SMK-10-RECUPERACION /health 200
+HTTP/1.1 200 OK
+Content-Length: 78
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":0,"version":"0.1.0","hostname":"75dd61bd1ebd"}
+HTTP obtenido: 200; esperado: 200
+[código de salida: 0]
+
