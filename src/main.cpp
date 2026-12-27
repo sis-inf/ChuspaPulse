@@ -523,9 +523,39 @@ server.Get("/version", [](
         );
     }
 });
-server.Get("/config", [&cfg](const httplib::Request&, httplib::Response& res) {
-    res.set_content(chuspapulse::http::handleConfig(cfg), "application/json");
-});
+    // GET /config
+    // - 200: JSON con la configuracion publica (application/json), generado por
+    //        handleConfig().
+    // - 400: JSON {"error":"parametros no soportados"} si la peticion incluye
+    //        parametros o query string.
+    // - 500: JSON {"error":"error interno"} si falla la generacion de la
+    //        respuesta; no se expone el detalle de la excepcion.
+    server.Get("/config", [&cfg](
+        const httplib::Request& req,
+        httplib::Response& res)
+    {
+        if (!req.params.empty()) {
+            res.status = 400;
+            res.set_content(
+                R"({"error":"parametros no soportados"})",
+                "application/json"
+            );
+            return;
+        }
+
+        try {
+            res.set_content(
+                chuspapulse::http::handleConfig(cfg),
+                "application/json"
+            );
+        } catch (...) {
+            res.status = 500;
+            res.set_content(
+                R"({"error":"error interno"})",
+                "application/json"
+            );
+        }
+    });
 
     // GET /alerts
     server.Get("/alerts", [&storage, &gestorAlertas](
