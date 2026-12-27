@@ -1,0 +1,24 @@
+PULSE-COL2-06 · COL2
+seis métricas presentes y no negativas
+
+Pasos del plan en un directorio temporal
+j > o.json
+for m in uptime.seconds loadavg.1 loadavg.5 loadavg.15 net.rx net.tx; do echo "$m $(valor $m o.json)"; done | awk '{print} $2!~/^[0-9.eE+]+$/ || $2<0 {m++} END{print NR, (m?"FALLA":"OK")}'
+
+Salida
+uptime.seconds 472.0
+loadavg.1 2.9800000190734863
+loadavg.5 1.2999999523162842
+loadavg.15 0.5400000214576721
+net.rx
+net.tx
+6 FALLA
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+uptime.seconds 512.0
+loadavg.1 9.8100004196167
+loadavg.5 3.2699999809265137
+loadavg.15 1.2400000095367432
+network.rx_bytes 676621685.0
+network.tx_bytes 5921034.0
+6 OK

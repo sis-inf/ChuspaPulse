@@ -1,0 +1,9 @@
+PULSE-COL2-03 · COL2
+el uptime avanza entre dos muestreos separados por 5 segundos
+
+Pasos del plan en un directorio temporal
+j > a.json; sleep 5; j > b.json
+awk -v a="$(valor uptime.seconds a.json)" -v b="$(valor uptime.seconds b.json)" 'BEGIN{d=b-a;print (d>=4&&d<=7?"OK":"FALLA"),"a="a,"b="b,"d="d}'
+
+Salida
+OK a=467.0 b=472.0 d=5

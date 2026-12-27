@@ -1,0 +1,15 @@
+PULSE-COL2-04 · COL2
+`loadavg.1/5/15` frente a `/proc/loadavg`
+
+Pasos del plan en un directorio temporal
+j > o.json; read a b c _ < /proc/loadavg; echo "proc=$a $b $c"; grep -o '"nombre":"loadavg[^}]*' o.json
+cerca $(valor loadavg.1 o.json) $a 0.5; cerca $(valor loadavg.5 o.json) $b 0.1; cerca $(valor loadavg.15 o.json) $c 0.1
+
+Salida
+proc=2.98 1.30 0.54
+"nombre":"loadavg.1","timestamp":1798261356,"unidad":"carga","valor":2.9800000190734863
+"nombre":"loadavg.5","timestamp":1798261356,"unidad":"carga","valor":1.2999999523162842
+"nombre":"loadavg.15","timestamp":1798261356,"unidad":"carga","valor":0.5400000214576721
+OK dif=1.90735e-08
+OK dif=4.76837e-08
+OK dif=2.14577e-08

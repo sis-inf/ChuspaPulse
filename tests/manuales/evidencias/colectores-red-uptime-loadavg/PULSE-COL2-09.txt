@@ -1,0 +1,16 @@
+PULSE-COL2-09 · COL2
+el tráfico por loopback no se suma
+
+Pasos del plan en un directorio temporal
+arrancar
+j > a.json; L1=$(lo)
+for i in $(seq 500); do curl -s -o /dev/null $BASE/health; done
+j > b.json; L2=$(lo)
+awk -v a=$(valor net.rx a.json) -v b=$(valor net.rx b.json) -v l=$((L2-L1)) 'BEGIN{print (l>100000 && b-a<l ? "OK":"FALLA"), "dRX=" (b-a), "dLo=" l}'
+detener
+
+Salida
+OK dRX=0 dLo=480631
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+OK dRX=27787 dLo=456073

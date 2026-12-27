@@ -1,0 +1,28 @@
+PULSE-COL2-13 · COL2
+`/proc/loadavg` inválido
+
+Pasos del plan en un directorio temporal
+for v in abc '1.00 2.00' '-1.00 0.50 0.25'; do printf '%s\n' "$v" > f; echo "== '$v'"; falso /proc/loadavg; echo "loadavg=$(grep -c 'loadavg\.' x.json) uptime=$(grep -c 'uptime.seconds' x.json)"; grep -h '/proc/loadavg' x.json x.err; done
+
+Salida
+== 'abc'
+environment: line 9:  9769 Aborted                 (core dumped) env BIN="$BIN" F="$PWD/f" unshare -Urm sh -c 'T=$(echo "$0"|sed "s/PID/$$/"); mount --bind "$F" "$T" && exec "$BIN" --once --format json >x.json 2>x.err' "$1"
+exit=134
+loadavg=0 uptime=0
+[2026-12-26 01:03:58] [WARN] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+[error_recoleccion] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+  what():  proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+== '1.00 2.00'
+environment: line 9:  9787 Aborted                 (core dumped) env BIN="$BIN" F="$PWD/f" unshare -Urm sh -c 'T=$(echo "$0"|sed "s/PID/$$/"); mount --bind "$F" "$T" && exec "$BIN" --once --format json >x.json 2>x.err' "$1"
+exit=134
+loadavg=0 uptime=0
+[2026-12-26 01:03:58] [WARN] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+[error_recoleccion] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+  what():  proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+== '-1.00 0.50 0.25'
+environment: line 9:  9805 Aborted                 (core dumped) env BIN="$BIN" F="$PWD/f" unshare -Urm sh -c 'T=$(echo "$0"|sed "s/PID/$$/"); mount --bind "$F" "$T" && exec "$BIN" --once --format json >x.json 2>x.err' "$1"
+exit=134
+loadavg=0 uptime=0
+[2026-12-26 01:03:58] [WARN] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+[error_recoleccion] proc_collector: Lectura incompleta o fallida de /proc/loadavg.
+  what():  proc_collector: Lectura incompleta o fallida de /proc/loadavg.

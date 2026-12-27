@@ -1,0 +1,19 @@
+PULSE-COL2-12 · COL2
+`/proc/uptime` ilegible o negativo
+
+Pasos del plan en un directorio temporal
+for v in abc '' -5; do printf '%s\n' "$v" > f; echo "== '$v'"; falso /proc/uptime; valor uptime.seconds x.json; grep -h 'uptime_collector' x.err; done
+
+Salida
+== 'abc'
+exit=0
+0.0
+[uptime_collector] Fallo de lectura: el contenido o formato de /proc/uptime es invalido o vacio. Devolviendo estado controlado.
+== ''
+exit=0
+0.0
+[uptime_collector] Fallo de lectura: el contenido o formato de /proc/uptime es invalido o vacio. Devolviendo estado controlado.
+== '-5'
+exit=0
+0.0
+[uptime_collector] Error de validacion: valor de tiempo activo fuera de rango (-5) en /proc/uptime. Devolviendo estado controlado.

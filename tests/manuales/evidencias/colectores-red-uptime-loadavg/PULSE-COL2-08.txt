@@ -1,0 +1,14 @@
+PULSE-COL2-08 · COL2
+incremento de RX y TX tras generar tráfico con `curl`
+
+Pasos del plan en un directorio temporal
+j > a.json
+S=$(for i in $(seq 20); do curl -s -o /dev/null -w '%{size_download}\n' https://example.com; done | awk '{s+=$1}END{print s}')
+j > b.json
+awk -v a=$(valor net.rx a.json) -v b=$(valor net.rx b.json) -v c=$(valor net.tx a.json) -v d=$(valor net.tx b.json) -v s=$S 'BEGIN{print (b-a>=s && s>0 && d-c>0 ? "OK":"FALLA"), "dRX=" (b-a), "dTX=" (d-c), "cuerpo=" s}'
+
+Salida
+FALLA dRX=0 dTX=0 cuerpo=11540
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+OK dRX=141185 dTX=67524 cuerpo=11540

@@ -1,0 +1,21 @@
+PULSE-COL2-10 · COL2
+contadores de red no decrecientes en 5 muestreos consecutivos
+
+Pasos del plan en un directorio temporal
+for i in 1 2 3 4 5; do j > o.json; echo "$(valor net.rx o.json) $(valor net.tx o.json)"; sleep 1; done | awk '{print} NR>1&&($1<pr||$2<pt){bad=1} {pr=$1;pt=$2} END{print NR, (bad?"FALLA":"OK")}'
+
+Salida
+
+
+
+
+
+5 OK
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+676841547.0 6038456.0
+676850665.0 6042332.0
+676864537.0 6056807.0
+676864729.0 6056921.0
+676881008.0 6068418.0
+5 OK
