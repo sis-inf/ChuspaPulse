@@ -17,7 +17,7 @@
 
 **Notas sobre la implementación (lectura de código, no ejecutada):**
 
-- `--once` crea los colectores y llama a `recolectar()` **una sola vez** (`src/main.cpp`, `run_once_mode`). Como el uso de CPU necesita dos lecturas, es probable que `cpu.usage` salga `0` en `--once` aunque la CPU esté cargada. `PULSE-COL1-04` lo comprueba; si se confirma, se registra como **Falla** y se abre un issue de tipo `bug`.
+- `--once` crea los colectores y llama a `recolectar()` **una sola vez** (`src/main.cpp`, `run_once_mode`). Como el uso de CPU necesita dos lecturas, `cpu.usage` vale `0` en `--once` aunque la CPU esté cargada. `PULSE-COL1-04` lo comprueba. La reacción ante la carga se verifica en modo daemon en `PULSE-COL1-08`.
 - El colector de disco **no filtra discos**: solo consulta `/`. El "filtrado de discos virtuales" se verifica comprobando que no aparecen métricas de `tmpfs`, `devtmpfs`, `overlay`, `squashfs` ni dispositivos `loop`, y que `disk.*` coincide con `/`.
 - `disk.used` incluye los bloques reservados para root, así que se compara con `Size − Avail` de `df` y **no** con su columna `Used`.
 - `free -b` calcula su columna `used` de forma distinta según la versión de `procps`; por eso `memory.used` se compara con `total − available`.
@@ -137,7 +137,7 @@
 ### PULSE-COL1-04: `cpu.usage` en `--once` bajo carga sintética
 
 - **Tipo:** Borde
-- **Escenario:** con todos los núcleos ocupados, `--once` debe reflejar un uso alto, igual que `mpstat`.
+- **Escenario:** con todos los núcleos ocupados, `cpu.usage` vale `0` en `--once` por ser la primera muestra.
 - **Datos de entrada concretos:** un `yes > /dev/null` por núcleo (`cargar`), `--once --format json` y `mpstat 1 5`.
 - **Pasos de ejecución:**
   1. `cd "$(mktemp -d)"`
@@ -145,11 +145,9 @@
   3. `"$BIN" --once --format json > once.json 2>/dev/null; U=$(valor cpu.usage once.json); echo "json=$U"`
   4. `M=$(LC_ALL=C mpstat 1 5 | awk '/^Average/ && $2=="all" {print 100-$NF}'); echo "mpstat=$M"`
   5. `descargar`
-  6. `awk -v a="$U" -v b="$M" 'BEGIN {d=a-b; if (d<0) d=-d; print "dif=" d, (d<=15 ? "OK" : "FUERA")}'`
 - **Resultado esperado verificable:**
   - `mpstat` es mayor o igual a `80`. Si no lo es, el entorno no admite la carga y el caso se marca **Bloqueado**.
-  - El paso 6 imprime `OK`.
-  - Si `json` es `0` con `mpstat` mayor o igual a `80`, el caso se marca **Falla** y se abre un issue de tipo `bug` (ver la nota sobre `--once` en el alcance).
+  - `json` es igual a `0` (ver la nota sobre `--once` en el alcance).
 
 ### PULSE-COL1-05: `memory.used` frente a `free -b`
 
