@@ -1,0 +1,23 @@
+PULSE-COL2-14 · COL2
+valor no numérico en `/proc/net/dev`
+
+Pasos del plan en un directorio temporal
+printf 'h1\nh2\n  eth0: abc 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n' > f
+falso /proc/PID/net/dev; nn; grep -h 'Valor invalido' x.json x.err
+
+Salida
+exit=0
+net.rx=[]
+net.tx=[]
+OK
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+exit=0
+net.rx=[]
+net.tx=[]
+OK
+{"nombre":"network.rx_bytes","timestamp":1798261474,"unidad":"bytes","valor":681929068.0}
+{"nombre":"network.tx_bytes","timestamp":1798261474,"unidad":"bytes","valor":7112104.0}
+[2026-12-26 01:04:34] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-26 01:04:34] [INFO] Modo once: ejecutando coleccion unica...
+[2026-12-26 01:04:34] [INFO] Modo once: completado. Saliendo con codigo 0.

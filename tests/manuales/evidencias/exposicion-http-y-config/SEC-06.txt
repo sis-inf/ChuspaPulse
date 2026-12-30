@@ -1,0 +1,15 @@
+### PULSE-SEC-06 - Fri Dec 11 14:33:04 UTC 2026
+--- paso 3: bucle de limite
+limite=1 -> 200
+limite=10000 -> 200
+limite=0 -> 400
+limite=10001 -> 400
+limite=-1 -> 400
+limite=9223372036854775808 -> 400
+--- paso 4: limite=10001
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 10000"}
+400
+--- paso 5: desde=200&hasta=100
+{"error":"parametro invalido: hasta debe ser 0 o un entero mayor o igual a desde"}
+400
+--- paso 6: deteniendo servidor

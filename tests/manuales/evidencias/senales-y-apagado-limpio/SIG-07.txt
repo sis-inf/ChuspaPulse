@@ -1,0 +1,63 @@
+# SIG-07 2026-12-11T15:05:56-04:00
+EXIT_CODE=0
+Tiempo de cierre (s): 0.054
+--- codigos HTTP de las 50 peticiones (000 = conexion rechazada tras el cierre) ---
+      7 000
+     43 200
+--- procesos zombie / restantes ---
+sin procesos chuspapulse
+zombies en el sistema: 0
+--- PRAGMA integrity_check; ---
+ok
+--- log (solo apagado) ---
+[2026-12-11 15:05:56] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 15:05:56] [INFO] Puerto: 8080
+[2026-12-11 15:05:56] [INFO] Base de datos: test_signals.db
+[2026-12-11 15:05:56] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 15:05:56] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-11 15:05:56] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:05:59] [INFO] GET /metrics -> 200
+[2026-12-11 15:06:00] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 15:06:00] [INFO] chuspapulse detenido correctamente.

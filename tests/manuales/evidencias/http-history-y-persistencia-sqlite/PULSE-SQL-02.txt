@@ -1,0 +1,11 @@
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "SELECT COUNT(*) FROM snapshots;"
+4
+
+$ sleep 10
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" "SELECT COUNT(*) FROM snapshots;"
+14
+
+$ grep 'Intervalo de muestreo' /tmp/pulse-sql/agente.log
+[2026-12-24 19:15:45] [INFO] Intervalo de muestreo: 1000 ms
+

@@ -1,0 +1,20 @@
+# SIG-02 2026-12-11T14:49:10-04:00
+PID=1943
+EXIT_CODE=0
+Tiempo de cierre (s): 0.092
+proceso ya no existe
+--- log ---
+[2026-12-11 14:49:10] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 14:49:10] [INFO] Puerto: 8080
+[2026-12-11 14:49:10] [INFO] Base de datos: test_signals.db
+[2026-12-11 14:49:10] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 14:49:10] [INFO] Intervalo de muestreo: 1000 ms
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:49:10] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 14:49:10] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:49:11] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:49:12] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[2026-12-11 14:49:13] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 14:49:13] [INFO] chuspapulse detenido correctamente.

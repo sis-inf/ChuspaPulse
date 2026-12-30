@@ -1,0 +1,40 @@
+[2026-12-24 19:15:45] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-24 19:15:45] [INFO] Puerto: 18080
+[2026-12-24 19:15:45] [INFO] Base de datos: /tmp/pulse-sql/pulse.db
+[2026-12-24 19:15:45] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-24 19:15:45] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-24 19:15:45] [INFO] Servidor HTTP escuchando en 0.0.0.0:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:45] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:46] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:47] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:48] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:49] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:50] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:51] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:52] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:53] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:54] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:55] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:56] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:57] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:58] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:15:59] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 19:16:00] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[2026-12-24 19:16:01] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-24 19:16:01] [INFO] chuspapulse detenido correctamente.

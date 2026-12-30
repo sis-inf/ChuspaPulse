@@ -15,7 +15,7 @@ Esta página es el punto de entrada de la documentación de seguridad: resume la
 | [API key](seguridad-api-key.md) | Autenticación opcional de los endpoints HTTP | Configuración prevista; no implementada |
 | [CORS](cors.md) | Orígenes permitidos para clientes web | Configuración prevista; no implementada |
 
-> **Nota:** En el código actual (`src/`) no se leen las claves `api_key`, `tls_cert_path`, `tls_key_path` ni `cors_origin`, y no existe limitación de tasa de peticiones. Las guías de TLS, API key y CORS describen la configuración prevista. Hasta que se implementen, aplica lo indicado en la [sección 7](#7-seguridad-del-servidor-http).
+> **Nota:** En el código actual (`src/`) no se leen las claves `api_key`, `tls_cert_path`, `tls_key_path` ni `cors_origin`, y no existe limitación de tasa de peticiones. Las guías de TLS, API key y CORS describen la configuración prevista. Hasta que se implementen, aplica lo indicado en la [sección 7](#7-seguridad-del-servidor-http). El estado de cada función prevista se sigue en el [roadmap](roadmap.md#funciones-previstas-no-implementadas).
 
 ---
 
@@ -45,7 +45,7 @@ Esta página es el punto de entrada de la documentación de seguridad: resume la
 - **Riesgo:** Mostrar métricas del sistema sin control puede exponer información crítica, especialmente si se integra con interfaces web o APIs.
 - **Mitigación:**
   - Evitar exponer datos sensibles en interfaces públicas.
-  - Implementar mecanismos de control de acceso (ver [API key](seguridad-api-key.md) y [CORS](cors.md)).
+  - Controlar el acceso a nivel de red: vincular el servidor a `localhost` o restringir el puerto con un cortafuegos (ver [sección 7](#7-seguridad-del-servidor-http)). Los mecanismos de control de acceso a nivel de aplicación ([API key](seguridad-api-key.md) y [CORS](cors.md)) están previstos y aún no están implementados.
 
 ---
 
@@ -105,9 +105,9 @@ Actualmente el agente **no implementa autenticación HTTP** en sus endpoints (`/
 
 ### Guías relacionadas
 
-- [HTTPS/TLS](seguridad-tls.md): cifrado de las comunicaciones.
-- [API key](seguridad-api-key.md): autenticación de los endpoints.
-- [CORS](cors.md): orígenes permitidos para clientes web.
+- [HTTPS/TLS](seguridad-tls.md) (prevista; no implementada): cifrado de las comunicaciones.
+- [API key](seguridad-api-key.md) (prevista; no implementada): autenticación de los endpoints.
+- [CORS](cors.md) (prevista; no implementada): orígenes permitidos para clientes web.
 - [Checklist de hardening](seguridad-checklist.md): verificación previa a la exposición.
 
 > **Importante:** En la versión actual no existe autenticación para los endpoints HTTP. No se recomienda exponer el servicio directamente a internet público sin capas adicionales de seguridad.

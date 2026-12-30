@@ -1,0 +1,15 @@
+PULSE-REG-03 · REG
+mismos valores en JSON y CSV para métricas estables
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json 2>/dev/null > j.out; "$BIN" --once --format csv 2>/dev/null | grep -A1 '^timestamp,' | tail -1 > c.txt
+grep -o '"nombre":"disk.total","timestamp":[0-9]*,"unidad":"[^"]*","valor":[0-9.e+]*' j.out | sed 's/.*"valor"://'
+grep -o '"nombre":"memory.total","timestamp":[0-9]*,"unidad":"[^"]*","valor":[0-9.e+]*' j.out | sed 's/.*"valor"://'
+awk -F, '{print "disk_total_gb=" $6, "ram_total_mb=" $4}' c.txt
+awk -v dt="$(valor disk.total j.out)" -v mt="$(valor memory.total j.out)" 'BEGIN {printf "esperado disk_total_gb=%.2f ram_total_mb=%.2f\n", dt/1073741824, mt/1048576}'
+
+Salida
+250375106560.0
+16068956160.0
+disk_total_gb=233.18 ram_total_mb=15324.55
+esperado disk_total_gb=233.18 ram_total_mb=15324.55

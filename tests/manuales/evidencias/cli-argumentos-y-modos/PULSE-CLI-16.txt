@@ -1,0 +1,11 @@
+$ cd "$(mktemp -d)"
+$ for f in xml JSON yaml; do "$BIN" --once --format "$f" > out.txt 2> err.txt; echo "[$f] exit=$? bytes_stdout=$(wc -c < out.txt)"; cat err.txt; done
+[xml] exit=1 bytes_stdout=0
+Error: formato no soportado: xml
+Formatos validos: json, csv, prometheus, text
+[JSON] exit=1 bytes_stdout=0
+Error: formato no soportado: JSON
+Formatos validos: json, csv, prometheus, text
+[yaml] exit=1 bytes_stdout=0
+Error: formato no soportado: yaml
+Formatos validos: json, csv, prometheus, text

@@ -1,0 +1,18 @@
+$ ls -A /tmp/pulse-sql
+
+$ ls -A /tmp/pulse-sql
+agente.log
+pulse.db
+pulse.db-shm
+pulse.db-wal
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" ".tables"
+alerts     snapshots
+
+$ sqlite3 "/tmp/pulse-sql/pulse.db" ".indexes snapshots"
+idx_snapshots_timestamp
+
+$ grep -E 'Base de datos|Intervalo' /tmp/pulse-sql/agente.log
+[2026-12-24 19:15:45] [INFO] Base de datos: /tmp/pulse-sql/pulse.db
+[2026-12-24 19:15:45] [INFO] Intervalo de muestreo: 1000 ms
+

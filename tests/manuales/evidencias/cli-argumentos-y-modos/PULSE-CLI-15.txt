@@ -1,0 +1,17 @@
+$ cd "$(mktemp -d)"
+$ for m in gpu CPU 'cpu,' 'cpu,,ram' ''; do "$BIN" --once --format json --metrics "$m" > out.txt 2> err.txt; echo "[$m] exit=$? metricas=$(grep -c '"nombre":' out.txt)"; cat err.txt; done
+[gpu] exit=1 metricas=0
+Error: metricas desconocidas: gpu
+Metricas validas: cpu, ram, disk
+[CPU] exit=1 metricas=0
+Error: metricas desconocidas: CPU
+Metricas validas: cpu, ram, disk
+[cpu,] exit=1 metricas=0
+Error: metricas desconocidas: ""
+Metricas validas: cpu, ram, disk
+[cpu,,ram] exit=1 metricas=0
+Error: metricas desconocidas: ""
+Metricas validas: cpu, ram, disk
+[] exit=1 metricas=0
+Error: la lista de --metrics esta vacia
+Metricas validas: cpu, ram, disk

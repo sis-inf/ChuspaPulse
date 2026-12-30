@@ -1,0 +1,12 @@
+$ cd "$(mktemp -d)"
+$ printf 'output_format = "csv"\n' > chuspapulse.toml; printf 'output_format = "text"\n' > pulso.toml; printf 'output_format = "prometheus"\n' > otro.toml
+$ "$BIN" --once > a.txt 2>/dev/null; echo "exit=$?"; grep -c '^timestamp,cpu_pct' a.txt
+exit=0
+1
+$ rm chuspapulse.toml; "$BIN" --once > b.txt 2>/dev/null; echo "exit=$?"; grep -c '^timestamp,cpu_pct' b.txt; grep -c '"metricas"' b.txt
+exit=0
+0
+0
+$ "$BIN" --config "$PWD/otro.toml" --once > c.txt 2>/dev/null; echo "exit=$?"; grep -c '^# TYPE ' c.txt
+exit=0
+17

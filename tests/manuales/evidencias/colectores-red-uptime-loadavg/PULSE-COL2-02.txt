@@ -1,0 +1,10 @@
+PULSE-COL2-02 · COL2
+unidad y formato entero de `uptime.seconds`
+
+Pasos del plan en un directorio temporal
+j > o.json; grep -o '"nombre":"uptime.seconds"[^}]*' o.json
+awk -v u="$(valor uptime.seconds o.json)" 'BEGIN{print (u>0 && u==int(u) ? "OK":"FALLA"), u}'
+
+Salida
+"nombre":"uptime.seconds","timestamp":1798261351,"unidad":"segundos","valor":467.0
+OK 467.0

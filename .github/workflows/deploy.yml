@@ -22,7 +22,7 @@ jobs:
         run: cmake --build build --parallel
 
       - name: Subir binario como artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pulso-linux
           path: build/bin/chuspapulse

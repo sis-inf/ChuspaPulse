@@ -1,0 +1,47 @@
+﻿groups:
+  - name: chuspapulse.rules
+    rules:
+      - alert: ChuspaPulseDown
+        expr: up{job="chuspapulse"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ChuspaPulse no está disponible"
+          description: "Prometheus no puede obtener métricas del agente ChuspaPulse."
+
+      - alert: ChuspaPulseHighCPU
+        expr: chuspapulse_cpu_usage{job="chuspapulse"} > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de CPU"
+          description: "El uso de CPU de ChuspaPulse supera el 85% durante al menos 5 minutos."
+
+      - alert: ChuspaPulseHighMemory
+        expr: chuspapulse_memory_used{job="chuspapulse"} > 8589934592
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de memoria RAM"
+          description: "La memoria RAM utilizada supera los 8 GiB durante al menos 5 minutos."
+
+      - alert: ChuspaPulseDiskCritical
+        expr: chuspapulse_disk_total{job="chuspapulse"} > 0 and 100 * chuspapulse_disk_used{job="chuspapulse"} / chuspapulse_disk_total{job="chuspapulse"} > 90
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Espacio en disco crítico"
+          description: "El espacio utilizado en disco supera el 90% de su capacidad total."
+
+      - alert: ChuspaPulseAvailabilityFlapping
+        expr: changes(up{job="chuspapulse"}[15m]) >= 4
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disponibilidad inestable de ChuspaPulse"
+          description: "El estado de disponibilidad del target ha cambiado al menos cuatro veces en los últimos 15 minutos."

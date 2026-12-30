@@ -1,0 +1,3 @@
+# HELP chuspapulse_test Metrica de prueba
+# TYPE chuspapulse_test gauge
+chuspapulse_test abc

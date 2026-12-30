@@ -1,0 +1,17 @@
+$ curl -sS -w "\nHTTP %{http_code}\n" "$BASE_URL/health"
+{"status":"ok","uptime_seconds":3,"version":"0.1.0","hostname":"<hostname>"}
+HTTP 200
+
+[código de salida: 0]
+
+$ sleep 3
+
+[código de salida: 0]
+
+$ curl -sS -w "\nHTTP %{http_code}\n" "$BASE_URL/health"
+{"status":"ok","uptime_seconds":6,"version":"0.1.0","hostname":"<hostname>"}
+HTTP 200
+
+[código de salida: 0]
+
+--- Consola del servidor ---

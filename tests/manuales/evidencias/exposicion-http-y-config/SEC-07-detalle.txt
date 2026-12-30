@@ -1,0 +1,10 @@
+### PULSE-SEC-07 detalle - Fri Dec 11 14:34:22 UTC 2026
+--- limit=0 (cuerpo y codigo)
+{"error":"parametro no soportado: solo se admiten desde, hasta y limite"}
+400
+--- limit=5 (cuerpo y codigo)
+{"error":"parametro no soportado: solo se admiten desde, hasta y limite"}
+400
+--- sin parametros (codigo)
+200
+--- deteniendo servidor

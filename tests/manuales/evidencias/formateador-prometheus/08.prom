@@ -1,0 +1,11 @@
+# HELP chuspapulse_bad_9label__x__ Metrica de chuspapulse: bad{9label="x"}.
+# TYPE chuspapulse_bad_9label__x__ gauge
+chuspapulse_bad_9label__x__ 4
+
+# HELP chuspapulse_bad_core_1_ Metrica de chuspapulse: bad{core=1}.
+# TYPE chuspapulse_bad_core_1_ gauge
+chuspapulse_bad_core_1_ 5
+
+# HELP chuspapulse_bad_core__x_ Metrica de chuspapulse: bad{core="x".
+# TYPE chuspapulse_bad_core__x_ gauge
+chuspapulse_bad_core__x_ 6

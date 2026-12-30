@@ -1,0 +1,20 @@
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=abc"
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=1.5"
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?desde=-1"
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?hasta=xyz"
+{"error":"parametro invalido: hasta debe ser 0 o un entero mayor o igual a desde"}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' "http://localhost:18080/metrics/history?limite=diez"
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 10000"}
+HTTP 400
+

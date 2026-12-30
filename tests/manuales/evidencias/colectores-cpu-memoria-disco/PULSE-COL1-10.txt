@@ -1,0 +1,18 @@
+PULSE-COL1-10 · COL1
+`--metrics` habilita solo los colectores pedidos
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json --metrics ram > ram.json 2>/dev/null; echo "exit=$?"; grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' ram.json | sort
+"$BIN" --once --format json --metrics cpu,disk > cd.json 2>/dev/null; echo "exit=$?"; grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' cd.json | sort
+
+Salida
+exit=0
+"nombre":"memory.available"
+"nombre":"memory.total"
+"nombre":"memory.used"
+exit=0
+"nombre":"cpu.cores"
+"nombre":"cpu.usage"
+"nombre":"disk.free"
+"nombre":"disk.total"
+"nombre":"disk.used"

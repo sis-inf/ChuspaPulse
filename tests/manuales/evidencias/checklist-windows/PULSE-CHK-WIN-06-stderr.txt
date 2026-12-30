@@ -1,0 +1,172 @@
+[2026-12-24 23:40:55] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-24 23:40:55] [INFO] Puerto: 8085
+[2026-12-24 23:40:55] [INFO] Base de datos: chuspapulse.db
+[2026-12-24 23:40:55] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-24 23:40:55] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-24 23:40:55] [INFO] Servidor HTTP escuchando en 0.0.0.0:8085
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:40:55] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:40:55] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:40:55] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[2026-12-24 23:40:58] [INFO] GET /metrics -> 200
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:05] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:05] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:05] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:15] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:15] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:15] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:25] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:25] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:25] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:36] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:36] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:36] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:46] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:46] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:46] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:41:56] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:41:56] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:41:56] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:42:06] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:42:06] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:42:06] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:42:16] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:42:16] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:42:16] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:42:26] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:42:26] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:42:26] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[ram_usage] Fallo controlado al leer '/proc/meminfo': ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-24 23:42:37] [WARN] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[error_recoleccion] net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+Error en collector: net_usage: Error al acceder a /proc/net/dev: archivo no accesible
+[2026-12-24 23:42:37] [WARN] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+Error en collector: proc_collector: No se pudo abrir /proc/stat para leer informacion de procesos.
+[error_recoleccion] No se pudo abrir el archivo /proc/loadavg
+Error en collector: No se pudo abrir el archivo /proc/loadavg
+[2026-12-24 23:42:37] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema
+[error_recoleccion] ram_usage: No se pudo abrir el archivo /proc/meminfo: verifique permisos y disponibilidad del sistema

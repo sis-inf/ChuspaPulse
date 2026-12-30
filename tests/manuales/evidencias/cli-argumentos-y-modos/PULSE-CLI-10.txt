@@ -1,0 +1,12 @@
+$ cd "$(mktemp -d)"; printf '[http]\nhost = "127.0.0.1"\npuerto = 18080\n\n[sampler]\nintervalo_segundos = 10\n' > chuspapulse.toml
+$ "$BIN" --interval 1000 > server.log 2>&1 & echo $! > pid; sleep 2
+$ grep 'Intervalo de muestreo:' server.log
+[2026-12-24 18:49:37] [INFO] Intervalo de muestreo: 1000 ms
+$ N1=$(sqlite3 chuspapulse.db 'SELECT COUNT(*) FROM snapshots;'); sleep 10; N2=$(sqlite3 chuspapulse.db 'SELECT COUNT(*) FROM snapshots;'); echo "nuevos=$((N2-N1))"
+nuevos=10
+$ curl -sS "$BASE/config"; echo
+{"interval_ms":10000,"http_port":18080,"log_level":"info","output_format":"json","version":"0.1.0"}
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+$ rm -f chuspapulse.db; "$BIN" > server2.log 2>&1 & echo $! > pid; sleep 2; grep 'Intervalo de muestreo:' server2.log
+[2026-12-24 18:49:50] [INFO] Intervalo de muestreo: 10000 ms
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done

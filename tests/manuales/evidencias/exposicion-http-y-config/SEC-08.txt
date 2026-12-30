@@ -1,0 +1,22 @@
+### PULSE-SEC-08 - Fri Dec 11 14:36:17 UTC 2026
+--- paso 2: puertos invalidos por variable de entorno
+puerto='0' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 0 (debe estar entre 1 y 65535)
+puerto='65536' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 65536 (debe estar entre 1 y 65535)
+puerto='-1' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: '-1' (debe ser un entero entre 1 y 65535)
+puerto='8080abc' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: '8080abc' (debe ser un entero entre 1 y 65535)
+puerto='99999' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 99999 (debe estar entre 1 y 65535)
+puerto='' exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: vacío
+--- paso 3: malo.toml
+[servidor]
+puerto = 4294975376
+--- paso 4: --config malo.toml
+exit=1
+[chuspapulse] Error al cargar configuracion: Valor inválido para puerto: 4294975376 (debe estar entre 1 y 65535)
+--- paso 5: sockets escuchando
+ss=1

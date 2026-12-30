@@ -1,0 +1,29 @@
+PULSE-COL3-05 · COL3
+cotas de las tres métricas en 20 ejecuciones consecutivas
+
+Pasos del plan en un directorio temporal
+for i in $(seq 1 20); do "$BIN" --once --format json > o.json 2>/dev/null; echo "$(valor procesos.running o.json) $(valor procesos.blocked o.json) $(valor procesos.total o.json)"; done | tee rep.txt
+awk 'NF!=3 || $1>$3 || $2>$3 || $1<0 || $2<0 || $3<1 {bad++} END {print "lineas=" NR, "invalidas=" (bad+0)}' rep.txt
+
+Salida
+17.0 0.0 946.0
+17.0 0.0 946.0
+18.0 0.0 946.0
+19.0 0.0 946.0
+20.0 0.0 946.0
+18.0 0.0 946.0
+17.0 0.0 946.0
+18.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+17.0 0.0 946.0
+lineas=20 invalidas=0

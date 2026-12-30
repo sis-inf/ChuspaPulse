@@ -1,0 +1,7 @@
+# HELP chuspapulse_disk_used_fffdca6d Metrica de chuspapulse: disk\\used. (nombre original: disk\\used)
+# TYPE chuspapulse_disk_used_fffdca6d gauge
+chuspapulse_disk_used_fffdca6d 10
+
+# HELP chuspapulse_disk_used_be42392b Metrica de chuspapulse: disk\nused. (nombre original: disk\nused)
+# TYPE chuspapulse_disk_used_be42392b gauge
+chuspapulse_disk_used_be42392b 20

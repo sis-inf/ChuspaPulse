@@ -36,11 +36,22 @@ public:
     /// Devuelve true si el sampler está corriendo.
     bool corriendo() const;
 
+    /// Cambia el intervalo entre muestras sin detener el sampler. Es seguro
+    /// llamarla desde otro hilo. Si el sampler está esperando el siguiente
+    /// ciclo, la espera se recalcula con el nuevo valor (medida desde el fin
+    /// del ciclo anterior).
+    /// @throws std::invalid_argument si intervaloMs no es positivo.
+    void establecerIntervaloMs(int intervaloMs);
+
+    /// Devuelve el intervalo vigente entre muestras, en milisegundos.
+    int intervaloMs() const;
+
 private:
     std::vector<std::shared_ptr<chuspapulse::collectors::ICollector>> collectors_;
     chuspapulse::storage::Storage& storage_;
-    /// Intervalo entre muestras, en milisegundos.
-    int intervaloMs_;
+    /// Intervalo entre muestras, en milisegundos. Puede cambiarse en caliente
+    /// con establecerIntervaloMs().
+    std::atomic<int> intervaloMs_;
     SnapshotCallback onSnapshot_;
     std::thread thread_;
     std::atomic<bool> corriendo_{false};

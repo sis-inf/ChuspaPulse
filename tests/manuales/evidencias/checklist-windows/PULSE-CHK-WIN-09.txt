@@ -1,0 +1,2 @@
+﻿PS> .\build-win\bin\chuspapulse.exe --config .\pulso-win.toml
+Segunda instancia sigue en ejecucion tras 10 s

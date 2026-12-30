@@ -1,0 +1,25 @@
+PULSE-REG-05 · REG
+nombres de métricas en `/metrics/history`
+
+Pasos del plan en un directorio temporal
+arrancar
+sleep 5
+curl -s -D h.txt "$BASE/metrics/history?limite=5" -o hist.json; head -1 h.txt; grep -i '^content-type' h.txt
+grep -o '"total":[0-9]*' hist.json
+grep -o '"nombre":"[^"]*"' hist.json | sort | uniq -c
+detener
+
+Salida
+HTTP/1.1 200 OK
+Content-Type: application/json
+"total":5
+      5 "nombre":"cpu.cores"
+      5 "nombre":"cpu.usage"
+      5 "nombre":"disk.free"
+      5 "nombre":"disk.total"
+      5 "nombre":"disk.used"
+      5 "nombre":"memory.available"
+      5 "nombre":"memory.total"
+      5 "nombre":"memory.used"
+      5 "nombre":"network.rx_bytes"
+      5 "nombre":"network.tx_bytes"

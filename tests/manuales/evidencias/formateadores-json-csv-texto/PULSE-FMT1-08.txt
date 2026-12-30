@@ -1,0 +1,100 @@
+===== PULSE-FMT1-08 =====
+===== JSON =====
+[2026-12-11 10:43:09] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:43:09] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:43:09] [INFO] Modo once: completado. Saliendo con codigo 0.
+{
+  "metricas": [
+    {
+      "nombre": "cpu.usage",
+      "timestamp": 1797000189,
+      "unidad": "porcentaje",
+      "valor": 0.0
+    },
+    {
+      "nombre": "cpu.cores",
+      "timestamp": 1797000189,
+      "unidad": "cantidad",
+      "valor": 8.0
+    },
+    {
+      "nombre": "network.rx_bytes",
+      "timestamp": 1797000189,
+      "unidad": "bytes",
+      "valor": 566429764.0
+    },
+    {
+      "nombre": "network.tx_bytes",
+      "timestamp": 1797000189,
+      "unidad": "bytes",
+      "valor": 37628250.0
+    },
+    {
+      "nombre": "procesos.running",
+      "timestamp": 1797000189,
+      "unidad": "cantidad",
+      "valor": 1.0
+    },
+    {
+      "nombre": "procesos.blocked",
+      "timestamp": 1797000189,
+      "unidad": "cantidad",
+      "valor": 0.0
+    },
+    {
+      "nombre": "procesos.total",
+      "timestamp": 1797000189,
+      "unidad": "cantidad",
+      "valor": 1288.0
+    },
+    {
+      "nombre": "loadavg.1",
+      "timestamp": 1797000189,
+      "unidad": "carga",
+      "valor": 0.23000000417232513
+    },
+    {
+      "nombre": "loadavg.5",
+      "timestamp": 1797000189,
+      "unidad": "carga",
+      "valor": 0.5799999833106995
+    },
+    {
+      "nombre": "loadavg.15",
+      "timestamp": 1797000189,
+      "unidad": "carga",
+      "valor": 0.5899999737739563
+    },
+    {
+      "nombre": "uptime.seconds",
+      "timestamp": 1797000189,
+      "unidad": "segundos",
+      "valor": 6034.0
+    },
+    {
+      "nombre": "temperatura.cpu",
+      "timestamp": 1797000189,
+      "unidad": "celsius",
+      "valor": 27.799999237060547
+    }
+  ],
+  "timestamp": 1797000189
+}
+===== CSV =====
+[2026-12-11 10:43:09] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:43:09] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1797000189,0.00,0.00,0.00,0.00,0.00,553154.07,36746.34
+[2026-12-11 10:43:09] [INFO] Modo once: completado. Saliendo con codigo 0.
+===== TEXTO =====
+[2026-12-11 10:43:09] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:43:09] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+2026-12-11T14:43:09Z
+  CPU       : 0.0     %
+  RAM       : 0.0 B/0.0 B       
+  Disco     : 0.0 B/0.0 B       
+  Red       : 540.2 MB/35.9 MB      
+[2026-12-11 10:43:09] [INFO] Modo once: completado. Saliendo con codigo 0.

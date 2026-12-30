@@ -1,0 +1,16 @@
+### PULSE-SEC-09 detalle - Fri Dec 11 14:39:44 UTC 2026
+--- proceso vivo a los 3 s?
+vivo
+--- proceso vivo a los 8 s?
+vivo
+--- ss puerto 80
+ss=1
+--- server.log completo
+[2026-12-11 10:39:44] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:39:44] [INFO] Puerto: 80
+[2026-12-11 10:39:44] [INFO] Base de datos: chuspapulse.db
+[2026-12-11 10:39:44] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 10:39:44] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-11 10:39:44] [INFO] Servidor HTTP escuchando en 0.0.0.0:80
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:39:44] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]

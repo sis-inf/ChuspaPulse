@@ -1,0 +1,26 @@
+===== PULSE-FMT1-02 =====
+true
+Codigo estructura: 0
+true
+Codigo campos: 0
+true
+Codigo timestamp entero: 0
+===== METRICAS =====
+cpu.usage
+cpu.cores
+memory.total
+memory.used
+memory.available
+disk.total
+disk.used
+disk.free
+network.rx_bytes
+network.tx_bytes
+procesos.running
+procesos.blocked
+procesos.total
+loadavg.1
+loadavg.5
+loadavg.15
+uptime.seconds
+temperatura.cpu

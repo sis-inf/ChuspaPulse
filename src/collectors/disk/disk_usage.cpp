@@ -1,6 +1,13 @@
 #include "disk_usage.h"
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
 #include <sys/statvfs.h>
-#include <stdexcept>
+#endif
+#include "../error_recoleccion.hpp"
 #include <cerrno>
 #include <cstring>
 #include <cstdint>
@@ -21,13 +28,44 @@ struct DiskUsage {
 ///          used  = total - free.
 /// @param ruta Ruta del punto de montaje a consultar (por defecto "/").
 /// @return Estructura DiskUsage con total, usado y libre en bytes.
-/// @throws std::runtime_error si statvfs falla, con el errno correspondiente.
-DiskUsage getDiskUsage(const std::string& ruta = "/") {
-    struct statvfs buf;
+/// @throws chuspapulse::collectors::ErrorRecoleccion si statvfs falla,
+/// incluyendo la ruta consultada y el código errno correspondiente.
+DiskUsage getDiskUsage(
+#ifdef _WIN32
+    const std::string& ruta = ""
+#else
+    const std::string& ruta = "/"
+#endif
+) {
+#ifdef _WIN32
+    ULARGE_INTEGER espacioDisponible{};
+    ULARGE_INTEGER espacioTotal{};
+    ULARGE_INTEGER espacioLibreTotal{};
+
+    const char* rutaConsulta = ruta.empty() ? nullptr : ruta.c_str();
+    if (!GetDiskFreeSpaceExA(rutaConsulta, &espacioDisponible,
+                             &espacioTotal, &espacioLibreTotal)) {
+        const DWORD codigo = GetLastError();
+        throw chuspapulse::collectors::ErrorRecoleccion(
+            "Error al leer métricas de disco en la ruta '" + ruta +
+            "': error de Windows " + std::to_string(codigo));
+    }
+
+    DiskUsage uso{};
+    uso.total = static_cast<uint64_t>(espacioTotal.QuadPart);
+    uso.libre = static_cast<uint64_t>(espacioDisponible.QuadPart);
+    uso.usado = uso.total - uso.libre;
+    return uso;
+#else
+    struct statvfs buf{};
 
     if (statvfs(ruta.c_str(), &buf) != 0) {
-        throw std::runtime_error(
-            std::string("Error al leer métricas de disco: ") + std::strerror(errno)
+        const int codigo_errno = errno;
+
+        throw chuspapulse::collectors::ErrorRecoleccion(
+            "Error al leer métricas de disco en la ruta '" + ruta +
+            "': " + std::strerror(codigo_errno) +
+            " (errno: " + std::to_string(codigo_errno) + ")"
         );
     }
 
@@ -37,8 +75,8 @@ DiskUsage getDiskUsage(const std::string& ruta = "/") {
     uso.usado  = uso.total - uso.libre;
 
     return uso;
+#endif
 }
-
 namespace chuspapulse::collectors::disk {
 
 std::string DiskCollector::nombre() const {

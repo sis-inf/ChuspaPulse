@@ -1,0 +1,11 @@
+PULSE-COL1-05 · COL1
+`memory.used` frente a `free -b`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null; U=$(valor memory.used once.json)
+read T A < <(LC_ALL=C free -b | awk '/^Mem:/ {print $2, $7}'); echo "json=$U free_total=$T free_available=$A ref=$((T-A))"
+awk -v u="$U" -v t="$T" -v a="$A" 'BEGIN {r=t-a; d=u-r; if (d<0) d=-d; print "dif=" d, "limite=" t*0.02, (d<=t*0.02 ? "OK" : "FUERA"), (u<=t ? "used<=total" : "used>total")}'
+
+Salida
+json=1713946624.0 free_total=16068956160 free_available=14355341312 ref=1713614848
+dif=331776 limite=3.21379e+08 OK used<=total

@@ -1,0 +1,30 @@
+PULSE-COL3-06 · COL3
+orden de `/processes/top` con un proceso que consume CPU
+
+Pasos del plan en un directorio temporal
+MEMT=$(awk '/^MemTotal/ {print $2*1024}' /proc/meminfo); echo "$MEMT"
+arrancar
+curl -s -o /dev/null -w '%{http_code}\n' "$BASE/processes/top"
+yes > /dev/null & echo $! > hog.pid; sleep 2
+curl -s "$BASE/processes/top?limit=5" > top.json; cat top.json
+grep -o '{[^{}]*}' top.json | sed -E 's/.*"cpu":([^,}]*).*"memoria":([^,}]*).*"nombre":"([^"]*)".*"pid":([0-9]+).*/\1 \2 \3 \4/' > top.txt; cat top.txt
+awk -v mt="$MEMT" '{u=$1+$2/mt*100; print NR, "uso=" u; if (NR>1 && u>prev+0.5) bad=1; prev=u} END {print "orden_ok=" (bad ? 0 : 1)}' top.txt
+awk -v h="$(cat hog.pid)" '$NF==h {print "posicion_yes=" NR}' top.txt
+kill "$(cat hog.pid)"
+detener
+
+Salida
+16068956160
+200
+{"processes":[{"cpu":109.99999999999999,"memoria":1835008,"nombre":"yes","pid":9954},{"cpu":10.0,"memoria":153686016,"nombre":"Xorg","pid":1759},{"cpu":10.0,"memoria":142086144,"nombre":"[proceso]","pid":3536},{"cpu":10.0,"memoria":10309632,"nombre":"chuspapulse","pid":9885},{"cpu":0.0,"memoria":279085056,"nombre":"[proceso]","pid":3598}]}109.99999999999999 1835008 yes 9954
+10.0 153686016 Xorg 1759
+10.0 142086144 [proceso] 3536
+10.0 10309632 chuspapulse 9885
+0.0 279085056 [proceso] 3598
+1 uso=110.011
+2 uso=10.9564
+3 uso=10.8842
+4 uso=10.0642
+5 uso=1.7368
+orden_ok=1
+posicion_yes=1

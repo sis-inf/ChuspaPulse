@@ -1,0 +1,19 @@
+===== PULSE-HTTP2-11 (2026-12-06T16:44:54-04:00) =====
+$ for i in 1 2 3; do echo "Solicitud $i"; curl -sS -o /tmp/prometheus-$i.txt -w "HTTP %{http_code}\n" "$BASE_URL/metrics/prometheus"; done
+Solicitud 1
+HTTP 200
+Solicitud 2
+HTTP 200
+Solicitud 3
+HTTP 200
+
+$ cmp /tmp/prometheus-1.txt /tmp/prometheus-2.txt && echo "1 y 2 IGUALES" || echo "1 y 2 DIFIEREN"; cmp /tmp/prometheus-2.txt /tmp/prometheus-3.txt && echo "2 y 3 IGUALES" || echo "2 y 3 DIFIEREN"; head -5 /tmp/prometheus-3.txt; kill -0 "$(cat "$WORK/pid")" && echo SERVIDOR_VIVO
+1 y 2 IGUALES
+2 y 3 IGUALES
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0.0624570607707153
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+SERVIDOR_VIVO
+

@@ -1,0 +1,7 @@
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 25.5
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 1024

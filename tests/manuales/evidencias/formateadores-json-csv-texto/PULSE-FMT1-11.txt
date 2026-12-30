@@ -1,0 +1,7 @@
+===== PULSE-FMT1-11 =====
+Codigo CLI: 1
+===== STDERR =====
+Error: formato no soportado: xml
+Formatos validos: json, csv, prometheus, text
+===== BYTES STDOUT =====
+0

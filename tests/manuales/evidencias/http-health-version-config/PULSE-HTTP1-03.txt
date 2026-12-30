@@ -1,0 +1,10 @@
+$ curl -sS -i "$BASE_URL/ready"
+HTTP/1.1 200 OK
+Content-Length: 64
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ready","componentes":{"storage":true,"sampler":true}}
+[código de salida: 0]
+
+--- Consola del servidor ---

@@ -1,0 +1,110 @@
+---
+- name: Desplegar ChuspaPulse en servidores Linux
+  hosts: all
+  become: true
+
+  vars:
+    chuspapulse_user: chuspapulse
+    chuspapulse_group: chuspapulse
+
+    chuspapulse_binary_src: "{{ playbook_dir }}/../../build/bin/chuspapulse"
+    chuspapulse_config_src: "{{ playbook_dir }}/../../pulso.toml"
+    chuspapulse_unit_src: "{{ playbook_dir }}/../systemd/chuspapulse.service"
+
+    chuspapulse_binary_dest: /usr/local/bin/chuspapulse
+    chuspapulse_config_dir: /etc/chuspapulse
+    chuspapulse_data_dir: /var/lib/chuspapulse
+
+  tasks:
+    - name: Crear grupo de sistema chuspapulse
+      ansible.builtin.group:
+        name: "{{ chuspapulse_group }}"
+        system: true
+        state: present
+
+    - name: Crear usuario de sistema chuspapulse
+      ansible.builtin.user:
+        name: "{{ chuspapulse_user }}"
+        group: "{{ chuspapulse_group }}"
+        system: true
+        home: "{{ chuspapulse_data_dir }}"
+        create_home: false
+        shell: /usr/sbin/nologin
+        state: present
+
+    - name: Crear directorio de configuración
+      ansible.builtin.file:
+        path: "{{ chuspapulse_config_dir }}"
+        state: directory
+        owner: root
+        group: "{{ chuspapulse_group }}"
+        mode: "0750"
+
+    - name: Crear directorio de datos
+      ansible.builtin.file:
+        path: "{{ chuspapulse_data_dir }}"
+        state: directory
+        owner: "{{ chuspapulse_user }}"
+        group: "{{ chuspapulse_group }}"
+        mode: "0750"
+
+    - name: Copiar binario de ChuspaPulse
+      ansible.builtin.copy:
+        src: "{{ chuspapulse_binary_src }}"
+        dest: "{{ chuspapulse_binary_dest }}"
+        owner: root
+        group: root
+        mode: "0755"
+      notify: restart chuspapulse
+
+    - name: Copiar configuración pulso.toml si no existe
+      ansible.builtin.copy:
+        src: "{{ chuspapulse_config_src }}"
+        dest: "{{ chuspapulse_config_dir }}/pulso.toml"
+        owner: root
+        group: "{{ chuspapulse_group }}"
+        mode: "0640"
+        force: false
+      notify: reload chuspapulse
+
+    - name: Instalar unidad systemd
+      ansible.builtin.copy:
+        src: "{{ chuspapulse_unit_src }}"
+        dest: /etc/systemd/system/chuspapulse.service
+        owner: root
+        group: root
+        mode: "0644"
+      notify: restart chuspapulse
+
+    - name: Habilitar e iniciar servicio ChuspaPulse
+      ansible.builtin.systemd:
+        name: chuspapulse
+        daemon_reload: true
+        enabled: true
+        state: started
+
+    - name: Aplicar cambios pendientes antes de verificar
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verificar estado de salud de ChuspaPulse
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/health
+        method: GET
+        status_code: 200
+      register: chuspapulse_health
+      retries: 10
+      delay: 3
+      until: chuspapulse_health.status == 200
+
+  handlers:
+    - name: reload chuspapulse
+      ansible.builtin.systemd:
+        name: chuspapulse
+        daemon_reload: true
+        state: reloaded
+
+    - name: restart chuspapulse
+      ansible.builtin.systemd:
+        name: chuspapulse
+        daemon_reload: true
+        state: restarted

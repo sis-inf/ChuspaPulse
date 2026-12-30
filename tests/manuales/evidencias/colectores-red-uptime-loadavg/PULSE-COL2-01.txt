@@ -1,0 +1,10 @@
+PULSE-COL2-01 · COL2
+`uptime.seconds` frente a `/proc/uptime`
+
+Pasos del plan en un directorio temporal
+j > o.json; U=$(valor uptime.seconds o.json); P=$(cut -d' ' -f1 /proc/uptime)
+echo "json=$U proc=$P"; cerca "$P" "$U" 2
+
+Salida
+json=467.0 proc=467.66
+OK dif=0.66

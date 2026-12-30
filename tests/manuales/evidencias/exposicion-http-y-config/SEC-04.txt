@@ -1,0 +1,23 @@
+### PULSE-SEC-04 - Fri Dec 11 14:27:04 UTC 2026
+--- paso 3: tablas antes
+alerts     snapshots
+--- paso 4: desde=1 OR 1=1
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+400
+--- paso 5: desde=' OR '1'='1
+{"error":"parametro invalido: desde debe ser un entero mayor o igual a 0"}
+400
+--- paso 6: hasta=0;DROP TABLE metricas;--
+{"error":"parametro invalido: hasta debe ser 0 o un entero mayor o igual a desde"}
+400
+--- paso 7: limite=10 UNION SELECT 1
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 10000"}
+400
+--- paso 8: tablas despues + diff
+alerts     snapshots
+diff=0
+--- paso 9: integrity_check
+ok
+--- paso 10: servidor vivo
+vivo
+--- paso 11: deteniendo servidor

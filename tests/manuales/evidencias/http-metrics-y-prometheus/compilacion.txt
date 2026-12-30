@@ -1,0 +1,11 @@
+=== Ubuntu 26.04, g++ 15: errores (build1.log) ===
+/home/aron/pulse-dev/build/_deps/sqlitecpp-src/include/SQLiteCpp/Statement.h:132:39: error: ‘uint32_t’ does not name a type
+/home/aron/pulse-dev/build/_deps/sqlitecpp-src/include/SQLiteCpp/Statement.h:132:10: error: ‘void SQLite::Statement::bind(int, int)’ cannot be overloaded with ‘void SQLite::Statement::bind(int, int32_t)’
+/home/aron/pulse-dev/build/_deps/sqlitecpp-src/include/SQLiteCpp/Statement.h:198:41: error: ‘uint32_t’ does not name a type
+/home/aron/pulse-dev/build/_deps/sqlitecpp-src/include/SQLiteCpp/Statement.h:198:10: error: ‘void SQLite::Statement::bind(const char*, int)’ cannot be overloaded with ‘void SQLite::Statement::bind(const char*, int32_t)’
+/home/aron/pulse-dev/build/_deps/sqlitecpp-src/include/SQLiteCpp/Statement.h:295:47: error: ‘uint32_t’ does not name a type
+
+=== Ubuntu 22.04, g++ 11.4: final de la compilacion (build-22.log) ===
+[ 98%] Building CXX object src/CMakeFiles/chuspapulse.dir/collectors/network/network_io.cpp.o
+[100%] Linking CXX executable ../bin/chuspapulse
+[100%] Built target chuspapulse

@@ -1,0 +1,21 @@
+=== LIMITE 0 ===
+HTTP/1.1 400 Bad Request
+Content-Length: 72
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"}
+=== LIMITE 1001 ===
+HTTP/1.1 400 Bad Request
+Content-Length: 72
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"}
+=== LIMITE ABC ===
+HTTP/1.1 400 Bad Request
+Content-Length: 72
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametro invalido: limite debe ser un entero entre 1 y 1000"}

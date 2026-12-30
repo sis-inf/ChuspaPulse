@@ -1,0 +1,3 @@
+# HELP chuspapulse_test_history Metrica de chuspapulse: test.history.
+# TYPE chuspapulse_test_history gauge
+chuspapulse_test_history 20

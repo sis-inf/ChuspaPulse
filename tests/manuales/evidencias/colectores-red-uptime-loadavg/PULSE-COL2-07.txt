@@ -1,0 +1,17 @@
+PULSE-COL2-07 · COL2
+`net.rx` y `net.tx` frente a `/proc/net/dev` (sin `lo`)
+
+Pasos del plan en un directorio temporal
+j > o.json; read pr pt < <(pn); echo "proc rx=$pr tx=$pt"
+cerca $(valor net.rx o.json) $pr 1048576; cerca $(valor net.tx o.json) $pt 1048576
+grep -o '"nombre":"net\.[rt]x"[^}]*' o.json
+
+Salida
+proc rx=676158166 tx=5542606
+FALLA dif=675109590
+FALLA dif=4494030
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+proc rx=676621685 tx=5921034
+OK dif=0
+OK dif=0

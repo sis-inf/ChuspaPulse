@@ -1,0 +1,6 @@
+# SIG-07 detalle: 50 peticiones concurrentes, esperando su fin ANTES de la señal 2026-12-11T15:52:25-04:00
+LISTEN 0      5             0.0.0.0:8080      0.0.0.0:*   
+Códigos HTTP (sin señal de por medio):
+     50 200
+EXIT_CODE=0
+ok

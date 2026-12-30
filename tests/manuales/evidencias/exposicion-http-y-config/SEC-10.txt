@@ -1,0 +1,10 @@
+### PULSE-SEC-10 - Fri Dec 11 14:36:40 UTC 2026
+--- paso 2: IP de la interfaz
+172.30.133.103
+--- paso 4: ss
+LISTEN 0      5           127.0.0.1:18080      0.0.0.0:*   
+--- paso 5: curl por 127.0.0.1
+200
+--- paso 6: curl por la IP de la interfaz
+curl=7
+--- paso 7: deteniendo servidor

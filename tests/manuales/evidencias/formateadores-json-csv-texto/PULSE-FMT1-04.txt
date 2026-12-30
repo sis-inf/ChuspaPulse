@@ -1,0 +1,6 @@
+===== PULSE-FMT1-04 =====
+1: 8 columnas
+2: 8 columnas
+Validacion de la fila:
+1796999873,0.00,4812.12,7824.58,36.16,344.23,552806.57,36199.55
+Codigo grep: 0

@@ -1,0 +1,15 @@
+PULSE-REG-13 · REG
+disponibilidad de `/health` y `/ready`
+
+Pasos del plan en un directorio temporal
+arrancar
+curl -s -D h.txt "$BASE/health"; echo; head -1 h.txt; grep -i '^content-type' h.txt
+curl -s -w '\n%{http_code}\n' "$BASE/ready"
+detener
+
+Salida
+{"status":"ok","uptime_seconds":4,"version":"0.1.0","hostname":"[equipo]"}
+HTTP/1.1 200 OK
+Content-Type: application/json
+{"status":"ready","componentes":{"storage":true,"sampler":true}}
+200

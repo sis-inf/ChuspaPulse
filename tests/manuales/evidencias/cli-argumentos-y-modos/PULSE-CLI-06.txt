@@ -1,0 +1,17 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --once --format prometheus > out.txt 2> err.txt; echo "exit=$?"
+exit=0
+$ grep -c '^# HELP ' out.txt; grep -c '^# TYPE ' out.txt
+17
+17
+$ grep -E '^chuspapulse_(cpu|memory|disk)' out.txt
+chuspapulse_cpu_usage 0
+chuspapulse_cpu_cores 8
+chuspapulse_memory_total 3946483712
+chuspapulse_memory_used 478056448
+chuspapulse_memory_available 3468427264
+chuspapulse_disk_total 1081101176832
+chuspapulse_disk_used 59944374272
+chuspapulse_disk_free 1021156802560
+$ grep -E '^chuspapulse_' out.txt | grep -v -E ' [-+]?[0-9.]+([eE][-+]?[0-9]+)?( [0-9]+)?$' | wc -l
+0

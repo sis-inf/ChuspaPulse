@@ -1,0 +1,19 @@
+$ cd "$(mktemp -d)"
+$ for a in --foo -x extra --ONCE -once --format=json --interval=1000; do "$BIN" "$a" > out.txt 2> err.txt; echo "[$a] exit=$?"; cat err.txt; done
+[--foo] exit=1
+Error: argumento desconocido -> --foo
+[-x] exit=1
+Error: argumento desconocido -> -x
+[extra] exit=1
+Error: argumento desconocido -> extra
+[--ONCE] exit=1
+Error: argumento desconocido -> --ONCE
+[-once] exit=1
+Error: argumento desconocido -> -once
+[--format=json] exit=1
+Error: argumento desconocido -> --format=json
+[--interval=1000] exit=1
+Error: argumento desconocido -> --interval=1000
+$ ls -A
+err.txt
+out.txt

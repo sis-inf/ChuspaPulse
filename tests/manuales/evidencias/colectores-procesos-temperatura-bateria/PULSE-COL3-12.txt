@@ -1,0 +1,16 @@
+PULSE-COL3-12 · COL3
+ausencia limpia de batería
+
+Pasos del plan en un directorio temporal
+env BIN="$BIN" unshare -Urm sh -c 'mount -t tmpfs tmpfs /sys/class/power_supply && "$BIN" --once --format json > once.json 2> once.err; echo "exit=$?"'
+grep -c 'bateria\.' once.json
+grep -c -E ':(null|NaN|nan|inf)' once.json
+grep -h 'bateria_collector' once.json once.err
+grep -c 'procesos.total' once.json
+
+Salida
+exit=0
+0
+0
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+1

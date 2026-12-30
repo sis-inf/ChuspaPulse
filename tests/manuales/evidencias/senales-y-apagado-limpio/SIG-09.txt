@@ -1,0 +1,15 @@
+# SIG-09 2026-12-11T15:07:00-04:00
+-bash: kill: SIGNOEXISTE: invalid signal specification
+codigo de kill=1
+proceso sigue vivo (PID 2476)
+/health HTTP 200
+EXIT_CODE (limpieza)=0
+--- log (sin ruido de colectores) ---
+[2026-12-11 15:07:00] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 15:07:00] [INFO] Puerto: 8080
+[2026-12-11 15:07:00] [INFO] Base de datos: test_signals.db
+[2026-12-11 15:07:00] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 15:07:00] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-11 15:07:00] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 15:07:03] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 15:07:03] [INFO] chuspapulse detenido correctamente.

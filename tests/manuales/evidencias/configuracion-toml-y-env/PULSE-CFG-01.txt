@@ -1,0 +1,43 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ "$BIN" --config "$PWD/cfg.toml" > server.log 2>&1 & echo $! > pid; sleep 3
+
+# Paso 3
+$ curl -sS "$BASE/config"; echo
+{"interval_ms":2000,"http_port":18080,"log_level":"debug","output_format":"csv","version":"0.1.0"}
+
+# Paso 4
+$ grep -E 'Puerto:|Base de datos:|Umbrales:|Intervalo de muestreo:|escuchando en' server.log
+[2026-12-25 19:47:31] [INFO] Puerto: 18080
+[2026-12-25 19:47:31] [INFO] Base de datos: cfg-prueba.db
+[2026-12-25 19:47:31] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=75.000000%, Disco=95.000000%
+[2026-12-25 19:47:31] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:47:31] [INFO] Servidor HTTP escuchando en 127.0.0.1:18080
+
+# Paso 5
+$ ls cfg-prueba.db chuspapulse.db 2>&1; sqlite3 cfg-prueba.db '.tables'
+ls: no se puede acceder a 'chuspapulse.db': No existe el archivo o el directorio
+cfg-prueba.db
+alerts     snapshots
+
+# Paso 6
+$ "$BIN" --config "$PWD/cfg.toml" --once 2>/dev/null | head -3
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1798242454,0.00,3040.69,15601.29,179.02,233.18,164357.92,10916.82
+
+# Paso 7
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+
+--- server.log ---
+[2026-12-25 19:47:31] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:47:31] [INFO] Puerto: 18080
+[2026-12-25 19:47:31] [INFO] Base de datos: cfg-prueba.db
+[2026-12-25 19:47:31] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=75.000000%, Disco=95.000000%
+[2026-12-25 19:47:31] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:47:31] [INFO] Servidor HTTP escuchando en 127.0.0.1:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:47:34] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:47:34] [INFO] chuspapulse detenido correctamente.

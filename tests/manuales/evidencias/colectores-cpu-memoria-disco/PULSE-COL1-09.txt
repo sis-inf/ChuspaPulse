@@ -1,0 +1,56 @@
+PULSE-COL1-09 · COL1
+el disco reportado es `/` y no un disco virtual
+
+Pasos del plan en un directorio temporal
+findmnt -rn -t tmpfs,devtmpfs,overlay,squashfs -o TARGET,FSTYPE | head -20; lsblk -rn -o NAME,TYPE 2>/dev/null | grep -w loop | head
+"$BIN" --once --format json > once.json 2>/dev/null; grep -o '"nombre":"disk[^"]*"' once.json | sort | uniq -c
+"$BIN" --once --format prometheus 2>/dev/null | grep -i 'disk'
+echo "json_total=$(valor disk.total once.json)"; df -B1 --output=target,size / /dev/shm
+
+Salida
+/dev devtmpfs
+/dev/shm tmpfs
+/run tmpfs
+/run/lock tmpfs
+/run/qemu tmpfs
+/run/user/1001 tmpfs
+/snap/bare/5 squashfs
+/snap/code/274 squashfs
+/snap/core20/2922 squashfs
+/snap/code/287 squashfs
+/snap/core20/3015 squashfs
+/snap/core22/2411 squashfs
+/snap/core22/2955 squashfs
+/snap/core24/2322 squashfs
+/snap/gnome-42-2204/247 squashfs
+/snap/gnome-42-2204/263 squashfs
+/snap/gtk-common-themes/1535 squashfs
+/snap/snapd/28254 squashfs
+/snap/snapd/28332 squashfs
+/snap/tidal-hifi/21 squashfs
+loop0 loop
+loop1 loop
+loop2 loop
+loop3 loop
+loop4 loop
+loop5 loop
+loop6 loop
+loop7 loop
+loop8 loop
+loop9 loop
+      1 "nombre":"disk.free"
+      1 "nombre":"disk.total"
+      1 "nombre":"disk.used"
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 250375106560
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 160166113280
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 90208993280
+json_total=250375106560.0
+Mounted on    1B-blocks
+/          250375106560
+/dev/shm     8034476032

@@ -1,0 +1,17 @@
+$ curl -sS "$BASE_URL/config"
+{"interval_ms":10000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+[código de salida: 0]
+
+$ curl -sS -i -X DELETE "$BASE_URL/config"
+HTTP/1.1 404 Not Found
+Content-Length: 0
+Keep-Alive: timeout=5, max=5
+
+
+[código de salida: 0]
+
+$ curl -sS "$BASE_URL/config"
+{"interval_ms":10000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+[código de salida: 0]
+
+--- Consola del servidor ---

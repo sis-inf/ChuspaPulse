@@ -1,5 +1,8 @@
 #pragma once
 
+// Va antes de SQLiteCpp: su cabecera usa uint32_t y GCC 15 ya no incluye
+// <cstdint> de forma transitiva.
+#include <cstdint>
 #include <SQLiteCpp/Database.h>
 
 namespace chuspapulse::storage {

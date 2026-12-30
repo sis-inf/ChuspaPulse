@@ -1,0 +1,13 @@
+===== PULSE-FMT1-13 =====
+===== FORMATO: JSON =====
+Error: formato no soportado: JSON
+Formatos validos: json, csv, prometheus, text
+Codigo CLI: 1
+===== FORMATO: Csv =====
+Error: formato no soportado: Csv
+Formatos validos: json, csv, prometheus, text
+Codigo CLI: 1
+===== FORMATO: texto =====
+Error: formato no soportado: texto
+Formatos validos: json, csv, prometheus, text
+Codigo CLI: 1

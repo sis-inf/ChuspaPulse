@@ -1,0 +1,10 @@
+# Paso 1
+$ cd "$(mktemp -d)"; ls /tmp/no-existe-cfg.toml
+ls: no se puede acceder a '/tmp/no-existe-cfg.toml': No existe el archivo o el directorio
+
+# Paso 2
+$ "$BIN" --config /tmp/no-existe-cfg.toml --once --format json > out.txt 2> err.txt; echo "exit=$?"; cat err.txt; wc -c < out.txt
+exit=1
+Error: el archivo de configuracion no existe: /tmp/no-existe-cfg.toml
+0
+

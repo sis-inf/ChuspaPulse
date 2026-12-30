@@ -1,0 +1,19 @@
+PULSE-COL1-11 · COL1
+`--metrics` con valores inválidos
+
+Pasos del plan en un directorio temporal
+for v in gpu 'cpu,' '' 'cpu,,ram'; do "$BIN" --once --format json --metrics "$v" > out.txt 2> err.txt; e=$?; echo "[$v] exit=$e metricas_en_stdout=$(grep -c '"nombre":"' out.txt)"; cat err.txt; done
+
+Salida
+[gpu] exit=1 metricas_en_stdout=0
+Error: metricas desconocidas: gpu
+Metricas validas: cpu, ram, disk
+[cpu,] exit=1 metricas_en_stdout=0
+Error: metricas desconocidas: ""
+Metricas validas: cpu, ram, disk
+[] exit=1 metricas_en_stdout=0
+Error: la lista de --metrics esta vacia
+Metricas validas: cpu, ram, disk
+[cpu,,ram] exit=1 metricas_en_stdout=0
+Error: metricas desconocidas: ""
+Metricas validas: cpu, ram, disk

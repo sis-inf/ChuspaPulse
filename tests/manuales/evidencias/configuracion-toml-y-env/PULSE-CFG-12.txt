@@ -1,0 +1,29 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ CHUSPAPULSE_PORT=abc "$BIN" --config "$PWD/cfg.toml" --once --format json > out.txt 2> err.txt; echo "exit=$?"; grep -c '"nombre":' out.txt
+exit=0
+1
+
+# Paso 3
+$ CHUSPAPULSE_PORT=abc "$BIN" --config "$PWD/cfg.toml" > server.log 2>&1 & echo $! > pid; sleep 3
+
+# Paso 4
+$ curl -sS "$BASE/config"; echo
+{"interval_ms":2000,"http_port":18080,"log_level":"debug","output_format":"csv","version":"0.1.0"}
+
+# Paso 5
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+
+--- server.log ---
+[2026-12-25 19:47:42] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:47:42] [INFO] Puerto: 18080
+[2026-12-25 19:47:42] [INFO] Base de datos: cfg-prueba.db
+[2026-12-25 19:47:42] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=75.000000%, Disco=95.000000%
+[2026-12-25 19:47:42] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:47:42] [INFO] Servidor HTTP escuchando en 127.0.0.1:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:47:45] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:47:45] [INFO] chuspapulse detenido correctamente.

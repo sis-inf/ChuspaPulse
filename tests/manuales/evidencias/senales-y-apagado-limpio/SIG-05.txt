@@ -1,0 +1,21 @@
+# SIG-05 2026-12-11T14:55:55-04:00
+PID antes=2200
+{"interval_ms":1000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+intervalo_segundos = 2
+PID despues=2200
+mismo proceso sigue vivo
+/health HTTP 200
+--- /config despues ---
+{"interval_ms":2000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+EXIT_CODE=0
+--- log (solo lineas de recarga y apagado) ---
+[2026-12-11 14:55:55] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 14:55:55] [INFO] Puerto: 8080
+[2026-12-11 14:55:55] [INFO] Base de datos: test_signals.db
+[2026-12-11 14:55:56] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 14:55:56] [INFO] Intervalo de muestreo: 1000 ms
+[2026-12-11 14:55:56] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 14:55:59] [INFO] SIGHUP recibido: recargando configuracion desde ./pulso.toml
+[2026-12-11 14:55:59] [WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: sampler.intervalo_segundos
+[2026-12-11 14:56:02] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 14:56:02] [INFO] chuspapulse detenido correctamente.

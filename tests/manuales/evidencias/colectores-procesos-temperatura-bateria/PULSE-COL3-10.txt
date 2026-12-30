@@ -1,0 +1,16 @@
+PULSE-COL3-10 · COL3
+lectura de temperatura cuando existe `thermal_zone0`
+
+Pasos del plan en un directorio temporal
+test -r /sys/class/thermal/thermal_zone0/temp && cat /sys/class/thermal/thermal_zone0/temp || echo "no existe"
+RAW=$(cat /sys/class/thermal/thermal_zone0/temp); "$BIN" --once --format json > once.json 2>/dev/null; C=$(valor temperatura.cpu once.json); echo "raw=$RAW json=$C"
+awk -v r="$RAW" -v c="$C" 'BEGIN {d=r/1000-c; if (d<0) d=-d; print "dif=" d, (d<=5 && c>=0 && c<=150 ? "OK" : "FUERA")}'
+grep -o '{[^{}]*"nombre":"temperatura.cpu"[^{}]*}' once.json
+"$BIN" --once --format prometheus 2>/dev/null | grep '^chuspapulse_temperatura_cpu '
+
+Salida
+89000
+raw=89000 json=89.0
+dif=0 OK
+{"nombre":"temperatura.cpu","timestamp":1798261408,"unidad":"celsius","valor":89.0}
+chuspapulse_temperatura_cpu 89

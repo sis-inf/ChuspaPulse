@@ -1,0 +1,35 @@
+### PULSE-SEC-12 - Fri Dec 11 14:40:23 UTC 2026
+host='999.999.999.999'
+ss=1
+[2026-12-11 10:40:23] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:40:23] [INFO] Puerto: 18080
+[2026-12-11 10:40:23] [INFO] Base de datos: chuspapulse.db
+[2026-12-11 10:40:23] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 10:40:23] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-11 10:40:23] [INFO] Servidor HTTP escuchando en 999.999.999.999:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:40:23] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+host='127.0.0.1;touch pwned'
+ss=1
+[2026-12-11 10:40:27] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:40:27] [INFO] Puerto: 18080
+[2026-12-11 10:40:27] [INFO] Base de datos: chuspapulse.db
+[2026-12-11 10:40:27] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 10:40:27] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-11 10:40:27] [INFO] Servidor HTTP escuchando en 127.0.0.1;touch pwned:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:40:27] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+host=''
+LISTEN 0      5               [::1]:18080         [::]:*   
+ss=0
+[2026-12-11 10:40:31] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:40:31] [INFO] Puerto: 18080
+[2026-12-11 10:40:31] [INFO] Base de datos: chuspapulse.db
+[2026-12-11 10:40:31] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 10:40:31] [INFO] Intervalo de muestreo: 10000 ms
+[2026-12-11 10:40:31] [INFO] Servidor HTTP escuchando en :18080[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+
+[2026-12-11 10:40:31] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+--- paso 3: existe pwned?
+ls: cannot access 'pwned': No such file or directory
+ls=2

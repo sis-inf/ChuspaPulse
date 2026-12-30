@@ -1,0 +1,16 @@
+### PULSE-SEC-01 - Fri Dec 11 14:16:57 UTC 2026
+--- paso 3: curl -s -i /config
+HTTP/1.1 200 OK
+Content-Length: 99
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"interval_ms":10000,"http_port":18080,"log_level":"info","output_format":"json","version":"0.1.0"}
+--- paso 4: claves del JSON
+"interval_ms":
+"http_port":
+"log_level":
+"output_format":
+"version":
+--- paso 5: busqueda de datos sensibles
+grep=1

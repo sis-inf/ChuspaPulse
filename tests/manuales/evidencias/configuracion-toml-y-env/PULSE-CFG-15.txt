@@ -1,0 +1,49 @@
+# Paso 1
+$ cd "$(mktemp -d)"; cp "$INS/valido.toml" cfg.toml
+
+# Paso 2
+$ "$BIN" --config "$PWD/cfg.toml" > server.log 2>&1 & echo $! > pid; sleep 3
+
+# Paso 3
+$ sed -i 's/^intervalo_segundos = 2/intervalo_segundos = 5/; s/^nivel_log = "debug"/nivel_log = "info"/; s/^puerto = 18080/puerto = 18083/' cfg.toml; grep -E '^(intervalo_segundos|nivel_log|puerto)' cfg.toml
+nivel_log = "info"
+puerto = 18083
+intervalo_segundos = 5
+
+# Paso 4
+$ kill -HUP "$(cat pid)"; sleep 1
+
+# Paso 5
+$ grep -E 'SIGHUP recibido|Configuracion recargada|No se pudo recargar' server.log
+[2026-12-25 19:47:48] [INFO] SIGHUP recibido: recargando configuracion desde <tmp>/cfg.toml
+[2026-12-25 19:47:48] [WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: servidor.puerto, nivel_log
+
+# Paso 6
+$ curl -sS "$BASE/config"; echo
+{"interval_ms":5000,"http_port":18083,"log_level":"info","output_format":"csv","version":"0.1.0"}
+
+# Paso 7
+$ curl -s -o /dev/null -w 'puerto_18083=%{http_code}\n' http://127.0.0.1:18083/config
+puerto_18083=000
+
+# Paso 8
+$ kill -0 "$(cat pid)" && echo VIVO || echo MUERTO
+VIVO
+
+# Paso 9
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done
+
+--- server.log ---
+[2026-12-25 19:47:45] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:47:45] [INFO] Puerto: 18080
+[2026-12-25 19:47:45] [INFO] Base de datos: cfg-prueba.db
+[2026-12-25 19:47:45] [INFO] GestorAlertas activo -> Umbrales: CPU=70.000000%, RAM=75.000000%, Disco=95.000000%
+[2026-12-25 19:47:45] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:47:45] [INFO] Servidor HTTP escuchando en 127.0.0.1:18080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:47:48] [INFO] SIGHUP recibido: recargando configuracion desde <tmp>/cfg.toml
+[2026-12-25 19:47:48] [INFO] Intervalo de muestreo actualizado sin reiniciar: 2000 ms -> 5000 ms
+[2026-12-25 19:47:48] [WARN] Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: servidor.puerto, nivel_log
+[2026-12-25 19:47:50] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-25 19:47:50] [INFO] chuspapulse detenido correctamente.

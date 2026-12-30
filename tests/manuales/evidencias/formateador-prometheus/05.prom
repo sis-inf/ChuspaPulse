@@ -1,0 +1,15 @@
+# HELP chuspapulse_test_zero Metrica de chuspapulse: test.zero.
+# TYPE chuspapulse_test_zero gauge
+chuspapulse_test_zero 0
+
+# HELP chuspapulse_test_negative Metrica de chuspapulse: test.negative.
+# TYPE chuspapulse_test_negative gauge
+chuspapulse_test_negative -12.5
+
+# HELP chuspapulse_test_decimal Metrica de chuspapulse: test.decimal.
+# TYPE chuspapulse_test_decimal gauge
+chuspapulse_test_decimal 3.125
+
+# HELP chuspapulse_test_large Metrica de chuspapulse: test.large.
+# TYPE chuspapulse_test_large gauge
+chuspapulse_test_large 1000000000

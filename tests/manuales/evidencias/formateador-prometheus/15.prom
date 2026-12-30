@@ -1,0 +1,7 @@
+# HELP chuspapulse_test_precision Metrica de chuspapulse: test.precision.
+# TYPE chuspapulse_test_precision gauge
+chuspapulse_test_precision 1.23456789012346
+
+# HELP chuspapulse_test_small Metrica de chuspapulse: test.small.
+# TYPE chuspapulse_test_small gauge
+chuspapulse_test_small 1.23456789012346e-07

@@ -1,0 +1,67 @@
+# HELP chuspapulse_cpu_usage Porcentaje de uso de CPU.
+# TYPE chuspapulse_cpu_usage gauge
+chuspapulse_cpu_usage 0
+
+# HELP chuspapulse_cpu_cores Cantidad de nucleos de CPU.
+# TYPE chuspapulse_cpu_cores gauge
+chuspapulse_cpu_cores 8
+
+# HELP chuspapulse_memory_total Memoria RAM total en bytes.
+# TYPE chuspapulse_memory_total gauge
+chuspapulse_memory_total 3948580864
+
+# HELP chuspapulse_memory_used Memoria RAM utilizada en bytes.
+# TYPE chuspapulse_memory_used gauge
+chuspapulse_memory_used 1118158848
+
+# HELP chuspapulse_memory_available Metrica de chuspapulse: memory.available.
+# TYPE chuspapulse_memory_available gauge
+chuspapulse_memory_available 2830422016
+
+# HELP chuspapulse_disk_total Espacio total de disco en bytes.
+# TYPE chuspapulse_disk_total gauge
+chuspapulse_disk_total 1081101176832
+
+# HELP chuspapulse_disk_used Espacio de disco utilizado en bytes.
+# TYPE chuspapulse_disk_used gauge
+chuspapulse_disk_used 57740509184
+
+# HELP chuspapulse_disk_free Espacio libre de disco en bytes.
+# TYPE chuspapulse_disk_free gauge
+chuspapulse_disk_free 1023360667648
+
+# HELP chuspapulse_network_rx_bytes Bytes totales recibidos por la red (contador acumulado).
+# TYPE chuspapulse_network_rx_bytes counter
+chuspapulse_network_rx_bytes 893465219
+
+# HELP chuspapulse_network_tx_bytes Bytes totales transmitidos por la red (contador acumulado).
+# TYPE chuspapulse_network_tx_bytes counter
+chuspapulse_network_tx_bytes 5497829
+
+# HELP chuspapulse_procesos_running Numero de procesos en ejecucion.
+# TYPE chuspapulse_procesos_running gauge
+chuspapulse_procesos_running 3
+
+# HELP chuspapulse_procesos_blocked Numero de procesos bloqueados.
+# TYPE chuspapulse_procesos_blocked gauge
+chuspapulse_procesos_blocked 0
+
+# HELP chuspapulse_procesos_total Numero total de procesos del sistema.
+# TYPE chuspapulse_procesos_total gauge
+chuspapulse_procesos_total 222
+
+# HELP chuspapulse_loadavg_1 Carga media del sistema en el ultimo minuto.
+# TYPE chuspapulse_loadavg_1 gauge
+chuspapulse_loadavg_1 7.36999988555908
+
+# HELP chuspapulse_loadavg_5 Carga media del sistema en los ultimos 5 minutos.
+# TYPE chuspapulse_loadavg_5 gauge
+chuspapulse_loadavg_5 3.82999992370605
+
+# HELP chuspapulse_loadavg_15 Carga media del sistema en los ultimos 15 minutos.
+# TYPE chuspapulse_loadavg_15 gauge
+chuspapulse_loadavg_15 1.99000000953674
+
+# HELP chuspapulse_uptime_seconds Tiempo de actividad del sistema en segundos.
+# TYPE chuspapulse_uptime_seconds gauge
+chuspapulse_uptime_seconds 1066

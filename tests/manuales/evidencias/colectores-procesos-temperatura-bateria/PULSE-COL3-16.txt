@@ -1,0 +1,29 @@
+PULSE-COL3-16 · COL3
+ejecución del servicio durante 30 segundos con los tres colectores
+
+Pasos del plan en un directorio temporal
+arrancar
+sleep 30
+kill -0 "$(cat pid)" && echo vivo
+curl -s -o /dev/null -w '%{http_code}\n' "$BASE/health"
+grep -c 'Error en collector' server.log
+grep -c -i -E 'segmentation|terminate called|abort' server.log
+grep -h 'temp_collector\|bateria_collector' server.log | sort | uniq -c
+detener
+sqlite3 chuspapulse.db 'PRAGMA integrity_check; SELECT COUNT(*) FROM snapshots;'
+
+Salida
+vivo
+200
+0
+0
+ok
+35
+
+Control de 30 s totales (5 s iniciales y 25 s adicionales)
+vivo
+200
+0
+0
+ok
+30

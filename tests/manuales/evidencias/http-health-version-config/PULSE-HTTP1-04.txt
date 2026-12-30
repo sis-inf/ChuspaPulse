@@ -1,0 +1,41 @@
+$ grep -E '^(host|puerto|ruta_db|intervalo)' pulso.toml
+host = "127.0.0.1"
+puerto = 18080
+intervalo_segundos = 60
+ruta_db = "chuspapulse.db"
+
+[código de salida: 0]
+
+$ curl -sS -i "$BASE_URL/ready"
+HTTP/1.1 200 OK
+Content-Length: 64
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ready","componentes":{"storage":true,"sampler":true}}
+[código de salida: 0]
+
+$ sqlite3 chuspapulse.db "DROP TABLE snapshots;"
+
+[código de salida: 0]
+
+$ curl -sS -i "$BASE_URL/ready"
+HTTP/1.1 503 Service Unavailable
+Content-Length: 69
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"not_ready","componentes":{"storage":false,"sampler":true}}
+[código de salida: 0]
+
+$ curl -sS -i "$BASE_URL/health"
+HTTP/1.1 200 OK
+Content-Length: 90
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":3,"version":"0.1.0","hostname":"<hostname>"}
+[código de salida: 0]
+
+--- Consola del servidor ---
+[handler_health] Fallo en comprobacion 'storage': no such table: snapshots

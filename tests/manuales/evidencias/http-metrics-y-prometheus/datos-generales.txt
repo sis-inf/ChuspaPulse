@@ -1,0 +1,12 @@
+fecha: 2026-12-06T16:44:43-04:00
+usuario: aron
+so: Ubuntu 22.04.5 LTS | Linux DESKTOP-QC6DGSI 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+cmake: cmake version 3.22.1
+g++: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+curl: curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20
+sqlite3: 3.37.2 2022-01-06 13:25:41 872ba256cbf61d9290b571c0e6d82a20c224ca3ad82971edc46b29818d5dalt1
+binario: /home/aron/pulse-dev/build/bin/chuspapulse
+version: chuspapulse v0.1.0 (C++17) - 2026
+direccion: http://127.0.0.1:8080
+intervalo: 10 s (por defecto, sin archivo de configuracion en /tmp/tmp.FMfGXAjJIO)
+base de datos: /tmp/tmp.FMfGXAjJIO/chuspapulse.db

@@ -5,9 +5,11 @@ Todos los cambios importantes de este proyecto serán documentados en este archi
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/)
 y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
-## [v0.1.0] - 2026-08-30
+## [Unreleased]
 
 ### Añadido
+- fix(build): compilar el colector de red de Windows y enlazar iphlpapi (#2157)
+- fix(config): aplicar sampler.intervalo_segundos al recibir SIGHUP sin reiniciar el agente (#2154)
 - feat(collectors): normalizar metricas de carga promedio de 1 5 y 15 minutos en loadavg_collector (#1435)
 - fix(http): activar endpoint GET /config (#833)
 - fix(collectors): instanciar collectors de procesos, loadavg, uptime y temperatura (#825)
@@ -31,3 +33,6 @@ y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
 - Inicio del proyecto Pulso
 - Creación del repositorio
+
+### Corregido
+- fix(config): rechazar el host vacío del servidor durante la carga de configuración (#2147).

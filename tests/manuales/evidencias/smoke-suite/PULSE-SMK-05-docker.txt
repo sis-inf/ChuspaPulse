@@ -1,0 +1,19 @@
+$ consultar PULSE-SMK-05 /health 200
+HTTP/1.1 200 OK
+Content-Length: 78
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"status":"ok","uptime_seconds":0,"version":"0.1.0","hostname":"75dd61bd1ebd"}
+HTTP obtenido: 200; esperado: 200
+[código de salida: 0]
+
+$ python3 -m json.tool "$SMOKE_DIR/$MODO/PULSE-SMK-05.body"
+{
+    "status": "ok",
+    "uptime_seconds": 0,
+    "version": "0.1.0",
+    "hostname": "75dd61bd1ebd"
+}
+[código de salida: 0]
+

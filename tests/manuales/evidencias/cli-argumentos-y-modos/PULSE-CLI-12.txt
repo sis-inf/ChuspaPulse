@@ -1,0 +1,16 @@
+$ cd "$(mktemp -d)"
+$ for v in abc 1s -5 ' 500' 1.5 +500 ''; do "$BIN" --once --format json --interval "$v" > out.txt 2> err.txt; echo "[$v] exit=$?"; cat err.txt; done
+[abc] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: 'abc')
+[1s] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '1s')
+[-5] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '-5')
+[ 500] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: ' 500')
+[1.5] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '1.5')
+[+500] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '+500')
+[] exit=1
+Error: --interval debe ser un entero positivo en milisegundos (recibido: '')

@@ -1,0 +1,22 @@
+PULSE-COL3-15 · COL3
+límites del rango plausible de temperatura
+
+Pasos del plan en un directorio temporal
+test -e /sys/class/thermal/thermal_zone0/temp || echo "no existe"
+for v in 0 45678 150000 150001; do printf '%s\n' "$v" > fake-temp; echo "raw=$v"; env BIN="$BIN" unshare -Urm sh -c 'mount --bind "$PWD/fake-temp" /sys/class/thermal/thermal_zone0/temp && "$BIN" --once --format json > o.json 2> o.err; echo "exit=$?"'; echo "valor=$(valor temperatura.cpu o.json)"; done
+grep temp_collector o.err
+
+Salida
+raw=0
+exit=0
+valor=0.0
+raw=45678
+exit=0
+valor=45.678001403808594
+raw=150000
+exit=0
+valor=150.0
+raw=150001
+exit=0
+valor=
+[2026-12-26 01:03:29] [WARN] temp_collector: Temperatura fuera del rango plausible: 150.001007 C [/sys/class/thermal/thermal_zone0/temp]

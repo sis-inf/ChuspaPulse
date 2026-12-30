@@ -1,4 +1,5 @@
 #include "alerta_umbral.hpp"
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -40,6 +41,12 @@ AlertaUmbral::AlertaUmbral(const std::string& metrica, float umbral, char operad
             "'. Use '>' o '<'."
         );
     }
+
+    if (!std::isfinite(umbral_)) {
+        throw std::invalid_argument(
+            "Umbral no válido: debe ser un valor numérico finito."
+        );
+    }
 }
 
 double AlertaUmbral::valorActual(const chuspapulse::MetricSnapshot& snap) const {
@@ -52,11 +59,12 @@ double AlertaUmbral::valorActual(const chuspapulse::MetricSnapshot& snap) const 
 
 bool AlertaUmbral::evaluar(const chuspapulse::MetricSnapshot& snap) const {
     const double valor = valorActual(snap);
+    const double umbral = static_cast<double>(umbral_);
 
     if (operador_ == '>') {
-        return valor > static_cast<double>(umbral_);
+        return valor > umbral;
     } else {
-        return valor < static_cast<double>(umbral_);
+        return valor < umbral;
     }
 }
 

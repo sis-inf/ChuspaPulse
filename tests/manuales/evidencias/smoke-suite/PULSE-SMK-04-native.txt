@@ -1,0 +1,26 @@
+$ CHUSPAPULSE_SERVIDOR_HOST=127.0.0.1 CHUSPAPULSE_SERVIDOR_PUERTO=8080 CHUSPAPULSE_SAMPLER_INTERVALO_SEGUNDOS=2 CHUSPAPULSE_STORAGE_RUTA_DB="$SMOKE_DIR/native/chuspapulse.db" CHUSPAPULSE_NIVEL_LOG=info "$BIN" > "$SMOKE_DIR/native/daemon.log" 2>&1 & NATIVE_PID=$!
+[código de salida: 0]
+
+$ esperar_http
+[código de salida: 0]
+
+$ ss -ltn | grep ":8080 "
+LISTEN 0      5                                   127.0.0.1:8080       0.0.0.0:*          
+[código de salida: 0]
+
+$ kill -0 "$NATIVE_PID"
+[código de salida: 0]
+
+$ cat "$SMOKE_DIR/native/daemon.log"
+[2026-12-25 19:58:08] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-25 19:58:08] [INFO] Puerto: 8080
+[2026-12-25 19:58:08] [INFO] Base de datos: <smoke>/native/chuspapulse.db
+[2026-12-25 19:58:08] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-25 19:58:08] [INFO] Intervalo de muestreo: 2000 ms
+[2026-12-25 19:58:08] [INFO] Servidor HTTP escuchando en 127.0.0.1:8080
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[2026-12-25 19:58:08] [INFO] GET /metrics -> 200
+[código de salida: 0]
+

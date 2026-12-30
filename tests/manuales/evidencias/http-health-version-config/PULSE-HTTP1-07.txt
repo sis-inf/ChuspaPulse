@@ -1,0 +1,10 @@
+$ curl -sS -i "$BASE_URL/version?foo=1&bar=2"
+HTTP/1.1 400 Bad Request
+Content-Length: 36
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"error":"parametros no soportados"}
+[código de salida: 0]
+
+--- Consola del servidor ---

@@ -1,0 +1,19 @@
+# SIG-08 detalle: reproducibilidad 2026-12-11T15:08:05-04:00
+=== repeticion 1 ===
+EXIT_CODE=134
+[2026-12-11 15:08:05] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 15:08:08] [INFO] SIGHUP recibido: recargando configuracion desde ./pulso.toml
+chuspapulse: /home/magaly/build-pulse/_deps/tomlplusplus-src/include/toml++/impl/parser.inl:3037: bool toml::v3::impl::impl_ex::parser::parse_key(): Assertion `is_bare_key_character(*cp) || is_string_delimiter(*cp)' failed.
+=== repeticion 2 ===
+EXIT_CODE=134
+[2026-12-11 15:08:10] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 15:08:13] [INFO] SIGHUP recibido: recargando configuracion desde ./pulso.toml
+chuspapulse: /home/magaly/build-pulse/_deps/tomlplusplus-src/include/toml++/impl/parser.inl:3037: bool toml::v3::impl::impl_ex::parser::parse_key(): Assertion `is_bare_key_character(*cp) || is_string_delimiter(*cp)' failed.
+# SIG-08 detalle: build Release 2026-12-11T15:44:18-04:00
+proceso sigue vivo
+/health HTTP 200
+EXIT_CODE=0
+[2026-12-11 15:44:21] [INFO] SIGHUP recibido: recargando configuracion desde ./pulso.toml
+[2026-12-11 15:44:21] [ERROR] No se pudo recargar la configuracion: Error parseando './pulso.toml': Error while parsing key: expected bare key starting character or string delimiter, saw '['. Se conserva la configuracion activa.
+[2026-12-11 15:44:23] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 15:44:23] [INFO] chuspapulse detenido correctamente.

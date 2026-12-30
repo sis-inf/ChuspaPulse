@@ -1,27 +1,43 @@
 #pragma once
 
-#include <cstdint>
+// Cabecera de compatibilidad: la implementacion robusta de la lectura de
+// /proc/meminfo vive en ram_usage.hpp. Incluirla aqui garantiza que cualquier
+// consumidor de este header use la version con manejo de errores.
+#include "ram_usage.hpp"
+
+#include <exception>
+#include <iostream>
+#include <string>
 
 namespace chuspapulse::collectors::memory {
 
 /**
- * @brief Contiene la informacion de uso de memoria RAM del sistema.
+ * @brief Obtiene las metricas de RAM sin propagar excepciones.
+ *
+ * Envuelve getRamUsage() y, si la apertura o lectura de /proc/meminfo falla,
+ * registra un mensaje descriptivo en std::cerr y devuelve un RamInfo con los
+ * campos en cero. De este modo la recoleccion nunca aborta el proceso.
+ *
+ * @param path Ruta al archivo de informacion de memoria.
+ * @return RamInfo con los valores leidos, o ceros si la recoleccion falla.
  */
-struct RamInfo {
-    /** @brief Memoria total disponible en el sistema, expresada en bytes. */
-    uint64_t total;
-
-    /** @brief Memoria actualmente en uso, expresada en bytes. */
-    uint64_t used;
-
-    /** @brief Memoria disponible para ser utilizada, expresada en bytes. */
-    uint64_t available;
-};
-
-/**
- * @brief Obtiene las metricas actuales de uso de memoria RAM del sistema.
- * @return RamInfo con los valores de memoria total, usada y disponible.
- */
-RamInfo getRamUsage();
+inline RamInfo getRamUsageSeguro(
+    const std::string& path = "/proc/meminfo"
+) noexcept {
+    try {
+        return getRamUsage(path);
+    } catch (const std::exception& ex) {
+        try {
+            std::cerr << "[ram_usage] Fallo controlado al leer '"
+                      << path << "': " << ex.what() << "\n";
+        } catch (...) {
+            std::cerr << "[ram_usage] Fallo controlado al leer memoria RAM.\n";
+        }
+        return RamInfo{};
+    } catch (...) {
+        std::cerr << "[ram_usage] Error desconocido controlado al leer memoria RAM.\n";
+        return RamInfo{};
+    }
+}
 
 } // namespace chuspapulse::collectors::memory

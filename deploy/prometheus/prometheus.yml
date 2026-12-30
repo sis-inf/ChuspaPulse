@@ -1,0 +1,24 @@
+# Configuración base de scraping de Prometheus para ChuspaPulse.
+#
+# Uso:
+#   - Docker Compose: montar este archivo y alert-rules.yml en /etc/prometheus/
+#     (el servicio de ChuspaPulse debe llamarse `chuspapulse` y escuchar en el 8080).
+#   - Linux: prometheus --config.file=deploy/prometheus/prometheus.yml
+#     (sin contenedores, cambia el target por `localhost:8080`).
+#
+# `rule_files` se resuelve relativo a este archivo: alert-rules.yml debe estar
+# en el mismo directorio.
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alert-rules.yml
+
+scrape_configs:
+  - job_name: chuspapulse
+    metrics_path: /metrics/prometheus
+    static_configs:
+      - targets:
+          - chuspapulse:8080

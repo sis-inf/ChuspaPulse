@@ -1,0 +1,28 @@
+# SIG-03 2026-12-11T14:50:49-04:00
+Puerto 8080 con el servidor activo:
+LISTEN 0      5             0.0.0.0:8080      0.0.0.0:*   
+EXIT_CODE 1a ejecucion=0
+Puerto 8080 tras apagar:
+puerto 8080 libre
+--- reinicio inmediato ---
+HTTP 200
+EXIT_CODE 2a ejecucion=0
+--- errores de bind en el log del reinicio ---
+sin errores de bind
+--- log reinicio ---
+[2026-12-11 14:50:52] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 14:50:52] [INFO] Puerto: 8080
+[2026-12-11 14:50:52] [INFO] Base de datos: test_signals.db
+[2026-12-11 14:50:52] [INFO] GestorAlertas activo -> Umbrales: CPU=80.000000%, RAM=85.000000%, Disco=90.000000%
+[2026-12-11 14:50:52] [INFO] Intervalo de muestreo: 1000 ms
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:50:52] [INFO] Servidor HTTP escuchando en 0.0.0.0:8080
+[2026-12-11 14:50:52] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:50:53] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:50:54] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 14:50:55] [WARN] temp_collector: No se pudo abrir el archivo de temperatura [/sys/class/thermal/thermal_zone0/temp]
+[2026-12-11 14:50:55] [INFO] Senal recibida — iniciando shutdown...
+[2026-12-11 14:50:55] [INFO] chuspapulse detenido correctamente.

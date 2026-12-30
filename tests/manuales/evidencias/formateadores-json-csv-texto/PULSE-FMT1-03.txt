@@ -1,0 +1,13 @@
+===== PULSE-FMT1-03 =====
+[2026-12-11 10:37:53] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:37:53] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:37:53] [INFO] Modo once: completado. Saliendo con codigo 0.
+Codigo CLI: 0
+Cabecera:
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+Cantidad de lineas:
+2
+Contenido completo:
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1796999873,0.00,4812.12,7824.58,36.16,344.23,552806.57,36199.55

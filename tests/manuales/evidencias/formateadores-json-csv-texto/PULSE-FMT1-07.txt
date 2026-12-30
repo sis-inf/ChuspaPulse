@@ -1,0 +1,59 @@
+===== PULSE-FMT1-07 =====
+[2026-12-11 10:42:59] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:59] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:59] [INFO] Modo once: completado. Saliendo con codigo 0.
+[2026-12-11 10:42:59] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:59] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:59] [INFO] Modo once: completado. Saliendo con codigo 0.
+[2026-12-11 10:42:59] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-11 10:42:59] [INFO] Modo once: ejecutando coleccion unica...
+[bateria_collector] Fuente de bateria no disponible en '/sys/class/power_supply/BAT0'.
+[2026-12-11 10:42:59] [INFO] Modo once: completado. Saliendo con codigo 0.
+===== JSON =====
+{
+  "nombre": "cpu.usage",
+  "timestamp": 1797000179,
+  "unidad": "porcentaje",
+  "valor": 0.0
+}
+{
+  "nombre": "memory.total",
+  "timestamp": 1797000179,
+  "unidad": "bytes",
+  "valor": 8204664832.0
+}
+{
+  "nombre": "memory.used",
+  "timestamp": 1797000179,
+  "unidad": "bytes",
+  "valor": 5071044608.0
+}
+===== CSV =====
+timestamp,cpu_pct,ram_used_mb,ram_total_mb,disk_used_gb,disk_total_gb,net_rx_kb,net_tx_kb
+1797000179,0.00,4836.12,7824.58,36.16,344.23,553148.32,36709.27
+===== TEXTO =====
+2026-12-11T14:42:59Z
+  CPU       : 0.0     %
+  RAM       : 4.7 GB/7.6 GB     
+  Disco     : 36.2 GB/344.2 GB  
+  Red       : 540.2 MB/35.8 MB      
+===== COMPARACION CPU =====
+JSON: 0.0
+CSV: 0.0
+Texto: 0.0
+Diferencia maxima: 0.0
+Cumple tolerancia CPU: True
+===== COMPARACION RAM =====
+memory.used
+JSON convertido a MB: 4836.12
+CSV MB: 4836.12
+Diferencia porcentual: 0.0001
+Cumple tolerancia RAM: True
+memory.total
+JSON convertido a MB: 7824.58
+CSV MB: 7824.58
+Diferencia porcentual: 0.0
+Cumple tolerancia RAM: True
+RAM en texto: 4.7 GB/7.6 GB     

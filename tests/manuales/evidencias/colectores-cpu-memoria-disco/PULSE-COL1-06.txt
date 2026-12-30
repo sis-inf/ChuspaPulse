@@ -1,0 +1,12 @@
+PULSE-COL1-06 · COL1
+`disk.total`, `disk.free` y `disk.used` frente a `df -B1 /`
+
+Pasos del plan en un directorio temporal
+"$BIN" --once --format json > once.json 2>/dev/null; DT=$(valor disk.total once.json); DU=$(valor disk.used once.json); DF=$(valor disk.free once.json); echo "total=$DT used=$DU free=$DF"
+read S U A < <(df -B1 --output=size,used,avail / | tail -1); echo "df_size=$S df_used=$U df_avail=$A size_menos_avail=$((S-A))"
+awk -v dt="$DT" -v du="$DU" -v df="$DF" -v s="$S" -v u="$U" -v a="$A" 'BEGIN {lim=s*0.005; t=dt-s; if (t<0) t=-t; f=df-a; if (f<0) f=-f; x=du-(s-a); if (x<0) x=-x; print "total:", (t<=lim ? "OK" : "FUERA"), "free:", (f<=lim ? "OK" : "FUERA"), "used:", (x<=lim ? "OK" : "FUERA"), "used>=df_used:", (du>=u-lim ? "OK" : "FUERA")}'
+
+Salida
+total=250375106560.0 used=160163229696.0 free=90211876864.0
+df_size=250375106560 df_used=147370348544 df_avail=90211868672 size_menos_avail=160163237888
+total: OK free: OK used: OK used>=df_used: OK

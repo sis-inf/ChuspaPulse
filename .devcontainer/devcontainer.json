@@ -1,0 +1,17 @@
+{
+  "name": "ChuspaPulse C++17 (Ubuntu 22.04)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-22.04",
+  "remoteUser": "vscode",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake g++ clang libsqlite3-dev sqlite3 cppcheck valgrind curl && sudo rm -rf /var/lib/apt/lists/*",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools"
+      ],
+      "settings": {
+        "cmake.configureOnOpen": true
+      }
+    }
+  }
+}

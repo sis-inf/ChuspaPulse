@@ -1,0 +1,11 @@
+$ cd "$(mktemp -d)"
+$ "$BIN" --port 18081 > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+exit=1
+Error: argumento desconocido -> --port
+$ "$BIN" --once --port > out.txt 2> err.txt; echo "exit=$?"; cat err.txt
+exit=1
+Error: argumento desconocido -> --port
+$ CHUSPAPULSE_SERVIDOR_PUERTO=18081 "$BIN" > server.log 2>&1 & echo $! > pid; sleep 3
+$ curl -sS http://127.0.0.1:18081/config; echo
+{"interval_ms":10000,"http_port":18081,"log_level":"info","output_format":"json","version":"0.1.0"}
+$ kill "$(cat pid)"; while kill -0 "$(cat pid)" 2>/dev/null; do sleep 0.5; done

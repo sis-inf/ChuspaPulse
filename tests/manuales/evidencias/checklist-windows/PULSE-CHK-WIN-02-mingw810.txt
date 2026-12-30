@@ -1,0 +1,1558 @@
+﻿PS> cmake --build build-win --config Release
+[  2%] Building C object _deps/sqlitecpp-build/sqlite3/CMakeFiles/sqlite3.dir/sqlite3.c.obj
+[  4%] Linking C static library ..\..\..\lib\libsqlite3.a
+[  4%] Built target sqlite3
+[  6%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Backup.cpp.obj
+[  8%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Column.cpp.obj
+[ 10%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Database.cpp.obj
+[ 12%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Exception.cpp.obj
+[ 14%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Savepoint.cpp.obj
+[ 16%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Statement.cpp.obj
+[ 18%] Building CXX object _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp.dir/src/Transaction.cpp.obj
+[ 20%] Linking CXX static library ..\..\lib\libSQLiteCpp.a
+[ 20%] Built target SQLiteCpp
+C:\proyectos\ChuspaPulse\build-win\_deps\sqlitecpp-src\cpplint.py:882: SyntaxWarning: "\D" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\D"? A raw string is also an option.
+  "C:\Documents and Settings\..." or "/home/username/..." in them and thus
+C:\proyectos\ChuspaPulse\build-win\_deps\sqlitecpp-src\cpplint.py:2710: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  line = re.sub(r'operator(==|!=|<|<<|<=|>=|>>|>)\(', 'operator\(', line)
+C:\proyectos\ChuspaPulse\build-win\_deps\sqlitecpp-src\cpplint.py:2912: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  if (Search('for *\(.*[^:]:[^: ]', line) or
+C:\proyectos\ChuspaPulse\build-win\_deps\sqlitecpp-src\cpplint.py:2913: SyntaxWarning: "\(" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\("? A raw string is also an option.
+  Search('for *\(.*[^: ]:[^:]', line)):
+Traceback (most recent call last):
+  File "C:\proyectos\ChuspaPulse\build-win\_deps\sqlitecpp-src\cpplint.py", line 50, in <module>
+    import sre_compile
+ModuleNotFoundError: No module named 'sre_compile'. Did you mean: 'py_compile'?
+mingw32-make.exe[2]: *** [_deps\sqlitecpp-build\CMakeFiles\SQLiteCpp_cpplint.dir\build.make:69: _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp_cpplint] Error 1
+mingw32-make.exe[1]: *** [CMakeFiles\Makefile2:254: _deps/sqlitecpp-build/CMakeFiles/SQLiteCpp_cpplint.dir/all] Error 2
+mingw32-make.exe: *** [Makefile:135: all] Error 2
+exit=2
+PS> dir build-win\bin
+ El volumen de la unidad C no tiene etiqueta.
+ El número de serie del volumen es: 80C9-1828
+
+ Directorio de C:\proyectos\ChuspaPulse\build-win\bin
+
+24/12/2026  19:32    <DIR>          .
+24/12/2026  19:32    <DIR>          ..
+               0 archivos              0 bytes
+               2 dirs  74.135.638.016 bytes libres
+exit=0
+PS> cmake -B build-win -S . -DSQLITECPP_RUN_CPPLINT=OFF
+-- Using the multi-header code from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/
+CMake Warning (deprecated) at build-win/_deps/sqlitecpp-src/CMakeLists.txt:7 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Using c++ standard c++17
+-- CMake version: 4.5.2
+-- Project version: 3.3.1
+-- CMAKE_CXX_COMPILER 'C:/Program Files/CodeBlocks/MinGW/bin/c++.exe' 'GNU' '8.1.0'
+-- CMAKE_CXX_FLAGS                ' -Wall -Wextra -Wpedantic -Wswitch-enum -Wshadow -Wno-long-long'
+-- CMAKE_CXX_FLAGS_RELEASE        '-O3 -DNDEBUG'
+-- Compile sqlite3 from source in subdirectory
+-- SQLITECPP_RUN_CPPLINT OFF
+-- Could NOT find cppcheck
+-- SQLITECPP_RUN_DOXYGEN OFF
+-- SQLITECPP_BUILD_EXAMPLES OFF
+-- SQLITECPP_BUILD_TESTS OFF
+-- Configuring done (11.4s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/proyectos/ChuspaPulse/build-win
+exit=0
+PS> cmake --build build-win --config Release
+[  4%] Built target sqlite3
+[ 20%] Built target SQLiteCpp
+[ 22%] Building CXX object src/CMakeFiles/chuspapulse.dir/main.cpp.obj
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: In member function 'std::filesystem::__cxx11::path& std::filesystem::__cxx11::path::operator/=(const std::filesystem::__cxx11::path&)':
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:47: error: no match for 'operator!=' (operand types are 'std::filesystem::__cxx11::path' and 'std::filesystem::__cxx11::path')
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                               ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iosfwd:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/postypes.h:221:5: note: candidate: 'template<class _StateT> bool std::operator!=(const std::fpos<_StateT>&, const std::fpos<_StateT>&)'
+     operator!=(const fpos<_StateT>& __lhs, const fpos<_StateT>& __rhs)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/postypes.h:221:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::fpos<_StateT>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_algobase.h:64,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/char_traits.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_pair.h:456:5: note: candidate: 'template<class _T1, class _T2> constexpr bool std::operator!=(const std::pair<_T1, _T2>&, const std::pair<_T1, _T2>&)'
+     operator!=(const pair<_T1, _T2>& __x, const pair<_T1, _T2>& __y)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_pair.h:456:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::pair<_T1, _T2>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_algobase.h:67,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/char_traits.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:311:5: note: candidate: 'template<class _Iterator> constexpr bool std::operator!=(const std::reverse_iterator<_Iterator>&, const std::reverse_iterator<_Iterator>&)'
+     operator!=(const reverse_iterator<_Iterator>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:311:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::reverse_iterator<_Iterator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_algobase.h:67,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/char_traits.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:349:5: note: candidate: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator!=(const std::reverse_iterator<_Iterator>&, const std::reverse_iterator<_IteratorR>&)'
+     operator!=(const reverse_iterator<_IteratorL>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:349:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::reverse_iterator<_Iterator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_algobase.h:67,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/char_traits.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:1124:5: note: candidate: 'template<class _IteratorL, class _IteratorR> constexpr bool std::operator!=(const std::move_iterator<_IteratorL>&, const std::move_iterator<_IteratorR>&)'
+     operator!=(const move_iterator<_IteratorL>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:1124:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::move_iterator<_IteratorL>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_algobase.h:67,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/char_traits.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:1130:5: note: candidate: 'template<class _Iterator> constexpr bool std::operator!=(const std::move_iterator<_IteratorL>&, const std::move_iterator<_IteratorL>&)'
+     operator!=(const move_iterator<_Iterator>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_iterator.h:1130:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::move_iterator<_IteratorL>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/allocator.h:158:5: note: candidate: 'template<class _T1, class _T2> bool std::operator!=(const std::allocator<_CharT>&, const std::allocator<_T2>&)'
+     operator!=(const allocator<_T1>&, const allocator<_T2>&)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/allocator.h:158:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::allocator<_CharT>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/allocator.h:164:5: note: candidate: 'template<class _Tp> bool std::operator!=(const std::allocator<_CharT>&, const std::allocator<_CharT>&)'
+     operator!=(const allocator<_Tp>&, const allocator<_Tp>&)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/allocator.h:164:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::allocator<_CharT>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:48,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:454:5: note: candidate: 'template<class _CharT, class _Traits> constexpr bool std::operator!=(std::basic_string_view<_CharT, _Traits>, std::basic_string_view<_CharT, _Traits>)'
+     operator!=(basic_string_view<_CharT, _Traits> __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:454:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'std::basic_string_view<_CharT, _Traits>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:48,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:460:5: note: candidate: 'template<class _CharT, class _Traits> constexpr bool std::operator!=(std::basic_string_view<_CharT, _Traits>, std::__detail::__idt<std::basic_string_view<_CharT, _Traits> >)'
+     operator!=(basic_string_view<_CharT, _Traits> __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:460:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'std::basic_string_view<_CharT, _Traits>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:48,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:466:5: note: candidate: 'template<class _CharT, class _Traits> constexpr bool std::operator!=(std::__detail::__idt<std::basic_string_view<_CharT, _Traits> >, std::basic_string_view<_CharT, _Traits>)'
+     operator!=(__detail::__idt<basic_string_view<_CharT, _Traits>> __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string_view:466:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'std::basic_string_view<_CharT, _Traits>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6056:5: note: candidate: 'template<class _CharT, class _Traits, class _Alloc> bool std::operator!=(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&)'
+     operator!=(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6056:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6069:5: note: candidate: 'template<class _CharT, class _Traits, class _Alloc> bool std::operator!=(const _CharT*, const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&)'
+     operator!=(const _CharT* __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6069:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   mismatched types 'const _CharT*' and 'std::filesystem::__cxx11::path'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/string:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_classes.h:40,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:41,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6081:5: note: candidate: 'template<class _CharT, class _Traits, class _Alloc> bool std::operator!=(const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&, const _CharT*)'
+     operator!=(const basic_string<_CharT, _Traits, _Alloc>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_string.h:6081:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::basic_string<_CharT, _Traits, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/ios_base.h:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:42,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:319:3: note: candidate: 'bool std::operator!=(const std::error_code&, const std::error_code&)'
+   operator!=(const error_code& __lhs, const error_code& __rhs) noexcept
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:319:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'const std::error_code&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:323:3: note: candidate: 'bool std::operator!=(const std::error_code&, const std::error_condition&)'
+   operator!=(const error_code& __lhs, const error_condition& __rhs) noexcept
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:323:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'const std::error_code&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:327:3: note: candidate: 'bool std::operator!=(const std::error_condition&, const std::error_code&)'
+   operator!=(const error_condition& __lhs, const error_code& __rhs) noexcept
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:327:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'const std::error_condition&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:331:3: note: candidate: 'bool std::operator!=(const std::error_condition&, const std::error_condition&)'
+   operator!=(const error_condition& __lhs,
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/system_error:331:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'const std::error_condition&'
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/locale_facets.h:48,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/basic_ios.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ios:44,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/ostream:38,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iostream:39,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:1:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/streambuf_iterator.h:209:5: note: candidate: 'template<class _CharT, class _Traits> bool std::operator!=(const std::istreambuf_iterator<_CharT, _Traits>&, const std::istreambuf_iterator<_CharT, _Traits>&)'
+     operator!=(const istreambuf_iterator<_CharT, _Traits>& __a,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/streambuf_iterator.h:209:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::istreambuf_iterator<_CharT, _Traits>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/tuple:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:80,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/array:257:5: note: candidate: 'template<class _Tp, long long unsigned int _Nm> bool std::operator!=(const std::array<_Tp, _Nm>&, const std::array<_Tp, _Nm>&)'
+     operator!=(const array<_Tp, _Nm>& __one, const array<_Tp, _Nm>& __two)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/array:257:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::array<_Tp, _Nm>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:80,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/tuple:1439:5: note: candidate: 'template<class ... _TElements, class ... _UElements> constexpr bool std::operator!=(const std::tuple<_Tps ...>&, const std::tuple<_Elements ...>&)'
+     operator!=(const tuple<_TElements...>& __t,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/tuple:1439:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::tuple<_Tps ...>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:80,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:706:5: note: candidate: 'template<class _Tp, class _Dp, class _Up, class _Ep> bool std::operator!=(const std::unique_ptr<_Tp, _Dp>&, const std::unique_ptr<_Up, _Ep>&)'
+     operator!=(const unique_ptr<_Tp, _Dp>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:706:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unique_ptr<_Tp, _Dp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:80,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:712:5: note: candidate: 'template<class _Tp, class _Dp> bool std::operator!=(const std::unique_ptr<_Tp, _Dp>&, std::nullptr_t)'
+     operator!=(const unique_ptr<_Tp, _Dp>& __x, nullptr_t) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:712:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unique_ptr<_Tp, _Dp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:80,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:717:5: note: candidate: 'template<class _Tp, class _Dp> bool std::operator!=(std::nullptr_t, const std::unique_ptr<_Tp, _Dp>&)'
+     operator!=(nullptr_t, const unique_ptr<_Tp, _Dp>& __x) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unique_ptr.h:717:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unique_ptr<_Tp, _Dp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1422:5: note: candidate: 'template<class _Tp1, class _Tp2, __gnu_cxx::_Lock_policy _Lp> bool std::operator!=(const std::__shared_ptr<_Tp1, _Lp>&, const std::__shared_ptr<_Tp2, _Lp>&)'
+     operator!=(const __shared_ptr<_Tp1, _Lp>& __a,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1422:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__shared_ptr<_Tp1, _Lp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1428:5: note: candidate: 'template<class _Tp, __gnu_cxx::_Lock_policy _Lp> bool std::operator!=(const std::__shared_ptr<_Tp, _Lp>&, std::nullptr_t)'
+     operator!=(const __shared_ptr<_Tp, _Lp>& __a, nullptr_t) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1428:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__shared_ptr<_Tp, _Lp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:52,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1433:5: note: candidate: 'template<class _Tp, __gnu_cxx::_Lock_policy _Lp> bool std::operator!=(std::nullptr_t, const std::__shared_ptr<_Tp, _Lp>&)'
+     operator!=(nullptr_t, const __shared_ptr<_Tp, _Lp>& __a) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr_base.h:1433:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__shared_ptr<_Tp, _Lp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:399:5: note: candidate: 'template<class _Tp, class _Up> bool std::operator!=(const std::shared_ptr<_Tp>&, const std::shared_ptr<_Tp>&)'
+     operator!=(const shared_ptr<_Tp>& __a, const shared_ptr<_Up>& __b) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:399:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::shared_ptr<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:404:5: note: candidate: 'template<class _Tp> bool std::operator!=(const std::shared_ptr<_Tp>&, std::nullptr_t)'
+     operator!=(const shared_ptr<_Tp>& __a, nullptr_t) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:404:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::shared_ptr<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/memory:81,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:2:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:409:5: note: candidate: 'template<class _Tp> bool std::operator!=(std::nullptr_t, const std::shared_ptr<_Tp>&)'
+     operator!=(nullptr_t, const shared_ptr<_Tp>& __a) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/shared_ptr.h:409:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::shared_ptr<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:\proyectos\ChuspaPulse\src\main.cpp:3:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/thread:277:3: note: candidate: 'bool std::operator!=(std::thread::id, std::thread::id)'
+   operator!=(thread::id __x, thread::id __y) noexcept
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/thread:277:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'std::thread::id'
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/vector:64,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:6:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_vector.h:1772:5: note: candidate: 'template<class _Tp, class _Alloc> bool std::operator!=(const std::vector<_Tp, _Alloc>&, const std::vector<_Tp, _Alloc>&)'
+     operator!=(const vector<_Tp, _Alloc>& __x, const vector<_Tp, _Alloc>& __y)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_vector.h:1772:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::vector<_Tp, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:59,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/std_function.h:763:5: note: candidate: 'template<class _Res, class ... _Args> bool std::operator!=(const std::function<_Res(_ArgTypes ...)>&, std::nullptr_t)'
+     operator!=(const function<_Res(_Args...)>& __f, nullptr_t) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/std_function.h:763:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::function<_Res(_ArgTypes ...)>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:59,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/std_function.h:769:5: note: candidate: 'template<class _Res, class ... _Args> bool std::operator!=(std::nullptr_t, const std::function<_Res(_ArgTypes ...)>&)'
+     operator!=(nullptr_t, const function<_Res(_Args...)>& __f) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/std_function.h:769:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::function<_Res(_ArgTypes ...)>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/node_handle.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/hashtable.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1324:5: note: candidate: 'template<class _Tp, class _Up> constexpr std::__optional_relop_t<decltype ((declval<_Tp>() != declval<_Up>()))> std::operator!=(const std::optional<_Tp>&, const std::optional<_Up>&)'
+     operator!=(const optional<_Tp>& __lhs, const optional<_Up>& __rhs)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1324:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::optional<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/node_handle.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/hashtable.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1376:5: note: candidate: 'template<class _Tp> constexpr bool std::operator!=(const std::optional<_Tp>&, std::nullopt_t)'
+     operator!=(const optional<_Tp>& __lhs, nullopt_t) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1376:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::optional<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/node_handle.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/hashtable.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1381:5: note: candidate: 'template<class _Tp> constexpr bool std::operator!=(std::nullopt_t, const std::optional<_Tp>&)'
+     operator!=(nullopt_t, const optional<_Tp>& __rhs) noexcept
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1381:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::optional<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/node_handle.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/hashtable.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1439:5: note: candidate: 'template<class _Tp, class _Up> constexpr std::__optional_relop_t<decltype ((declval<_Tp>() != declval<_Up>()))> std::operator!=(const std::optional<_Tp>&, const _Up&)'
+     operator!=(const optional<_Tp>& __lhs, const _Up& __rhs)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1439:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::optional<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/node_handle.h:39,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/hashtable.h:37,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:46,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1445:5: note: candidate: 'template<class _Tp, class _Up> constexpr std::__optional_relop_t<decltype ((declval<_Up>() != declval<_Tp>()))> std::operator!=(const _Up&, const std::optional<_Tp>&)'
+     operator!=(const _Up& __lhs, const optional<_Tp>& __rhs)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/optional:1445:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::optional<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:47,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_map.h:2070:5: note: candidate: 'template<class _Key, class _Tp, class _Hash, class _Pred, class _Alloc> bool std::operator!=(const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&)'
+     operator!=(const unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_map.h:2070:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unordered_map<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_map:47,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/functional:61,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:10:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_map.h:2082:5: note: candidate: 'template<class _Key, class _Tp, class _Hash, class _Pred, class _Alloc> bool std::operator!=(const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>&)'
+     operator!=(const unordered_multimap<_Key, _Tp, _Hash, _Pred, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_map.h:2082:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unordered_multimap<_Key1, _Tp1, _Hash1, _Pred1, _Alloc1>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/list:63,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:223,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_list.h:350:5: note: candidate: 'template<class _Val> bool std::operator!=(const std::_List_iterator<_Tp>&, const std::_List_const_iterator<_Tp>&)'
+     operator!=(const _List_iterator<_Val>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_list.h:350:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_List_iterator<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/list:63,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:223,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_list.h:2027:5: note: candidate: 'template<class _Tp, class _Alloc> bool std::operator!=(const std::__cxx11::list<_Tp, _Alloc>&, const std::__cxx11::list<_Tp, _Alloc>&)'
+     operator!=(const list<_Tp, _Alloc>& __x, const list<_Tp, _Alloc>& __y)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_list.h:2027:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::list<_Tp, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/map:60,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:224,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_tree.h:412:5: note: candidate: 'template<class _Val> bool std::operator!=(const std::_Rb_tree_iterator<_Tp>&, const std::_Rb_tree_const_iterator<_Val>&)'
+     operator!=(const _Rb_tree_iterator<_Val>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_tree.h:412:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Rb_tree_iterator<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/map:60,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:224,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_tree.h:1569:5: note: candidate: 'template<class _Key, class _Val, class _KeyOfValue, class _Compare, class _Alloc> bool std::operator!=(const std::_Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>&, const std::_Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>&)'
+     operator!=(const _Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_tree.h:1569:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Rb_tree<_Key, _Val, _KeyOfValue, _Compare, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/map:61,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:224,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_map.h:1459:5: note: candidate: 'template<class _Key, class _Tp, class _Compare, class _Alloc> bool std::operator!=(const std::map<_Key, _Tp, _Compare, _Allocator>&, const std::map<_Key, _Tp, _Compare, _Allocator>&)'
+     operator!=(const map<_Key, _Tp, _Compare, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_map.h:1459:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::map<_Key, _Tp, _Compare, _Allocator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/map:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:224,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_multimap.h:1124:5: note: candidate: 'template<class _Key, class _Tp, class _Compare, class _Alloc> bool std::operator!=(const std::multimap<_Key, _Tp, _Compare, _Allocator>&, const std::multimap<_Key, _Tp, _Compare, _Allocator>&)'
+     operator!=(const multimap<_Key, _Tp, _Compare, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_multimap.h:1124:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::multimap<_Key, _Tp, _Compare, _Allocator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:397:5: note: candidate: 'template<class _UIntType, _UIntType __a, _UIntType __c, _UIntType __m> bool std::operator!=(const std::linear_congruential_engine<_UIntType, __a, __c, __m>&, const std::linear_congruential_engine<_UIntType, __a, __c, __m>&)'
+     operator!=(const std::linear_congruential_engine<_UIntType, __a,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:397:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::linear_congruential_engine<_UIntType, __a, __c, __m>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:629:5: note: candidate: 'template<class _UIntType, long long unsigned int __w, long long unsigned int __n, long long unsigned int __m, long long unsigned int __r, _UIntType __a, long long unsigned int __u, _UIntType __d, long long unsigned int __s, _UIntType __b, long long unsigned int __t, _UIntType __c, long long unsigned int __l, _UIntType __f> bool std::operator!=(const std::mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d, __s, __b, __t, __c, __l, __f>&, const std::mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d, __s, __b, __t, __c, __l, __f>&)'
+     operator!=(const std::mersenne_twister_engine<_UIntType, __w, __n, __m,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:629:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d, __s, __b, __t, __c, __l, __f>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:825:5: note: candidate: 'template<class _UIntType, long long unsigned int __w, long long unsigned int __s, long long unsigned int __r> bool std::operator!=(const std::subtract_with_carry_engine<_UIntType, __w, __s, __r>&, const std::subtract_with_carry_engine<_UIntType, __w, __s, __r>&)'
+     operator!=(const std::subtract_with_carry_engine<_UIntType, __w,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:825:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::subtract_with_carry_engine<_UIntType, __w, __s, __r>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1047:5: note: candidate: 'template<class _RandomNumberEngine, long long unsigned int __p, long long unsigned int __r> bool std::operator!=(const std::discard_block_engine<_RandomNumberEngine, __p, __r>&, const std::discard_block_engine<_RandomNumberEngine, __p, __r>&)'
+     operator!=(const std::discard_block_engine<_RandomNumberEngine, __p,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1047:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::discard_block_engine<_RandomNumberEngine, __p, __r>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1243:5: note: candidate: 'template<class _RandomNumberEngine, long long unsigned int __w, class _UIntType> bool std::operator!=(const std::independent_bits_engine<_RandomNumberEngine, __w, _UIntType>&, const std::independent_bits_engine<_RandomNumberEngine, __w, _UIntType>&)'
+     operator!=(const std::independent_bits_engine<_RandomNumberEngine, __w,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1243:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::independent_bits_engine<_RandomNumberEngine, __w, _UIntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1495:5: note: candidate: 'template<class _RandomNumberEngine, long long unsigned int __k> bool std::operator!=(const std::shuffle_order_engine<_RandomNumberEngine, __k>&, const std::shuffle_order_engine<_RandomNumberEngine, __k>&)'
+     operator!=(const std::shuffle_order_engine<_RandomNumberEngine,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1495:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::shuffle_order_engine<_RandomNumberEngine, __k>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1660:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::uniform_int_distribution<_IntType>&, const std::uniform_int_distribution<_IntType>&)'
+     operator!=(const std::uniform_int_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1660:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::uniform_int_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1874:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::uniform_real_distribution<_IntType>&, const std::uniform_real_distribution<_IntType>&)'
+     operator!=(const std::uniform_real_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:1874:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::uniform_real_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2128:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::normal_distribution<_RealType>&, const std::normal_distribution<_RealType>&)'
+     operator!=(const std::normal_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2128:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::normal_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2337:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::lognormal_distribution<_RealType>&, const std::lognormal_distribution<_RealType>&)'
+     operator!=(const std::lognormal_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2337:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::lognormal_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2562:6: note: candidate: 'template<class _RealType> bool std::operator!=(const std::gamma_distribution<_RealType>&, const std::gamma_distribution<_RealType>&)'
+      operator!=(const std::gamma_distribution<_RealType>& __d1,
+      ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2562:6: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::gamma_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2782:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::chi_squared_distribution<_RealType>&, const std::chi_squared_distribution<_RealType>&)'
+     operator!=(const std::chi_squared_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2782:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::chi_squared_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2954:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::cauchy_distribution<_RealType>&, const std::cauchy_distribution<_RealType>&)'
+     operator!=(const std::cauchy_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:2954:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::cauchy_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3215:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::fisher_f_distribution<_RealType>&, const std::fisher_f_distribution<_RealType>&)'
+     operator!=(const std::fisher_f_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3215:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::fisher_f_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3433:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::student_t_distribution<_RealType>&, const std::student_t_distribution<_RealType>&)'
+     operator!=(const std::student_t_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3433:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::student_t_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3614:3: note: candidate: 'bool std::operator!=(const std::bernoulli_distribution&, const std::bernoulli_distribution&)'
+   operator!=(const std::bernoulli_distribution& __d1,
+   ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3614:3: note:   no known conversion for argument 1 from 'std::filesystem::__cxx11::path' to 'const std::bernoulli_distribution&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3885:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::binomial_distribution<_IntType>&, const std::binomial_distribution<_IntType>&)'
+     operator!=(const std::binomial_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:3885:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::binomial_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4059:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::geometric_distribution<_IntType>&, const std::geometric_distribution<_IntType>&)'
+     operator!=(const std::geometric_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4059:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::geometric_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4309:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::negative_binomial_distribution<_IntType>&, const std::negative_binomial_distribution<_IntType>&)'
+     operator!=(const std::negative_binomial_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4309:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::negative_binomial_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4530:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::poisson_distribution<_IntType>&, const std::poisson_distribution<_IntType>&)'
+     operator!=(const std::poisson_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4530:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::poisson_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4713:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::exponential_distribution<_RealType>&, const std::exponential_distribution<_RealType>&)'
+     operator!=(const std::exponential_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4713:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::exponential_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4921:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::weibull_distribution<_RealType>&, const std::weibull_distribution<_RealType>&)'
+     operator!=(const std::weibull_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:4921:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::weibull_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5129:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::extreme_value_distribution<_RealType>&, const std::extreme_value_distribution<_RealType>&)'
+     operator!=(const std::extreme_value_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5129:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::extreme_value_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5394:5: note: candidate: 'template<class _IntType> bool std::operator!=(const std::discrete_distribution<_IntType>&, const std::discrete_distribution<_IntType>&)'
+     operator!=(const std::discrete_distribution<_IntType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5394:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::discrete_distribution<_IntType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5666:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::piecewise_constant_distribution<_RealType>&, const std::piecewise_constant_distribution<_RealType>&)'
+     operator!=(const std::piecewise_constant_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5666:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::piecewise_constant_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/random:49,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:227,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5940:5: note: candidate: 'template<class _RealType> bool std::operator!=(const std::piecewise_linear_distribution<_RealType>&, const std::piecewise_linear_distribution<_RealType>&)'
+     operator!=(const std::piecewise_linear_distribution<_RealType>& __d1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/random.h:5940:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::piecewise_linear_distribution<_RealType>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/iterator:66,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:43,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stream_iterator.h:137:5: note: candidate: 'template<class _Tp, class _CharT, class _Traits, class _Dist> bool std::operator!=(const std::istream_iterator<_Tp, _CharT, _Traits, _Dist>&, const std::istream_iterator<_Tp, _CharT, _Traits, _Dist>&)'
+     operator!=(const istream_iterator<_Tp, _CharT, _Traits, _Dist>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stream_iterator.h:137:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::istream_iterator<_Tp, _CharT, _Traits, _Dist>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/deque:64,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/stack:60,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:281:5: note: candidate: 'template<class _Tp, class _Ref, class _Ptr> bool std::operator!=(const std::_Deque_iterator<_Tp, _Ref, _Ptr>&, const std::_Deque_iterator<_Tp, _Ref, _Ptr>&)'
+     operator!=(const _Deque_iterator<_Tp, _Ref, _Ptr>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:281:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Deque_iterator<_Tp, _Ref, _Ptr>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/deque:64,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/stack:60,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:288:5: note: candidate: 'template<class _Tp, class _RefL, class _PtrL, class _RefR, class _PtrR> bool std::operator!=(const std::_Deque_iterator<_Tp, _Ref, _Ptr>&, const std::_Deque_iterator<_Tp, _RefR, _PtrR>&)'
+     operator!=(const _Deque_iterator<_Tp, _RefL, _PtrL>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:288:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Deque_iterator<_Tp, _Ref, _Ptr>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/deque:64,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/stack:60,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:2303:5: note: candidate: 'template<class _Tp, class _Alloc> bool std::operator!=(const std::deque<_Tp, _Alloc>&, const std::deque<_Tp, _Alloc>&)'
+     operator!=(const deque<_Tp, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_deque.h:2303:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::deque<_Tp, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/stack:61,
+                 from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_stack.h:317:5: note: candidate: 'template<class _Tp, class _Seq> bool std::operator!=(const std::stack<_Tp, _Seq>&, const std::stack<_Tp, _Seq>&)'
+     operator!=(const stack<_Tp, _Seq>& __x, const stack<_Tp, _Seq>& __y)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_stack.h:317:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::stack<_Tp, _Seq>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/set:61,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:229,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_set.h:982:5: note: candidate: 'template<class _Key, class _Compare, class _Alloc> bool std::operator!=(const std::set<_Key, _Compare, _Allocator>&, const std::set<_Key, _Compare, _Allocator>&)'
+     operator!=(const set<_Key, _Compare, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_set.h:982:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::set<_Key, _Compare, _Allocator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/set:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:229,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_multiset.h:967:5: note: candidate: 'template<class _Key, class _Compare, class _Alloc> bool std::operator!=(const std::multiset<_Key, _Compare, _Allocator>&, const std::multiset<_Key, _Compare, _Allocator>&)'
+     operator!=(const multiset<_Key, _Compare, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/stl_multiset.h:967:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::multiset<_Key, _Compare, _Allocator>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_set:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:235,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_set.h:1675:5: note: candidate: 'template<class _Value, class _Hash, class _Pred, class _Alloc> bool std::operator!=(const std::unordered_set<_Value1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_set<_Value1, _Hash1, _Pred1, _Alloc1>&)'
+     operator!=(const unordered_set<_Value, _Hash, _Pred, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_set.h:1675:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unordered_set<_Value1, _Hash1, _Pred1, _Alloc1>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/unordered_set:47,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:235,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_set.h:1687:5: note: candidate: 'template<class _Value, class _Hash, class _Pred, class _Alloc> bool std::operator!=(const std::unordered_multiset<_Value1, _Hash1, _Pred1, _Alloc1>&, const std::unordered_multiset<_Value1, _Hash1, _Pred1, _Alloc1>&)'
+     operator!=(const unordered_multiset<_Value, _Hash, _Pred, _Alloc>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/unordered_set.h:1687:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::unordered_multiset<_Value1, _Hash1, _Pred1, _Alloc1>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/forward_list:38,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:13,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/forward_list.h:281:5: note: candidate: 'template<class _Tp> bool std::operator!=(const std::_Fwd_list_iterator<_Tp>&, const std::_Fwd_list_const_iterator<_Tp>&)'
+     operator!=(const _Fwd_list_iterator<_Tp>& __x,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/forward_list.h:281:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Fwd_list_iterator<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/forward_list:38,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:13,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/forward_list.h:1443:5: note: candidate: 'template<class _Tp, class _Alloc> bool std::operator!=(const std::forward_list<_Tp, _Alloc>&, const std::forward_list<_Tp, _Alloc>&)'
+     operator!=(const forward_list<_Tp, _Alloc>& __lx,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/forward_list.h:1443:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::forward_list<_Tp, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:592,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note: candidate: 'template<class _Dom1, class _Dom2> std::_Expr<std::_BinClos<std::__not_equal_to, std::_Expr, std::_Expr, _Dom1, _Dom2>, typename std::__fun<std::__not_equal_to, typename _Dom1::value_type>::result_type> std::operator!=(const std::_Expr<_Dom1, typename _Dom1::value_type>&, const std::_Expr<_Dom2, typename _Dom2::value_type>&)'
+     _DEFINE_EXPR_BINARY_OPERATOR(!=, __not_equal_to)
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Expr<_Dom1, typename _Dom1::value_type>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:592,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note: candidate: 'template<class _Dom> std::_Expr<std::_BinClos<std::__not_equal_to, std::_Expr, std::_Constant, _Dom, typename _Dom::value_type>, typename std::__fun<std::__not_equal_to, typename _Dom1::value_type>::result_type> std::operator!=(const std::_Expr<_Dom1, typename _Dom1::value_type>&, const typename _Dom::value_type&)'
+     _DEFINE_EXPR_BINARY_OPERATOR(!=, __not_equal_to)
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Expr<_Dom1, typename _Dom1::value_type>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:592,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note: candidate: 'template<class _Dom> std::_Expr<std::_BinClos<std::__not_equal_to, std::_Constant, std::_Expr, typename _Dom::value_type, _Dom>, typename std::__fun<std::__not_equal_to, typename _Dom1::value_type>::result_type> std::operator!=(const typename _Dom::value_type&, const std::_Expr<_Dom1, typename _Dom1::value_type>&)'
+     _DEFINE_EXPR_BINARY_OPERATOR(!=, __not_equal_to)
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Expr<_Dom1, typename _Dom1::value_type>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:592,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note: candidate: 'template<class _Dom> std::_Expr<std::_BinClos<std::__not_equal_to, std::_Expr, std::_ValArray, _Dom, typename _Dom::value_type>, typename std::__fun<std::__not_equal_to, typename _Dom1::value_type>::result_type> std::operator!=(const std::_Expr<_Dom1, typename _Dom1::value_type>&, const std::valarray<typename _Dom::value_type>&)'
+     _DEFINE_EXPR_BINARY_OPERATOR(!=, __not_equal_to)
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Expr<_Dom1, typename _Dom1::value_type>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:592,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note: candidate: 'template<class _Dom> std::_Expr<std::_BinClos<std::__not_equal_to, std::_ValArray, std::_Expr, typename _Dom::value_type, _Dom>, typename std::__fun<std::__not_equal_to, typename _Dom1::value_type>::result_type> std::operator!=(const std::valarray<typename _Dom::value_type>&, const std::_Expr<_Dom1, typename _Dom1::value_type>&)'
+     _DEFINE_EXPR_BINARY_OPERATOR(!=, __not_equal_to)
+     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/valarray_after.h:415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::_Expr<_Dom1, typename _Dom1::value_type>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note: candidate: 'template<class _Tp> std::_Expr<std::_BinClos<std::__not_equal_to, std::_ValArray, std::_ValArray, _Tp, _Tp>, typename std::__fun<std::__not_equal_to, _Tp>::result_type> std::operator!=(const std::valarray<_Tp>&, const std::valarray<_Tp>&)'
+ _DEFINE_BINARY_OPERATOR(!=, __not_equal_to)
+ ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::valarray<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note: candidate: 'template<class _Tp> std::_Expr<std::_BinClos<std::__not_equal_to, std::_ValArray, std::_Constant, _Tp, _Tp>, typename std::__fun<std::__not_equal_to, _Tp>::result_type> std::operator!=(const std::valarray<_Tp>&, const _Tp&)'
+ _DEFINE_BINARY_OPERATOR(!=, __not_equal_to)
+ ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::valarray<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/detail/conversions/from_json.hpp:21,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/adl_serializer.hpp:14,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/nlohmann_json-src/include/nlohmann/json.hpp:34,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:16:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note: candidate: 'template<class _Tp> std::_Expr<std::_BinClos<std::__not_equal_to, std::_Constant, std::_ValArray, _Tp, _Tp>, typename std::__fun<std::__not_equal_to, _Tp>::result_type> std::operator!=(const _Tp&, const std::valarray<_Tp>&)'
+ _DEFINE_BINARY_OPERATOR(!=, __not_equal_to)
+ ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/valarray:1185:1: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::valarray<_Tp>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:949:5: note: candidate: 'template<class _BiIter> bool std::__cxx11::operator!=(const std::__cxx11::sub_match<_BiIter>&, const std::__cxx11::sub_match<_BiIter>&)'
+     operator!=(const sub_match<_BiIter>& __lhs, const sub_match<_BiIter>& __rhs)
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:949:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1027:5: note: candidate: 'template<class _Bi_iter, class _Ch_traits, class _Ch_alloc> bool std::__cxx11::operator!=(std::__cxx11::__sub_match_string<_Bi_iter, _Ch_traits, _Ch_alloc>&, const std::__cxx11::sub_match<_BiIter>&)'
+     operator!=(const __sub_match_string<_Bi_iter, _Ch_traits, _Ch_alloc>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1027:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'std::__cxx11::__sub_match_string<_Bi_iter, _Ch_traits, _Ch_alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1107:5: note: candidate: 'template<class _Bi_iter, class _Ch_traits, class _Ch_alloc> bool std::__cxx11::operator!=(const std::__cxx11::sub_match<_BiIter>&, std::__cxx11::__sub_match_string<_Bi_iter, _Ch_traits, _Ch_alloc>&)'
+     operator!=(const sub_match<_Bi_iter>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1107:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1184:5: note: candidate: 'template<class _Bi_iter> bool std::__cxx11::operator!=(const typename std::iterator_traits<_Iter>::value_type*, const std::__cxx11::sub_match<_BiIter>&)'
+     operator!=(typename iterator_traits<_Bi_iter>::value_type const* __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1184:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1258:5: note: candidate: 'template<class _Bi_iter> bool std::__cxx11::operator!=(const std::__cxx11::sub_match<_BiIter>&, const typename std::iterator_traits<_Iter>::value_type*)'
+     operator!=(const sub_match<_Bi_iter>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1258:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1335:5: note: candidate: 'template<class _Bi_iter> bool std::__cxx11::operator!=(const typename std::iterator_traits<_Iter>::value_type&, const std::__cxx11::sub_match<_BiIter>&)'
+     operator!=(typename iterator_traits<_Bi_iter>::value_type const& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1335:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1415:5: note: candidate: 'template<class _Bi_iter> bool std::__cxx11::operator!=(const std::__cxx11::sub_match<_BiIter>&, const typename std::iterator_traits<_Iter>::value_type&)'
+     operator!=(const sub_match<_Bi_iter>& __lhs,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1415:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::sub_match<_BiIter>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/regex:62,
+                 from C:/proyectos/ChuspaPulse/build-win/_deps/httplib-src/httplib.h:228,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:15:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1939:5: note: candidate: 'template<class _Bi_iter, class _Alloc> bool std::__cxx11::operator!=(const std::__cxx11::match_results<_BiIter, _Alloc>&, const std::__cxx11::match_results<_BiIter, _Alloc>&)'
+     operator!=(const match_results<_Bi_iter, _Alloc>& __m1,
+     ^~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/regex.h:1939:5: note:   template argument deduction/substitution failed:
+In file included from C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/filesystem:37,
+                 from C:\proyectos\ChuspaPulse\src\cli/arg_parser.h:4,
+                 from C:\proyectos\ChuspaPulse\src\main.cpp:197:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:237:60: note:   'std::filesystem::__cxx11::path' is not derived from 'const std::__cxx11::match_results<_BiIter, _Alloc>'
+    || (__p.has_root_name() && __p.root_name() != root_name()))
+                                                            ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: At global scope:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:511:18: error: specialization of 'std::filesystem::__cxx11::path::__is_encoded_char<wchar_t>' after instantiation
+     struct path::__is_encoded_char<wchar_t> : std::true_type
+                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: In function 'decltype (std::filesystem::__cxx11::path(__source, std::locale::classic())) std::filesystem::__cxx11::u8path(const _Source&)':
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:589:68: error: no matching function for call to 'u8path(std::__cxx11::basic_string<char>::const_iterator, std::__cxx11::basic_string<char>::const_iterator)'
+       return std::filesystem::u8path(__u8str.begin(), __u8str.end());
+                                                                    ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:584:5: note: candidate: 'template<class _Source> decltype (std::filesystem::__cxx11::path(__source, std::locale::classic())) std::filesystem::__cxx11::u8path(const _Source&)'
+     u8path(const _Source& __source)
+     ^~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:584:5: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:589:68: note:   candidate expects 1 argument, 2 provided
+       return std::filesystem::u8path(__u8str.begin(), __u8str.end());
+                                                                    ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: In function 'decltype (std::filesystem::__cxx11::path(__first, __last, std::locale::classic())) std::filesystem::__cxx11::u8path(_InputIterator, _InputIterator)':
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:601:20: error: 'value_type' was not declared in this scope
+       codecvt_utf8<value_type> __cvt;
+                    ^~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:601:20: note: suggested alternative: 'false_type'
+       codecvt_utf8<value_type> __cvt;
+                    ^~~~~~~~~~
+                    false_type
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:601:30: error: template argument 1 is invalid
+       codecvt_utf8<value_type> __cvt;
+                              ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:602:7: error: 'string_type' was not declared in this scope
+       string_type __tmp;
+       ^~~~~~~~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:602:7: note: suggested alternative: 'string_view'
+       string_type __tmp;
+       ^~~~~~~~~~~
+       string_view
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:603:45: error: '__tmp' was not declared in this scope
+       if (__str_codecvt_in(__first, __last, __tmp, __cvt))
+                                             ^~~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:603:45: note: suggested alternative: 'rmtmp'
+       if (__str_codecvt_in(__first, __last, __tmp, __cvt))
+                                             ^~~~~
+                                             rmtmp
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: In member function 'int std::filesystem::__cxx11::path::compare(const string_type&) const':
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1014:72: error: no matching function for call to 'std::filesystem::__cxx11::path::path(const string_type&)'
+   path::compare(const string_type& __s) const { return compare(path(__s)); }
+                                                                        ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:402:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path::string_type, std::filesystem::__cxx11::path::_Type)'
+     path(string_type __str, _Type __type) : _M_pathname(__str), _M_type(__type)
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:402:5: note:   candidate expects 2 arguments, 1 provided
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:202:7: note: candidate: 'template<class _InputIterator, class _Require, class _Require2> std::filesystem::__cxx11::path::path(_InputIterator, _InputIterator, const std::locale&, std::filesystem::__cxx11::path::format)'
+       path(_InputIterator __first, _InputIterator __last, const locale& __loc,
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:202:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1014:72: note:   candidate expects 4 arguments, 1 provided
+   path::compare(const string_type& __s) const { return compare(path(__s)); }
+                                                                        ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:194:7: note: candidate: 'template<class _Source, class _Require, class _Require2> std::filesystem::__cxx11::path::path(const _Source&, const std::locale&, std::filesystem::__cxx11::path::format)'
+       path(_Source const& __source, const locale& __loc, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:194:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1014:72: note:   candidate expects 3 arguments, 1 provided
+   path::compare(const string_type& __s) const { return compare(path(__s)); }
+                                                                        ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:187:7: note: candidate: 'template<class _InputIterator, class _Require> std::filesystem::__cxx11::path::path(_InputIterator, _InputIterator, std::filesystem::__cxx11::path::format)'
+       path(_InputIterator __first, _InputIterator __last, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:187:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1014:72: note:   candidate expects 3 arguments, 1 provided
+   path::compare(const string_type& __s) const { return compare(path(__s)); }
+                                                                        ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:180:7: note: candidate: 'template<class _Source, class _Require> std::filesystem::__cxx11::path::path(const _Source&, std::filesystem::__cxx11::path::format)'
+       path(_Source const& __source, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:180:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:174:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path::string_type&&, std::filesystem::__cxx11::path::format)' <near match>
+     path(string_type&& __source, format = auto_format)
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:174:5: note:   conversion of argument 1 would be ill-formed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1014:69: error: cannot bind rvalue reference of type 'std::filesystem::__cxx11::path::string_type&&' {aka 'std::__cxx11::basic_string<wchar_t>&&'} to lvalue of type 'const string_type' {aka 'const std::__cxx11::basic_string<wchar_t>'}
+   path::compare(const string_type& __s) const { return compare(path(__s)); }
+                                                                     ^~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:167:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path&&)'
+     path(path&& __p) noexcept
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:167:5: note:   no known conversion for argument 1 from 'const string_type' {aka 'const std::__cxx11::basic_string<wchar_t>'} to 'std::filesystem::__cxx11::path&&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:165:5: note: candidate: 'std::filesystem::__cxx11::path::path(const std::filesystem::__cxx11::path&)'
+     path(const path& __p) = default;
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:165:5: note:   no known conversion for argument 1 from 'const string_type' {aka 'const std::__cxx11::basic_string<wchar_t>'} to 'const std::filesystem::__cxx11::path&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:163:5: note: candidate: 'std::filesystem::__cxx11::path::path()'
+     path() noexcept { }
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:163:5: note:   candidate expects 0 arguments, 1 provided
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h: In member function 'int std::filesystem::__cxx11::path::compare(std::basic_string_view<wchar_t>) const':
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1021:28: error: no matching function for call to 'std::filesystem::__cxx11::path::path(std::basic_string_view<wchar_t>&)'
+   { return compare(path(__s)); }
+                            ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:402:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path::string_type, std::filesystem::__cxx11::path::_Type)'
+     path(string_type __str, _Type __type) : _M_pathname(__str), _M_type(__type)
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:402:5: note:   candidate expects 2 arguments, 1 provided
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:202:7: note: candidate: 'template<class _InputIterator, class _Require, class _Require2> std::filesystem::__cxx11::path::path(_InputIterator, _InputIterator, const std::locale&, std::filesystem::__cxx11::path::format)'
+       path(_InputIterator __first, _InputIterator __last, const locale& __loc,
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:202:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1021:28: note:   candidate expects 4 arguments, 1 provided
+   { return compare(path(__s)); }
+                            ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:194:7: note: candidate: 'template<class _Source, class _Require, class _Require2> std::filesystem::__cxx11::path::path(const _Source&, const std::locale&, std::filesystem::__cxx11::path::format)'
+       path(_Source const& __source, const locale& __loc, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:194:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1021:28: note:   candidate expects 3 arguments, 1 provided
+   { return compare(path(__s)); }
+                            ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:187:7: note: candidate: 'template<class _InputIterator, class _Require> std::filesystem::__cxx11::path::path(_InputIterator, _InputIterator, std::filesystem::__cxx11::path::format)'
+       path(_InputIterator __first, _InputIterator __last, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:187:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:1021:28: note:   candidate expects 3 arguments, 1 provided
+   { return compare(path(__s)); }
+                            ^
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:180:7: note: candidate: 'template<class _Source, class _Require> std::filesystem::__cxx11::path::path(const _Source&, std::filesystem::__cxx11::path::format)'
+       path(_Source const& __source, format = auto_format)
+       ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:180:7: note:   template argument deduction/substitution failed:
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:174:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path::string_type&&, std::filesystem::__cxx11::path::format)'
+     path(string_type&& __source, format = auto_format)
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:174:5: note:   no known conversion for argument 1 from 'std::basic_string_view<wchar_t>' to 'std::filesystem::__cxx11::path::string_type&&' {aka 'std::__cxx11::basic_string<wchar_t>&&'}
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:167:5: note: candidate: 'std::filesystem::__cxx11::path::path(std::filesystem::__cxx11::path&&)'
+     path(path&& __p) noexcept
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:167:5: note:   no known conversion for argument 1 from 'std::basic_string_view<wchar_t>' to 'std::filesystem::__cxx11::path&&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:165:5: note: candidate: 'std::filesystem::__cxx11::path::path(const std::filesystem::__cxx11::path&)'
+     path(const path& __p) = default;
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:165:5: note:   no known conversion for argument 1 from 'std::basic_string_view<wchar_t>' to 'const std::filesystem::__cxx11::path&'
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:163:5: note: candidate: 'std::filesystem::__cxx11::path::path()'
+     path() noexcept { }
+     ^~~~
+C:/Program Files/CodeBlocks/MinGW/lib/gcc/x86_64-w64-mingw32/8.1.0/include/c++/bits/fs_path.h:163:5: note:   candidate expects 0 arguments, 1 provided
+mingw32-make.exe[2]: *** [src\CMakeFiles\chuspapulse.dir\build.make:79: src/CMakeFiles/chuspapulse.dir/main.cpp.obj] Error 1
+mingw32-make.exe[1]: *** [CMakeFiles\Makefile2:284: src/CMakeFiles/chuspapulse.dir/all] Error 2
+mingw32-make.exe: *** [Makefile:135: all] Error 2
+exit=2

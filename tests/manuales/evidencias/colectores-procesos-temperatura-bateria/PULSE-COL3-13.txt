@@ -1,0 +1,44 @@
+PULSE-COL3-13 · COL3
+lectura de batería cuando existe `BAT0`
+
+Pasos del plan en un directorio temporal
+ls /sys/class/power_supply/BAT0 || echo "no existe"
+CAP=$(cat /sys/class/power_supply/BAT0/capacity); ST=$(cat /sys/class/power_supply/BAT0/status); echo "capacity=$CAP status=$ST"
+"$BIN" --once --format json > once.json 2>/dev/null; P=$(valor bateria.porcentaje once.json); CG=$(valor bateria.cargando once.json); echo "porcentaje=$P cargando=$CG"
+awk -v a="$P" -v b="$CAP" 'BEGIN {d=a-b; if (d<0) d=-d; print "dif=" d, (d<=2 ? "OK" : "FUERA")}'
+grep -o '"unidad":"[a-z]*","valor"' once.json | sort | uniq -c
+
+Salida
+alarm
+capacity
+capacity_level
+cycle_count
+device
+energy_full
+energy_full_design
+energy_now
+extensions
+hwmon2
+manufacturer
+model_name
+power
+power_now
+present
+serial_number
+status
+subsystem
+technology
+type
+uevent
+voltage_min_design
+voltage_now
+capacity=100 status=Full
+porcentaje=100.0 cargando=0.0
+dif=0 OK
+      1 "unidad":"booleano","valor"
+      8 "unidad":"bytes","valor"
+      4 "unidad":"cantidad","valor"
+      3 "unidad":"carga","valor"
+      1 "unidad":"celsius","valor"
+      2 "unidad":"porcentaje","valor"
+      1 "unidad":"segundos","valor"

@@ -1,0 +1,28 @@
+apiVersion: v2
+name: chuspapulse
+description: Agente ligero de monitoreo de infraestructura Linux para CPU, memoria, disco, red, procesos y carga del sistema.
+type: application
+version: 0.1.0
+# appVersion coincide con APP_VERSION de src/core/version.hpp y con la versión
+# declarada en CMakeLists.txt (0.1.0). El DaemonSet de ejemplo usa la etiqueta
+# flotante chuspapulse:latest; al publicar una imagen versionada debe usarse
+# chuspapulse:0.1.0 para que coincida con este campo.
+appVersion: "0.1.0"
+annotations:
+  chuspapulse.io/daemonset-path: "examples/kubernetes/daemonset.yaml"
+  chuspapulse.io/daemonset-image: "chuspapulse:latest"
+  chuspapulse.io/app-version-source: "src/core/version.hpp"
+keywords:
+  - chuspapulse
+  - monitoring
+  - metrics
+  - observability
+  - prometheus
+  - kubernetes
+home: https://github.com/sis-inf/ChuspaPulse
+sources:
+  - https://github.com/sis-inf/ChuspaPulse
+maintainers:
+  - name: Erwin Saul
+    email: 58051781+erwinsaul@users.noreply.github.com
+    url: https://github.com/erwinsaul

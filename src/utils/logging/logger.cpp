@@ -4,7 +4,9 @@
 #include <ctime>
 #include <iomanip>
 #include <iostream>
+#include <mutex>
 #include <sstream>
+#include <string>
 
 namespace chuspapulse::utils::logging {
 
@@ -34,9 +36,12 @@ std::string nivelATexto(LogLevel nivel) {
     }
 }
 
-void imprimir(const std::mutex& mutex_, LogLevel nivel, LogLevel minimo, const std::string& mensaje) {
+// El nivel mínimo se recibe por referencia y se lee con el mutex tomado, para
+// que no haya carrera con setMinLevel(). imprimir() no vuelve a invocar al
+// Logger, por lo que el mutex no se adquiere de forma recursiva.
+void imprimir(std::mutex& mutex_, LogLevel nivel, const LogLevel& minimo, const std::string& mensaje) {
+    std::lock_guard<std::mutex> lock(mutex_);
     if (nivel < minimo) return;
-    std::lock_guard<std::mutex> lock(const_cast<std::mutex&>(mutex_));
     std::cerr << "[" << obtenerTimestamp() << "] "
               << "[" << nivelATexto(nivel) << "] "
               << mensaje << '\n';
@@ -50,6 +55,7 @@ Logger& Logger::instancia() {
 }
 
 void Logger::setMinLevel(LogLevel nivel) {
+    std::lock_guard<std::mutex> lock(mutex_);
     nivelMinimo_ = nivel;
 }
 

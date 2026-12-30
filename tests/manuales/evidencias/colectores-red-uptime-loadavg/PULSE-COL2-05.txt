@@ -1,0 +1,11 @@
+PULSE-COL2-05 · COL2
+redondeo a dos decimales de `loadavg.*`
+
+Pasos del plan en un directorio temporal
+j > o.json
+for k in 1 5 15; do valor loadavg.$k o.json; done | awk '{x=$1*100; d=x-int(x+0.5); if(d<0)d=-d; print $1, (d<0.01?"OK":"FALLA")}'
+
+Salida
+2.9800000190734863 OK
+1.2999999523162842 OK
+0.5400000214576721 OK

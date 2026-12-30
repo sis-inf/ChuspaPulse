@@ -1,0 +1,21 @@
+$ curl -sS -i "$BASE_URL/config"
+HTTP/1.1 200 OK
+Content-Length: 98
+Content-Type: application/json
+Keep-Alive: timeout=5, max=5
+
+{"interval_ms":10000,"http_port":8080,"log_level":"info","output_format":"json","version":"0.1.0"}
+[código de salida: 0]
+
+$ curl -sS "$BASE_URL/config" | python3 -m json.tool
+{
+    "interval_ms": 10000,
+    "http_port": 8080,
+    "log_level": "info",
+    "output_format": "json",
+    "version": "0.1.0"
+}
+
+[código de salida: 0]
+
+--- Consola del servidor ---

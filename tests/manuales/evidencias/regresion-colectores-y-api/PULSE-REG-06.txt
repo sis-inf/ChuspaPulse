@@ -1,0 +1,21 @@
+PULSE-REG-06 · REG
+integridad de `/metrics/history` tras reiniciar
+
+Pasos del plan en un directorio temporal
+arrancar
+sleep 10
+curl -s "$BASE/metrics/history?desde=0&limite=10000" > antes.json; grep -o '"total":[0-9]*' antes.json
+detener
+sqlite3 chuspapulse.db 'PRAGMA integrity_check; SELECT COUNT(*), MIN(timestamp) FROM snapshots;'
+arrancar
+sleep 5
+curl -s "$BASE/metrics/history?desde=0&limite=10000" > despues.json; grep -o '"total":[0-9]*' despues.json
+sqlite3 chuspapulse.db 'SELECT MIN(timestamp) FROM snapshots;'
+detener
+
+Salida
+"total":15
+ok
+15|1798261341
+"total":25
+1798261341

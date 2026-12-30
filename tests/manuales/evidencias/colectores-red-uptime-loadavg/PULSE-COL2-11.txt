@@ -1,0 +1,11 @@
+PULSE-COL2-11 · COL2
+`loadavg.1` sube con carga de CPU sostenida
+
+Pasos del plan en un directorio temporal
+j > a.json
+cargar; sleep 70
+j > b.json; read x _ < /proc/loadavg; descargar
+awk -v a=$(valor loadavg.1 a.json) -v b=$(valor loadavg.1 b.json) -v p=$x 'BEGIN{d=b-p;if(d<0)d=-d;print (b-a>=0.3&&d<=0.5?"OK":"FALLA"),"antes="a,"despues="b,"proc="p}'
+
+Salida
+OK antes=6.949999809265137 despues=14.180000305175781 proc=14.18

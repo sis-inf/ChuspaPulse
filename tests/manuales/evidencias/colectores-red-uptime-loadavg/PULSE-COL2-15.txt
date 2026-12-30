@@ -1,0 +1,26 @@
+PULSE-COL2-15 · COL2
+solo existe la interfaz loopback
+
+Pasos del plan en un directorio temporal
+unshare -Urn sh -c 'awk "NR>2{print \$1}" /proc/net/dev'
+rm -f x.json x.err; unshare -Urn "$BIN" --once --format json > x.json 2> x.err; echo "exit=$?"
+nn; grep -h 'network_io\|net_usage' x.json x.err
+
+Salida
+lo:
+exit=0
+net.rx=[]
+net.tx=[]
+OK
+
+Control adicional con network.rx_bytes y network.tx_bytes (puerto 18181 para el caso 09)
+lo:
+exit=0
+net.rx=[]
+net.tx=[]
+OK
+{"nombre":"network.rx_bytes","timestamp":1798261474,"unidad":"bytes","valor":0.0}
+{"nombre":"network.tx_bytes","timestamp":1798261474,"unidad":"bytes","valor":0.0}
+[2026-12-26 01:04:34] [INFO] chuspapulse v0.1.0 iniciando
+[2026-12-26 01:04:34] [INFO] Modo once: ejecutando coleccion unica...
+[2026-12-26 01:04:34] [INFO] Modo once: completado. Saliendo con codigo 0.

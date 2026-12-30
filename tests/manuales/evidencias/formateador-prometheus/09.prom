@@ -1,0 +1,7 @@
+# HELP chuspapulse_net_rx_548b0eb8 Bytes totales recibidos por la red (contador acumulado). (nombre original: net.rx)
+# TYPE chuspapulse_net_rx_548b0eb8 counter
+chuspapulse_net_rx_548b0eb8 10
+
+# HELP chuspapulse_net_rx_f641f9cd Metrica de chuspapulse: net-rx. (nombre original: net-rx)
+# TYPE chuspapulse_net_rx_f641f9cd gauge
+chuspapulse_net_rx_f641f9cd 20

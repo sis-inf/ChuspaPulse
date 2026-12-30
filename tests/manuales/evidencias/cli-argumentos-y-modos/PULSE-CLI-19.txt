@@ -1,0 +1,7 @@
+$ cd "$(mktemp -d)"; rm -f /tmp/no-existe-cli.toml
+$ "$BIN" --config /tmp/no-existe-cli.toml --once > out.txt 2> err.txt; echo "[inexistente] exit=$?"; cat err.txt
+[inexistente] exit=1
+Error: el archivo de configuracion no existe: /tmp/no-existe-cli.toml
+$ "$BIN" --config "$PWD" --once > out.txt 2> err.txt; echo "[directorio] exit=$?"; cat err.txt
+[directorio] exit=1
+Error: el archivo de configuracion no existe: /tmp/tmp.7GNzDOOCnT
