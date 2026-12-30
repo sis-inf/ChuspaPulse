@@ -333,7 +333,7 @@
 - **Datos de entrada concretos:** `--interval 1000`, 30 s.
 - **Pasos de ejecución:**
   1. `cd "$(mktemp -d)"`
-  2. Arranque estándar (A) y `sleep 30`.
+  2. Arranque estándar (A) y `sleep 25`.
   3. `kill -0 "$(cat pid)" && echo vivo`
   4. `curl -s -o /dev/null -w '%{http_code}\n' "$BASE/health"`
   5. `grep -c 'Error en collector' server.log`
