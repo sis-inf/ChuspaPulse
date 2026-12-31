@@ -10,7 +10,7 @@
 |---|---|---|
 | Colector de CPU (Linux) | `src/platform/linux/collector_cpu.cpp`, `collector_cpu.hpp` | `cpu.usage` (`porcentaje`): `100 × (1 − Δ(idle+iowait) / Δtotal)` a partir de la línea `cpu` de `/proc/stat`, recortado a `0..100`; sin muestra previa (`hayMuestraAnterior_ = false`) o con contadores que retroceden, vale `0`. `cpu.cores` (`cantidad`): número de líneas `cpuN` de `/proc/stat`. |
 | Cálculo de uso de CPU | `src/collectors/cpu/cpu_usage.cpp` | Misma fórmula (`CalcularUsoCPU`, `ObtenerUsoCPU`): primera llamada `0.0`, contadores inconsistentes `0.0`, resultado recortado a `0..100`. |
-| Colector de memoria | `src/collectors/memory/ram_usage.cpp` | Única métrica `memory.used` (`bytes`) = (`MemTotal` − `MemAvailable`) de `/proc/meminfo`, convertido de kB a bytes. |
+| Colector de memoria | `src/collectors/memory/ram_usage.cpp` | `memory.total`, `memory.used`, `memory.available` (`bytes`) de `/proc/meminfo`, convertidos de kB a bytes: `total = MemTotal`, `available = MemAvailable`, `used = total − available`. |
 | Colector de disco | `src/collectors/disk/disk_usage.cpp` | `disk.total`, `disk.used`, `disk.free` (`bytes`) de `statvfs("/")`: `total = f_blocks × f_frsize`, `free = f_bavail × f_frsize`, `used = total − free`. |
 | Selección por CLI | `src/cli/arg_parser.cpp`, `src/collectors/collector_registry.cpp` | `--metrics cpu,ram,disk` habilita colectores; valores desconocidos o vacíos se rechazan. `--format json\|csv\|prometheus\|text` en `--once`. |
 | Modo daemon | `src/main.cpp`, `src/http/handler_prometheus.cpp` | Evolución de `cpu_usage` en la tabla `snapshots` de SQLite y exposición en `GET /metrics/prometheus` (prefijo `chuspapulse_`). |
@@ -98,11 +98,11 @@
   1. `cd "$(mktemp -d)"`
   2. `"$BIN" --once --format json > once.json 2> once.err; echo "exit=$?"`
   3. `grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' once.json | sort`
-  4. `for m in cpu.usage cpu.cores memory.used disk.total disk.used disk.free; do grep -o "{[^{}]*\"nombre\":\"$m\"[^{}]*}" once.json; done`
+  4. `for m in cpu.usage cpu.cores memory.total memory.used memory.available disk.total disk.used disk.free; do grep -o "{[^{}]*\"nombre\":\"$m\"[^{}]*}" once.json; done`
 - **Resultado esperado verificable:**
   - El paso 2 imprime `exit=0`.
-  - El paso 3 lista exactamente `cpu.cores`, `cpu.usage`, `disk.free`, `disk.total`, `disk.used` y `memory.used`, una vez cada una.
-  - En el paso 4, `cpu.usage` tiene `"unidad":"porcentaje"`, `cpu.cores` tiene `"unidad":"cantidad"` y `memory.used`, `disk.total`, `disk.used` y `disk.free` tienen `"unidad":"bytes"`.
+  - El paso 3 lista exactamente `cpu.cores`, `cpu.usage`, `disk.free`, `disk.total`, `disk.used`, `memory.available`, `memory.total` y `memory.used`, una vez cada una.
+  - En el paso 4, `cpu.usage` tiene `"unidad":"porcentaje"`, `cpu.cores` tiene `"unidad":"cantidad"` y `memory.total`, `memory.used`, `memory.available`, `disk.total`, `disk.used` y `disk.free` tienen `"unidad":"bytes"`.
 
 ### PULSE-COL1-02: `cpu.cores` frente a `/proc/stat` y `nproc`
 
@@ -240,8 +240,8 @@
   3. `"$BIN" --once --format json --metrics cpu,disk > cd.json 2>/dev/null; echo "exit=$?"; grep -o '"nombre":"\(cpu\|memory\|disk\)\.[a-z]*"' cd.json | sort`
 - **Resultado esperado verificable:**
   - Los pasos 2 y 3 imprimen `exit=0`.
-  - El paso 2 lista solo `memory.used`.
-  - El paso 3 lista `cpu.cores`, `cpu.usage`, `disk.free`, `disk.total` y `disk.used`, sin `memory.used`.
+  - El paso 2 lista solo `memory.available`, `memory.total` y `memory.used`.
+  - El paso 3 lista `cpu.cores`, `cpu.usage`, `disk.free`, `disk.total` y `disk.used`, sin métricas `memory.*`.
   - Las métricas de otros colectores (red, procesos, etc.) pueden aparecer y no se evalúan.
 
 ### PULSE-COL1-11: `--metrics` con valores inválidos
