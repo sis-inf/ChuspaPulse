@@ -327,6 +327,12 @@ static chuspapulse::MetricSnapshot construirMetricSnapshot(
     return ms;
 }
 
+/// Devuelve el query string sin decodificar de la petición (vacío si no hay).
+static std::string extraerQueryString(const httplib::Request& req) {
+    const auto pos = req.target.find('?');
+    return pos == std::string::npos ? std::string{} : req.target.substr(pos + 1);
+}
+
 // ============================================
 // MAIN
 // ============================================
@@ -467,26 +473,28 @@ int main(int argc, char* argv[]) {
 
     auto start_time = std::chrono::steady_clock::now();
 
-    // GET /health
+    // GET /health — 400 si la petición incluye parámetros no permitidos
     server.Get("/health", [&start_time](
-        const httplib::Request&,
+        const httplib::Request& req,
         httplib::Response& res)
     {
-        res.set_content(
-            chuspapulse::http::handleHealth(start_time),
-            "application/json"
-        );
+        const auto resultado = chuspapulse::http::handleHealthHttp(
+            start_time, extraerQueryString(req));
+
+        res.status = resultado.status;
+        res.set_content(resultado.cuerpo, "application/json");
     });
 
-    // GET /ready — 200 si storage y sampler están disponibles, 503 si no
+    // GET /ready — 200 si storage y sampler están disponibles, 503 si no;
+    // 400 si la petición incluye parámetros no permitidos
     server.Get("/ready", [&storage, &sampler](
-        const httplib::Request&,
+        const httplib::Request& req,
         httplib::Response& res)
     {
-        const auto resultado = chuspapulse::http::handleReadiness({
+        const auto resultado = chuspapulse::http::handleReadinessHttp({
             {"storage", [&storage]() { storage.total(); return true; }},
             {"sampler", [&sampler]() { return sampler.corriendo(); }},
-        });
+        }, extraerQueryString(req));
 
         res.status = resultado.status;
         res.set_content(resultado.cuerpo, "application/json");

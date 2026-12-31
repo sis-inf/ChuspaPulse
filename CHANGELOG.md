@@ -8,6 +8,7 @@ y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 ## [Unreleased]
 
 ### Añadido
+- fix(http): responder 400 en /health y /ready cuando la petición incluye parámetros no permitidos (#2181)
 - fix(build): compilar el colector de red de Windows y enlazar iphlpapi (#2157)
 - fix(config): aplicar sampler.intervalo_segundos al recibir SIGHUP sin reiniciar el agente (#2154)
 - feat(collectors): normalizar metricas de carga promedio de 1 5 y 15 minutos en loadavg_collector (#1435)
