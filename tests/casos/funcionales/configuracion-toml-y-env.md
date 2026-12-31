@@ -20,7 +20,7 @@
 
 - **`CHUSPAPULSE_PORT` no existe en el código.** El puerto por entorno es `CHUSPAPULSE_SERVIDOR_PUERTO`. `PULSE-CFG-12` comprueba que `CHUSPAPULSE_PORT=abc` se ignora y `PULSE-CFG-11` cubre `CHUSPAPULSE_SERVIDOR_PUERTO=abc`.
 - Las variables de entorno se aplican **antes** de validar el intervalo y los umbrales, pero **después** de validar el puerto del TOML. Por eso una variable de intervalo válida tapa un intervalo negativo del TOML, mientras que un puerto inválido del TOML falla aunque exista `CHUSPAPULSE_SERVIDOR_PUERTO` (`PULSE-CFG-14`).
-- Tras un `SIGHUP` válido, la nueva configuración pasa a ser la activa (la refleja `GET /config`), pero el servidor HTTP, la base de datos, el muestreador, el nivel del logger y los umbrales de alertas siguen con los valores del arranque hasta reiniciar. El log lo avisa con `Campos modificados que requieren reiniciar el agente: ...`.
+- Tras un `SIGHUP` válido, la nueva configuración pasa a ser la activa (la refleja `GET /config`). El muestreador aplica el nuevo `sampler.intervalo_segundos` sin reiniciar el agente. El servidor HTTP, la base de datos, el nivel del logger y los umbrales de alertas siguen con los valores del arranque hasta reiniciar. El log avisa con `Campos modificados que requieren reiniciar el agente: ...`, incluyendo únicamente los campos que necesitan reinicio.
 - La recarga vuelve a aplicar las variables de entorno del proceso, así que un valor fijado por entorno no cambia al editar el TOML (`PULSE-CFG-19`).
 - El `pulso.toml` del repositorio empieza con una marca BOM UTF-8; `PULSE-CFG-02` comprueba que se carga sin error.
 
@@ -413,13 +413,13 @@ EOF
   2. Arranque (A).
   3. `sed -i 's/^intervalo_segundos = 2/intervalo_segundos = 5/; s/^nivel_log = "debug"/nivel_log = "info"/; s/^puerto = 18080/puerto = 18083/' cfg.toml; grep -E '^(intervalo_segundos|nivel_log|puerto)' cfg.toml`
   4. `kill -HUP "$(cat pid)"; sleep 1`
-  5. `grep -E 'SIGHUP recibido|Configuracion recargada|No se pudo recargar' server.log`
+  5. `grep -E 'recibido|Intervalo de muestreo actualizado|Configuracion recargada|No se pudo recargar' server.log`
   6. `curl -sS "$BASE/config"; echo`
   7. `curl -s -o /dev/null -w 'puerto_18083=%{http_code}\n' http://127.0.0.1:18083/config`
   8. `kill -0 "$(cat pid)" && echo VIVO || echo MUERTO`
   9. Detención (D).
 - **Resultado esperado verificable:**
-  - El paso 5 muestra `SIGHUP recibido: recargando configuracion desde ` con la ruta completa de `cfg.toml` y `Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: servidor.puerto, sampler.intervalo_segundos, nivel_log`.
+  - El paso 5 muestra `SIGHUP recibido: recargando configuracion desde ` con la ruta completa de `cfg.toml`, `Intervalo de muestreo actualizado sin reiniciar: 2000 ms -> 5000 ms` y `Configuracion recargada y valida. Campos modificados que requieren reiniciar el agente: servidor.puerto, nivel_log`.
   - El paso 6, servido todavía en el puerto `18080`, devuelve `"interval_ms":5000`, `"http_port":18083` y `"log_level":"info"`.
   - El paso 7 imprime `puerto_18083=000` (el servidor no cambia de puerto sin reiniciar).
   - El paso 8 imprime `VIVO`.
