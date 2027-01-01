@@ -49,6 +49,8 @@ struct CliOptions {
     std::string config_path = config_path_por_defecto();
     /// true si --interval se paso por linea de comandos.
     bool interval_cli = false;
+    /// true si --metrics se paso por linea de comandos.
+    bool metrics_cli = false;
 };
 
 /**

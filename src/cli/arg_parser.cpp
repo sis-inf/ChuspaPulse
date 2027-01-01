@@ -1,3 +1,4 @@
+
 #include "arg_parser.h"
 
 #include <iostream>
@@ -24,13 +25,20 @@ static bool parse_metrics(const std::string& metrics, chuspapulse::config::Monit
     if (metrics.empty())
     {
         std::cerr << "Error: la lista de --metrics esta vacia\n";
-        std::cerr << "Metricas validas: cpu, ram, disk\n";
+        std::cerr << "Metricas validas: cpu, ram, disk, bateria, network, procesos, loadavg, uptime, temperatura\n";
         return false;
     }
 
     bool cpu = false;
     bool ram = false;
     bool disk = false;
+    bool bateria = false;
+    bool network = false;
+    bool procesos = false;
+    bool loadavg = false;
+    bool uptime = false;
+    bool temperatura = false;
+
     std::string desconocidas;
 
     std::stringstream ss(metrics);
@@ -49,6 +57,30 @@ static bool parse_metrics(const std::string& metrics, chuspapulse::config::Monit
         else if (item == "disk")
         {
             disk = true;
+        }
+        else if (item == "bateria")
+        {
+            bateria = true;
+        }
+        else if (item == "network")
+        {
+            network = true;
+        }
+        else if (item == "procesos")
+        {
+            procesos = true;
+        }
+        else if (item == "loadavg")
+        {
+            loadavg = true;
+        }
+        else if (item == "uptime")
+        {
+            uptime = true;
+        }
+        else if (item == "temperatura")
+        {
+            temperatura = true;
         }
         else
         {
@@ -72,13 +104,20 @@ static bool parse_metrics(const std::string& metrics, chuspapulse::config::Monit
     if (!desconocidas.empty())
     {
         std::cerr << "Error: metricas desconocidas: " << desconocidas << "\n";
-        std::cerr << "Metricas validas: cpu, ram, disk\n";
+        std::cerr << "Metricas validas: cpu, ram, disk, bateria, network, procesos, loadavg, uptime, temperatura\n";
         return false;
     }
 
     config.cpu = cpu;
     config.ram = ram;
     config.disk = disk;
+    config.bateria = bateria;
+    config.network = network;
+    config.procesos = procesos;
+    config.loadavg = loadavg;
+    config.uptime = uptime;
+    config.temperatura = temperatura;
+
     return true;
 }
 
@@ -91,7 +130,7 @@ void print_help()
 
     std::cout << "  --interval <ms>   Intervalo de muestreo en milisegundos ("
               << INTERVALO_MIN_MS << " a " << INTERVALO_MAX_MS << ")\n";
-    std::cout << "  --metrics <list>  Metricas a recolectar: cpu,ram,disk\n";
+    std::cout << "  --metrics <list>  Metricas a recolectar: cpu,ram,disk,bateria,network,procesos,loadavg,uptime,temperatura\n";
     std::cout << "  --once            Ejecutar una sola lectura y salir\n";
     std::cout << "  --format <fmt>    Formato de salida con --once: json|csv|prometheus|text\n";
     std::cout << "  -h, --help        Mostrar ayuda\n";
@@ -168,6 +207,8 @@ chuspapulse::cli::ResultadoParseo analizar_argumentos(int argc, char* argv[], ch
             {
                 return chuspapulse::cli::ResultadoParseo::Error;
             }
+
+            options.metrics_cli = true;
         }
         else if (arg == "--once")
         {

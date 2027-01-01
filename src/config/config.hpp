@@ -43,6 +43,24 @@ struct MonitorConfig
     /// Habilita la lectura de métricas de disco.
     bool disk = true;
 
+    /// Habilita la lectura de métricas de batería.
+    bool bateria = true;
+
+    /// Habilita la lectura de métricas de red.
+    bool network = true;
+
+    /// Habilita la lectura de procesos.
+    bool procesos = true;
+
+    /// Habilita la lectura de load average.
+    bool loadavg = true;
+
+    /// Habilita la lectura del tiempo de actividad.
+    bool uptime = true;
+
+    /// Habilita la lectura de temperatura.
+    bool temperatura = true;
+
     /// Constructor con valores por defecto.
     MonitorConfig() = default;
     
