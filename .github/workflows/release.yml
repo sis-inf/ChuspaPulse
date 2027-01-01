@@ -39,7 +39,7 @@ jobs:
           cp build/bin/chuspapulse dist/chuspapulse-linux-x86_64
 
       - name: Subir artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chuspapulse-linux
           path: dist/chuspapulse-linux-x86_64
@@ -76,7 +76,7 @@ jobs:
           Copy-Item $binary.FullName dist/chuspapulse-windows-x86_64.exe
 
       - name: Subir artefacto
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chuspapulse-windows
           path: dist/chuspapulse-windows-x86_64.exe
@@ -115,7 +115,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
 
       - name: Subir checksums
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: chuspapulse-checksums
           path: dist/SHA256SUMS.txt
