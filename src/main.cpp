@@ -597,6 +597,15 @@ server.Get("/version", [](
     const std::string direccion =
         http_host + ":" + std::to_string(http_puerto);
 
+    // Evitar que dos instancias compartan el mismo puerto.
+#ifndef _WIN32
+    server.set_socket_options([](auto sock) {
+        const int habilitado = 1;
+        ::setsockopt(sock, SOL_SOCKET, SO_REUSEADDR,
+                     &habilitado, sizeof(habilitado));
+    });
+#endif
+
     if (!server.bind_to_port(http_host.c_str(), http_puerto)) {
         log.error("No se pudo iniciar el servidor HTTP en " + direccion);
         return 1;
@@ -693,8 +702,12 @@ server.Get("/version", [](
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
-        // Shutdown limpio
-    log.info("Iniciando shutdown...");
+    // Shutdown limpio
+    if (!isRunning.load()) {
+        log.info("Senal recibida — iniciando shutdown...");
+    } else {
+        log.info("Iniciando shutdown...");
+    }
 
     server.stop();
 
