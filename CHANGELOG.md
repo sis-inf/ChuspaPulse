@@ -7,6 +7,9 @@ y este proyecto sigue el versionado [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Corregido
+- fix(http): detectar errores de apertura del socket HTTP y finalizar con código de salida distinto de cero (#2146).
+
 ### Añadido
 - fix(build): compilar el colector de red de Windows y enlazar iphlpapi (#2157)
 - fix(config): aplicar sampler.intervalo_segundos al recibir SIGHUP sin reiniciar el agente (#2154)

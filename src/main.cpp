@@ -455,8 +455,6 @@ int main(int argc, char* argv[]) {
             gestorAlertas.evaluar(construirMetricSnapshot(snap));
         }
     );
-    sampler.iniciar();
-
 
     // Signal handler
     setupSignalHandler();
@@ -593,18 +591,51 @@ server.Get("/version", [](
 
 
     // Arrancar servidor HTTP en thread separado.
-    // Host y puerto se copian porque cfg puede reemplazarse al recibir SIGHUP.
     const std::string http_host = cfg.servidor.host;
     const int http_puerto = cfg.servidor.puerto;
-    std::thread http_thread([&, http_host, http_puerto]() {
-        log.info("Servidor HTTP escuchando en " +
-                 http_host + ":" +
-                 std::to_string(http_puerto));
-        server.listen(http_host.c_str(), http_puerto);
+
+    const std::string direccion =
+        http_host + ":" + std::to_string(http_puerto);
+
+    // Evitar que dos instancias compartan el mismo puerto.
+#ifndef _WIN32
+    server.set_socket_options([](auto sock) {
+        const int habilitado = 1;
+        ::setsockopt(sock, SOL_SOCKET, SO_REUSEADDR,
+                     &habilitado, sizeof(habilitado));
+    });
+#endif
+
+    if (!server.bind_to_port(http_host.c_str(), http_puerto)) {
+        log.error("No se pudo iniciar el servidor HTTP en " + direccion);
+        return 1;
+    }
+
+    sampler.iniciar();
+
+    log.info("Servidor HTTP escuchando en " + direccion);
+
+    std::atomic<bool> http_finalizado{false};
+    bool http_correcto = true;
+
+    std::thread http_thread([&]() {
+        http_correcto = server.listen_after_bind();
+
+        if (!http_correcto) {
+            log.error("Error durante la escucha del servidor HTTP en "
+                    + direccion);
+        }
+
+        http_finalizado.store(true);
     });
 
+    // Esperar a que el hilo HTTP esté listo o haya terminado.
+    while (!server.is_running() && !http_finalizado.load()) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+
     // Esperar senal de shutdown (bucle infinito)
-    while (isRunning.load()) {
+    while (isRunning.load() && !http_finalizado.load()) {
         // SIGHUP: releer y validar la configuracion sin detener el proceso.
         // Si es valida pasa a ser la configuracion activa. El intervalo de
         // muestreo (sampler.intervalo_segundos) se aplica en caliente; el
@@ -672,10 +703,24 @@ server.Get("/version", [](
     }
 
     // Shutdown limpio
-    log.info("Senal recibida — iniciando shutdown...");
+    if (!isRunning.load()) {
+        log.info("Senal recibida — iniciando shutdown...");
+    } else {
+        log.info("Iniciando shutdown...");
+    }
+
     server.stop();
-    if (http_thread.joinable()) http_thread.join();
+
+    if (http_thread.joinable()) {
+        http_thread.join();
+    }
+
     sampler.detener();
+
+    if (!http_correcto) {
+        return 1;
+    }
+
     log.info("chuspapulse detenido correctamente.");
 
     return 0;
